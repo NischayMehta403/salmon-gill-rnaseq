@@ -16,7 +16,8 @@
 
 3. Pre-specified theme pairs (config/synthesis.yaml, D-011): the same statistics for the
    pairs of contrasts that ask a similar biological question in two regions, plus the
-   pathways significant in both.
+   pathways significant in both. Where a pair lists marker genes, their DE statistics are
+   reported for both contrasts.
 
 Usage: cross_study_synthesis.py --results results --curation config/dataset_curation.yaml
          --analyses config/analyses --synthesis config/synthesis.yaml --outdir results/synthesis
@@ -98,6 +99,27 @@ def benchmark(themes: pd.DataFrame, conc: pd.DataFrame) -> pd.DataFrame:
     themes["cross_study_pairs_rho_ge"] = [int((cross >= r - 1e-12).sum()) if pd.notna(r) else pd.NA
                                           for r in themes.spearman_rho_nes]
     return themes
+
+
+def theme_markers(results: Path, pairs: list[dict], products: pd.Series) -> pd.DataFrame:
+    """DE statistics of marker genes (exact RefSeq product names, `marker_products` in a theme
+    pair) in both contrasts of the pair, so a known biological response can be checked gene
+    by gene in each region."""
+    rows = []
+    for tp in pairs:
+        genes = products[products.isin(tp.get("marker_products") or [])]
+        for side in ("a", "b"):
+            ds, ct = tp[side].split(":")
+            f = results / "de" / ds / f"de_{ct}.tsv.gz"
+            if genes.empty or not f.exists():
+                continue
+            de = pd.read_csv(f, sep="\t").set_index("gene_id")
+            for g, prod in genes.items():
+                if g in de.index:
+                    rows.append({"theme": tp["theme"], "contrast": tp[side], "gene_id": g, "product": prod,
+                                 "baseMean": de.at[g, "baseMean"], "log2FC_mle": de.at[g, "log2FC_mle"],
+                                 "padj": de.at[g, "padj"]})
+    return pd.DataFrame(rows)
 
 
 def _span(values: pd.Series) -> str:
@@ -199,6 +221,7 @@ def main(argv=None) -> int:
     ap.add_argument("--curation", type=Path, default=Path("config/dataset_curation.yaml"))
     ap.add_argument("--analyses", type=Path, default=Path("config/analyses"))
     ap.add_argument("--synthesis", type=Path, default=Path("config/synthesis.yaml"))
+    ap.add_argument("--tx2gene", type=Path, default=Path("data/reference/Salmo_salar_refseq_rna.tx2gene.tsv.gz"))
     ap.add_argument("--outdir", type=Path, default=Path("results/synthesis"))
     args = ap.parse_args(argv)
     args.outdir.mkdir(parents=True, exist_ok=True)
@@ -223,6 +246,10 @@ def main(argv=None) -> int:
         conc.to_csv(args.outdir / "hallmark_contrast_concordance.tsv", sep="\t", index=False)
         benchmark(theme_pairs(fg, synth.get("theme_pairs", []), alpha), conc).to_csv(
             args.outdir / "theme_pairs.tsv", sep="\t", index=False)
+    products = pd.read_csv(args.tx2gene, sep="\t", usecols=["gene_id", "product"]).groupby("gene_id")["product"].first()
+    markers = theme_markers(args.results, synth.get("theme_pairs", []), products)
+    if not markers.empty:
+        markers.to_csv(args.outdir / "theme_marker_genes.tsv", sep="\t", index=False)
 
     blocks = set(synth.get("blocking_factors", []))
     condition_cols = {aid: [f for f in s["factors"] if f not in blocks] for aid, s in analyses.items()}

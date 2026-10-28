@@ -1,0 +1,3 @@
+contrast	factor	numerator	denominator	n_numerator	n_denominator	genes_tested	padj_lt_0.05	up	down	padj_lt_0.05_abs_lfc_gt_1
+SW_vs_FW	salinity	SW	FW	18	17	32115	4840	2535	2305	177
+d110_vs_d068	day	d110	d068	12	11	32115	12990	6533	6457	1942

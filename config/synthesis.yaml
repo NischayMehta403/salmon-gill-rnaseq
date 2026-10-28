@@ -31,3 +31,11 @@ theme_pairs:
     a: "PRJNA816922:SW_control_vs_FW_control"
     b: "E-MTAB-8276:SW_vs_FW"
     rationale: "seawater vs fresh water in unstressed smolts (USA) vs 24 h seawater challenge (Norway)"
+    # Canonical seawater-acclimation genes of the gill ionocyte, matched by exact RefSeq product
+    # name. Added on 2026-10-28 after the within-study results were seen, so this check is not
+    # part of the D-011 pre-specification.
+    marker_products:
+      - sodium/potassium-transporting ATPase subunit alpha-1
+      - cystic fibrosis transmembrane conductance regulator I
+      - cystic fibrosis transmembrane conductance regulator II
+      - solute carrier family 12 member 2

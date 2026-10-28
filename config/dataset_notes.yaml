@@ -1,0 +1,21 @@
+# Curator notes on each analysed dataset, printed in its per-dataset report
+# (python -m sgr.dataset_report). These are observations from the QC and exploration steps.
+# They are kept out of the analysis specs, because a spec edit triggers a DE re-run.
+
+GSE179972:
+  - "Four 7 dpi runs (SRR15110223-SRR15110226) have a liver expression profile and are excluded
+    (D-013). The 7 dpi contrast rests on two fish and is indicative only."
+  - "Only 0 dpi fish were sequenced as controls, so each dpi-vs-0 contrast also contains the
+    effect of time in the trial."
+
+PRJNA816922:
+  - "3'-end library (results/qc/position_bias.tsv): counted without tximport's length offset
+    (D-015). 12-24% of reads fall on rRNA, so the effective depth is about 3.5 M reads per run."
+
+E-MTAB-8276:
+  - "Several genes are on or off between fish (0 CPM in some, more than 100 CPM in others), on
+    every sampling day. Examples are SAMHD1-like, NLRC3-like and psmb9a loci. The pattern looks
+    like genetic presence/absence or haplotype variation in the population, not sample handling."
+  - "Three day 110 freshwater fish (T6_SPLL_FW1, FW4, FW6) share one such genotype at several
+    loci and form their own cluster on PC2. They are not excluded. In the by-day sensitivity
+    analysis they make up half of the day 110 FW group."

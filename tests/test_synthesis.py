@@ -129,3 +129,15 @@ def test_position_bias_separates_3prime_from_full_length(tmp_path):
     assert tag["profile"] == "3prime" and full["profile"] == "full_length"
     assert tag["reads_on_ge2kb"] == 200 and tag["reads_mapped"] == 201
     assert 0.4 < full["median_relative_start"] < 0.6
+
+
+def test_theme_markers_reports_both_contrasts(tmp_path):
+    for ds, lfc in [("A", 1.0), ("B", 0.5)]:
+        (tmp_path / "de" / ds).mkdir(parents=True)
+        pd.DataFrame({"gene_id": ["g1", "g2"], "baseMean": [100.0, 50.0], "log2FC_mle": [lfc, -lfc],
+                      "padj": [0.01, 0.2]}).to_csv(tmp_path / "de" / ds / "de_x.tsv.gz", sep="\t", index=False)
+    products = pd.Series({"g1": "marker one", "g2": "other"})
+    out = css.theme_markers(tmp_path, [{"theme": "t", "a": "A:x", "b": "B:x", "marker_products": ["marker one"]}],
+                            products)
+    assert list(out.contrast) == ["A:x", "B:x"] and set(out.gene_id) == {"g1"}
+    assert css.theme_markers(tmp_path, [{"theme": "t", "a": "A:x", "b": "B:x"}], products).empty

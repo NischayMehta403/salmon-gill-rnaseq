@@ -172,6 +172,11 @@ Design notes:
     `cross_study_pairs` in `results/synthesis/theme_pairs.tsv`). A pair asking the same
     biological question should correlate more strongly than unrelated pairs. If it does not,
     the shared signal is a generic gill response rather than a theme-specific one.
+- **Marker genes in the seawater pair.** For the seawater theme pair, the DE statistics of
+  canonical gill ionocyte genes are tabulated for both contrasts
+  (`results/synthesis/theme_marker_genes.tsv`): the six Na+/K+-ATPase alpha-1 paralogues,
+  CFTR I and II, and NKCC1 (`slc12a2`). The list was added after the within-study results were
+  seen, so it is a positive control and not part of the D-011 pre-specification.
 - **Variance partition (illustration).** Counts merged on shared genes are converted to
   log-CPM, and PCA is run on the 2,000 most variable genes. For each component the code
   reports the variance explained by study and the additional variance explained by the
