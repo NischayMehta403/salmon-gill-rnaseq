@@ -173,8 +173,22 @@ are in `results/reports/`.
   raised. It is probably the unnamed site C library that the authors removed. It is kept in
   the main analysis (D-016).
 
-**Chile: complex gill disease (PRJNA1244153); Scotland [VERIFY]: RAS vs loch (PRJNA852873);
-Australia: AGD lesions (GSE166760).** *(pending)*
+**Chile: complex gill disease at a sea-cage farm (PRJNA1244153 / GSE293344; 9 libraries, 3
+per group).**
+- **Damaged tissue.** Damaged gill tissue gives 1,116 DEGs against healthy fish and 981
+  against non-damaged tissue of the same affected fish. Non-damaged tissue against healthy
+  fish gives only 13. Group explains 95% of the variance of PC1. In damaged tissue, MYC and
+  E2F targets, G2M checkpoint, epithelial–mesenchymal transition and coagulation pathways
+  are up: a proliferation and tissue-remodelling signal.
+- **Published markers.** The study summary (seen only through search summaries of the GEO
+  record [VERIFY]) names mmp9, ccl19 and il8 as up in damaged tissue. Here, mmp9 (log2FC 3.2)
+  and ccl19a.1 (log2FC 2.4) are up, both padj < 1e-10. The il8 genes are below 13 TPM and are
+  removed by the count pre-filter, so they are not tested.
+- **Library.** 34–65% of reads fall on rRNA, so about 4–5 M reads per run remain for genes.
+  With three fish per group, absent effects are not evidence of no effect.
+
+**Scotland [VERIFY]: RAS vs loch (PRJNA852873); Australia: AGD lesions (GSE166760).**
+*(pending)*
 
 **Known seawater biology is recovered in both regions** (`results/synthesis/theme_marker_genes.tsv`).
 - **Na+/K+-ATPase α1.** All six paralogues change in the same direction in the two seawater
