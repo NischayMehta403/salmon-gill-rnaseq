@@ -1,0 +1,19 @@
+# Iversen et al. 2020 (PMC7141700) and 2021 (PMC8049429): AquaGen commercial strain reared at
+# the Tromsø Aquaculture Research Station (Kårvik), Norway. Only the short-day-then-continuous-
+# light (SP->LL) arm is analysed: the standard smolt-inducing photoperiod, at ENA time points
+# 68, 89 and 110 (days [VERIFY]), in fresh water or after a 24 h seawater challenge (5-6 fish per
+# cell; D-010). SW vs FW here is an *acute* 24 h response. The duration of seawater exposure
+# in PRJNA816922 (USA) is not recorded in its BioSample attributes [VERIFY], so the two
+# seawater contrasts are related but may not be equivalent.
+# Single-end 101 bp, ~9.6 M reads per sample.
+id: E-MTAB-8276
+bioproject: PRJEB34224
+sample_sheet: data/curated/sample_sheets/E-MTAB-8276.tsv
+design: "~ day + salinity"
+factors:
+  day: {levels: [d068, d089, d110]}
+  salinity: {levels: [FW, SW]}
+contrasts:
+  - {name: SW_vs_FW, factor: salinity, numerator: SW, denominator: FW}
+  - {name: d110_vs_d068, factor: day, numerator: d110, denominator: d068}
+min_group_size: 5

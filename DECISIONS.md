@@ -112,3 +112,38 @@ banner, and items that still need human checking are marked **[VERIFY]**.
   `2026-10-22-01-05-01` will disappear. The manifest is then the only record of exactly
   which sequences were quantified. The transcript-to-gene table is needed to rebuild gene
   counts from Salmon output without re-extracting the reference.
+
+### D-010 · Add a Norwegian dataset: E-MTAB-8276, SP->LL arm (2026-10-28) · Active
+- **Decision:** reprocess the 35 samples of the short-day-then-continuous-light (SP->LL) arm
+  of E-MTAB-8276 / PRJEB34224 (Iversen et al. 2020, 2021; Tromsø, Norway; V3). Those are
+  ENA time points 68, 89 and 110, fresh water vs a 24 h seawater challenge, 5-6 fish per cell.
+  The continuous-light (LL, 72 samples) and short-day (SP, 60 samples) arms are listed in
+  `data/curated/sample_sheets/E-MTAB-8276.excluded.tsv`.
+- **Why:** without it no Norwegian dataset would be reprocessed, though Norway is the largest
+  producing region and has the most gill BioProjects (7). The SP->LL arm is the standard
+  smolt-inducing regime. Its seawater contrast matches the theme of PRJNA816922 (USA smolts,
+  fresh water vs seawater) and has the same single-end 101 bp chemistry, giving the
+  synthesis one like-for-like pair across regions.
+- **Why only one arm:** at about 1.5 min per single-end sample, the full 167 samples would add
+  about 4 h of compute. The photoperiod-history question addressed by the other arms is
+  outside this project's scope. The subset was chosen from the design before any data were
+  seen. Labels come from the ENA experimental-factor attributes and are cross-checked
+  against the library names.
+
+### D-011 · Theme pairs for the cross-region synthesis are fixed in advance (2026-10-28) · Active
+- **Decision:** three pairs of contrasts are compared as like-for-like cross-region examples
+  (`config/synthesis.yaml`):
+  - AGD: Ireland GSE179972 d16 vs d00 against Australia GSE166760 lesion vs naive;
+  - gill disease: Scotland E-MTAB-8855 PGD3 vs PGD1 against Chile GSE293344 damaged vs
+    healthy;
+  - seawater: USA PRJNA816922 SW vs FW (unstressed) against Norway E-MTAB-8276 SW vs FW.
+
+  The pairs were chosen from the study designs before any differential-expression or
+  enrichment result was inspected.
+- **Why:** with many contrasts, a post-hoc choice of the best-matching pairs would overstate
+  agreement. All other contrast pairs are still reported
+  (`hallmark_contrast_concordance.tsv`), so the pre-specified pairs can be judged against the
+  background of all pairs.
+- **Scope:** results are descriptive (Spearman rho of Hallmark NES; sign agreement among
+  pathways significant in both). They are not a test of a regional effect, which is not
+  estimable (`region_study_aliasing.json`).

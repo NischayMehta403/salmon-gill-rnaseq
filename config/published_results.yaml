@@ -1,0 +1,27 @@
+# Published DEG counts used as replication targets. Quotes are copied from the PMC
+# open-access full texts (see data/metadata/literature_evidence/). Every target records
+# the authors' own threshold, and our counts are recomputed at that threshold.
+# Differences are expected: reference assembly (ICSASG_v2 vs RefSeq here), quantifier,
+# depth (first 6 M spots here), counting unit (transcripts vs genes) and model.
+
+E-MTAB-8855:
+  source: "Król et al. 2020, PMC7316992"
+  method: "edgeR v3.22.5; NB generalized log-linear model with PGD group and site as fixed effects; n = 43 (one site-C library removed as an outlier); 35,996 genes after CPM filter"
+  threshold: {padj: 0.01, abs_log2fc: 1}
+  note: "Counted as transcripts in the paper ('yielding 1360 and 708 transcripts'). This project's sheet has 44 samples (site C 14 vs 13 in the paper); the outlier is not identified in the text."
+  targets:
+    - {contrast: siteC_vs_siteA, published_contrast: "A vs C", degs: 1360, quote: "1360 and 708 DEGs (at FDR < 0.01 and absolute Log2 FC > 1) for A vs C and B vs C contrasts"}
+    - {contrast: siteC_vs_siteB, published_contrast: "B vs C", degs: 708, quote: "1360 and 708 DEGs (at FDR < 0.01 and absolute Log2 FC > 1) for A vs C and B vs C contrasts"}
+    - {contrast: siteB_vs_siteA, published_contrast: "A vs B", degs: 240, quote: "with 240 to 1360 genes identified as differentially expressed between the sites"}
+    - {contrast: PGD3_vs_PGD1, published_contrast: "PGD 3 vs PGD 1", degs: 0, quote: "0 DEGs for comparison PGD 3 vs PGD 1"}
+
+GSE179972:
+  source: "Talbot et al. 2021, PMC8526816"
+  method: "DESeq2 v1.24.0; each time point vs 6 naive fish at 0 dpi; ICSASG_v2"
+  threshold: {padj: 0.05, abs_log2fc: 0}
+  note: "No log2FC cut-off in the paper ('No minimum log2FC threshold was assigned')."
+  targets:
+    - {contrast: d04_vs_d00, published_contrast: "4 dpi vs 0 dpi", degs: 4838, up: 1853, down: 2985, quote: "at 4 dpi, 4838 genes were differentially regulated with 2985 genes down-regulated and 1853 up-regulated"}
+    - {contrast: d07_vs_d00, published_contrast: "7 dpi vs 0 dpi", share_up: 0.596, quote: "shifted more toward gene up-regulation at 7 dpi (59.6% vs 40.4%)"}
+    - {contrast: d14_vs_d00, published_contrast: "14 dpi vs 0 dpi", share_up: 0.476, quote: "at 4, 14 and 16 dpi identified more genes down-regulated (61.6%, 52.4%, and 54.7% respectively)"}
+    - {contrast: d16_vs_d00, published_contrast: "16 dpi vs 0 dpi", share_up: 0.453, quote: "at 4, 14 and 16 dpi identified more genes down-regulated (61.6%, 52.4%, and 54.7% respectively)"}

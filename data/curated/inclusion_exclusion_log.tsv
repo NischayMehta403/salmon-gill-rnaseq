@@ -6,7 +6,7 @@ PRJNA472087	PRJNA472087	C3_qualitative	6	G4_min_gill_samples	False	qualitative u
 PRJNA509327	PRJNA509327	C3_qualitative	8	G4_min_gill_samples; G6_sample_resolution	False	qualitative use only	G4_min_gill_samples; G6_sample_resolution
 PRJEB25636	PRJEB25636	C2_within_study_de	16		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
 PRJNA517818	PRJNA517818	C1_within_study_location	17		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
-PRJEB34224	E-MTAB-8276	C2_within_study_de	19		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
+PRJEB34224	E-MTAB-8276	C2_within_study_de	19		True	included - analysed	eligible and selected for reprocessing; SP->LL photoperiod arm only (35 of 167 samples; D-010)
 PRJNA552604	PRJNA552604	C2_within_study_de	18		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
 PRJEB37113	E-MTAB-8855	C1_within_study_location	22		True	included - analysed	eligible and selected for reprocessing
 PRJNA552428	PRJNA552428	C2_within_study_de	14		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget

@@ -7,7 +7,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from sgr import inventory, qc, sample_maps  # noqa: E402
+from sgr import inventory, qc, sample_maps, samplesheets  # noqa: E402
 
 
 def test_disease_name_does_not_make_a_sample_gill():
@@ -36,6 +36,31 @@ def test_talbot_match_requires_one_to_one(monkeypatch):
     inv_bad = inv.assign(spots=[100.0, 999.0])
     with pytest.raises(ValueError):
         sample_maps.match_talbot(inv_bad)
+
+
+def _emtab8276_inventory(library_names, photo, salt, time):
+    attrs = [{"experimental_factor__growth_condition_exp": p, "experimental_factor__environmental_stress_exp": w,
+              "experimental_factor__time_exp": t} for p, w, t in zip(photo, salt, time)]
+    n = len(library_names)
+    return pd.DataFrame({"bioproject": ["PRJEB34224"] * n, "acc": [f"ERR{i}" for i in range(n)],
+                         "biosample": [f"SAMEA{i}" for i in range(n)], "librarylayout": ["SINGLE"] * n,
+                         "avgspotlen": [101.0] * n, "spots": [9e6] * n, "mbytes": [400.0] * n,
+                         "library_name": library_names, "attributes_json": [json.dumps(a) for a in attrs]})
+
+
+def test_emtab8276_keeps_sp_ll_arm_and_checks_labels():
+    spll = "short day length regimen then continuous light regimen"
+    inv = _emtab8276_inventory(["T4_SPLL_FW1_s", "T4_SPLL_SW1_s", "T4_LL_FW1_s"],
+                               [spll, spll, "continuous light regimen"], ["fresh water", "salt water", "fresh water"],
+                               ["68", "68", "68"])
+    sheet, excluded = samplesheets.emtab8276(inv)
+    assert sheet.sample_id.tolist() == ["T4_SPLL_FW1", "T4_SPLL_SW1"]
+    assert sheet.salinity.tolist() == ["FW", "SW"] and set(sheet.day) == {"d068"}
+    assert excluded.run.tolist() == ["ERR2"]
+    # A library name that contradicts the attributes must stop the build.
+    bad = _emtab8276_inventory(["T4_SPLL_FW1_s"], [spll], ["salt water"], ["68"])
+    with pytest.raises(ValueError):
+        samplesheets.emtab8276(bad)
 
 
 def test_qc_summary_flags(tmp_path):

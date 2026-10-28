@@ -1,7 +1,7 @@
 bioproject	dataset_label	region	region_confidence	theme	class	analysed
 PRJEB25636	PRJEB25636	Unknown	none	infection / immune stimulation	C2_within_study_de	False
 PRJNA517818	PRJNA517818	Unknown	none	infection / immune stimulation	C1_within_study_location	False
-PRJEB34224	E-MTAB-8276	Norway	high	smoltification / seawater	C2_within_study_de	False
+PRJEB34224	E-MTAB-8276	Norway	high	smoltification / seawater	C2_within_study_de	True
 PRJNA552604	PRJNA552604	Scotland	high	amoebic gill disease	C2_within_study_de	False
 PRJEB37113	E-MTAB-8855	Scotland	high	multifactorial / complex gill disease	C1_within_study_location	True
 PRJNA552428	PRJNA552428	Unknown	none	infection / immune stimulation	C2_within_study_de	False

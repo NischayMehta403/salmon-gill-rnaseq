@@ -102,7 +102,8 @@ def screen(projects: pd.DataFrame, curation: dict, rubric: dict) -> tuple[pd.Dat
                            **{k: g[k] for k in g}, **{k: s[k] for k in ALL_CRITERIA},
                            "total_score": sum(s[k] for k in ALL_CRITERIA),
                            "max_score": 24, "class": cls, "failed_gates": "; ".join(failed),
-                           "analysed": bool(cur.get("analysed", False))})
+                           "analysed": bool(cur.get("analysed", False)),
+                           "analysis_note": cur.get("analysis_note", "")})
         cites, dois, pmcids = _pubs(cur)
         geo = cur.get("geography") or {}
         seq_type = ("single-nucleus RNA-seq" if not g["G3_bulk_short_read"] and "single-nucleus" in str(cur.get("context"))
@@ -139,7 +140,8 @@ def decision(r: pd.Series) -> tuple[str, str]:
         why = r.failed_gates or "conditions not recoverable from records (C03 = 0)"
         return "qualitative use only", why
     if r.analysed:
-        return "included - analysed", "eligible and selected for reprocessing"
+        return "included - analysed", "eligible and selected for reprocessing" + (
+            f"; {r.analysis_note}" if r.get("analysis_note") else "")
     return "eligible - not analysed", "eligible; not reprocessed within this session's compute budget"
 
 

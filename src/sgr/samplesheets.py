@@ -132,8 +132,36 @@ def prjna1244153(inv: pd.DataFrame, **_) -> tuple[pd.DataFrame, pd.DataFrame]:
     return s, pd.DataFrame(columns=["run", "reason"])
 
 
+def emtab8276(inv: pd.DataFrame, **_) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """E-MTAB-8276 / PRJEB34224 (Iversen et al. 2020, 2021), short-day-then-continuous-light
+    (SP->LL) arm only (DECISIONS.md D-010). Photoperiod, salinity and day come from the ENA
+    experimental-factor attributes. Each label is cross-checked against the submitter's
+    library name (e.g. 'T4_SPLL_SW3_s'), and any disagreement raises."""
+    d = _runs(inv, "PRJEB34224")
+    s = _base(d)
+    photo = {"continuous light regimen": "LL", "short day length regimen": "SP",
+             "short day length regimen then continuous light regimen": "SPLL"}
+    salt = {"fresh water": "FW", "salt water": "SW"}
+    s["photoperiod"] = [photo[_a(a, "experimental_factor__growth_condition_exp")] for a in d["attr_dict"]]
+    s["salinity"] = [salt[_a(a, "experimental_factor__environmental_stress_exp")] for a in d["attr_dict"]]
+    days = [int(_a(a, "experimental_factor__time_exp")) for a in d["attr_dict"]]
+    s["day"] = [f"d{x:03d}" for x in days]
+    s["sample_id"] = d["library_name"].str.replace(r"_s$", "", regex=True).values
+    parts = s.sample_id.str.extract(r"^(T\d)_([A-Z]+)_([A-Z]{2})\d+$")
+    if parts.isna().any().any() or (parts[1] != s.photoperiod).any() or (parts[2] != s.salinity).any():
+        raise ValueError("E-MTAB-8276: library names disagree with the experimental-factor attributes")
+    if (pd.Series(days).groupby(parts[0].values).nunique() > 1).any():
+        raise ValueError("E-MTAB-8276: a sampling point (T1-T6) maps to more than one day")
+    s["label_source"] = "ENA experimental-factor attributes growth_condition, environmental_stress, time"
+    keep = (s.photoperiod == "SPLL").to_numpy()
+    excluded = pd.DataFrame({"run": s.run[~keep],
+                             "reason": "photoperiod arm " + s.photoperiod[~keep] + " outside the analysed SP->LL subset (D-010)"})
+    return s[keep].reset_index(drop=True), excluded
+
+
 BUILDERS = {"E-MTAB-8855": emtab8855, "GSE179972": gse179972, "GSE166760": gse166760,
-            "PRJNA852873": prjna852873, "PRJNA816922": prjna816922, "PRJNA1244153": prjna1244153}
+            "PRJNA852873": prjna852873, "PRJNA816922": prjna816922, "PRJNA1244153": prjna1244153,
+            "E-MTAB-8276": emtab8276}
 
 
 def main(argv=None) -> int:

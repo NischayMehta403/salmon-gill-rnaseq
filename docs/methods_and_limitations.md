@@ -1,0 +1,227 @@
+# Methods and limitations
+
+> AI-assisted document (DECISIONS.md D-007). It describes what the code in this repository
+> does. Parameter values are quoted from the code and configuration files named in each
+> section.
+
+## 1. Overview
+
+```
+SRA metadata snapshot --> gill inventory --> screening rubric --> 7 datasets, 188 samples
+                                                                         |
+RefSeq S. salar transcripts (BLAST DB snapshot) --> Salmon index         |
+                                                         \               v
+SRA reads (AWS open data) --> first 6 M spots --> fastp --> Salmon --> tximport
+     --> DESeq2 within each study --> DIAMOND orthologues --> fgsea (MSigDB v7.5.1)
+     --> pathway-level comparison across studies (descriptive; no pooling of counts)
+```
+
+The analysis is orchestrated by Snakemake (`workflow/Snakefile`). Each dataset is run in turn
+by `workflow/run_staged.sh`. Configuration lives in `config/config.yaml` and
+`config/analyses/*.yaml`.
+
+## 2. Discovery, screening and verification
+
+See `docs/screening_report.md` (rubric, funnel and classes) and
+`docs/data_access_and_provenance.md` (sources, snapshots and checksums). Evidence levels
+V0–V3 are defined in DECISIONS.md D-006.
+
+## 3. Sample sheets and label recovery
+
+`src/sgr/samplesheets.py` builds one sheet per dataset (`data/curated/sample_sheets/`), with
+one sequencing run per biological sample. Every label has a stated source. A run that cannot
+be attributed is written to `<dataset>.excluded.tsv` with its reason.
+
+- **SRA attributes.** E-MTAB-8855 (site, PGD score), E-MTAB-8276 (photoperiod, salinity,
+  time; cross-checked against library names), PRJNA852873 (rearing, stimulation, tank, sex),
+  PRJNA816922 (salinity, stressor) and PRJNA1244153 (tissue status).
+- **GSE179972.** The SRA records carry no time-point labels. Runs were matched one-to-one to
+  Table S1 of Talbot et al. (2021) by exact read-pair count (`src/sgr/sample_maps.py`).
+  All 30 runs matched uniquely.
+- **GSE166760.** Runs were matched to Table 1 of Botwright et al. (2021) by read count
+  (0.01 M precision, one-to-one). Three "gill AGD lesion" runs absent from the paper's library
+  table were excluded, as probable derived data (pseudo-replicates).
+
+## 4. Reference transcriptome and gene annotation (D-004, D-009)
+
+- **Transcripts.**
+  - 96,661 *S. salar* RefSeq transcripts (taxid 8030) were decoded from the NCBI `refseq_rna`
+    BLAST database snapshot `2026-10-22-01-05-01` (volumes dated 14 Oct 2026) by
+    `src/sgr/blastdb.py`, which was validated against `blastdbcmd`.
+  - They cover 50,564 genes: mRNA 84,544, ncRNA 6,795, misc_RNA 3,406, rRNA 1,663, partial
+    mRNA 205, nuclear-encoded mitochondrial mRNA 48.
+  - By class: XM 81,251, XR 11,864, NM 3,546.
+- **Transcript-to-gene table.** Built from the RefSeq titles (`src/sgr/reference.py`). Every
+  title was parsed.
+- **Index.** Salmon 2.8.0, k = 31, transcripts only. No genome decoys were used, because the
+  genome FASTA was not reachable (§10).
+- **Not quantified at gene level.** rRNA genes (molecule type `rRNA`) are removed before
+  differential expression.
+
+## 5. Read processing and quantification (`workflow/scripts/quantify_run.sh`; D-008)
+
+1. The run archive is downloaded from the AWS open-data mirror. Runs over 5 GB are streamed
+   instead.
+2. The **first 6,000,000 spots** are read with `fastq-dump --split-spot --skip-technical -X`
+   (sra-tools 3.4.1). Runs with fewer spots are used whole.
+3. fastp 1.4.0 runs with default adapter, quality and length filtering on interleaved input
+   (paired-end) or plain input (single-end), writing uncompressed temporary FASTQ.
+4. Salmon 2.8.0 quantifies in selective-alignment mode, with automatic library-type detection
+   (`-l A`) and **no** GC or sequence-bias models. In a benchmark these models gave no
+   gene-level gain at four times the cost (`results/qc/benchmark_salmon_modes.tsv`).
+5. Per-run QC (`src/sgr/qc.py`) collects fastp and Salmon metrics. A run is flagged when:
+   - mapping rate < 50%;
+   - Q30 after filtering < 0.80;
+   - more than 20% of reads are removed;
+   - its inferred library type differs from the dataset majority.
+
+   Flagged runs are reported, not silently dropped.
+
+## 6. Within-study differential expression (`workflow/scripts/deseq2_within_study.R`)
+
+- **Counts.** tximport 1.38.2 gives gene-level counts with average-transcript-length offsets
+  (`DESeqDataSetFromTximport`).
+- **Filtering.** rRNA genes are removed. A gene is kept if it has at least 10 counts in at
+  least *n* samples, where *n* is the smallest design group (`min_group_size` in each spec).
+- **Testing.** DESeq2 1.50.2 Wald tests, with Benjamini-Hochberg adjustment and
+  independent-filtering α = 0.05.
+  - Every contrast is refitted with its denominator as the reference level. apeglm 1.32.0 then
+    shrinks exactly the coefficient being reported.
+  - Both the MLE and the shrunken log2 fold change are written. DEG counts use padj < 0.05,
+    and are also reported with |log2FC (MLE)| > 1.
+- **Exploration.** PCA on the blind variance-stabilised data, using the 2,000 most variable
+  genes.
+- **Reproducibility.** The R seed is 20261028, and `sessionInfo()` is saved with each result.
+
+| Dataset | Samples | Layout | Design | Contrasts (numerator vs reference) |
+|---|---|---|---|---|
+| E-MTAB-8276 | 35 | single, 101 bp total | `~ day + salinity` | SW vs FW; d110 vs d068 |
+| E-MTAB-8855 | 44 | paired, 100 bp total | `~ pgd + site` | B vs A; C vs A; C vs B; PGD3 vs PGD1 |
+| GSE166760 | 11 | paired, 300 bp total | `~ group` | distal vs naive; lesion vs naive; lesion vs distal |
+| GSE179972 | 30 | paired, 300 bp total | `~ dpi` | d04 vs d00; d07 vs d00; d14 vs d00; d16 vs d00 |
+| PRJNA1244153 | 9 | paired, 242-270 bp total | `~ group` | CGDndt vs Control; CGDdt vs Control; CGDdt vs CGDndt |
+| PRJNA816922 | 35 | single, 101 bp total | `~ group` | SW_control vs FW_control; FW_stress vs FW_control; SW_stress vs SW_control |
+| PRJNA852873 | 24 | paired, 300 bp total | `~ tank + group` | RAS_polyIC vs RAS_control; LOCH_polyIC vs LOCH_control; LOCH_control vs RAS_control; LOCH_polyIC vs RAS_polyIC |
+
+Design notes:
+- In E-MTAB-8855, **site** is a composite of marine farm, freshwater hatchery, sampling date
+  and water temperature (Król et al. 2020). A site contrast is therefore a farm effect, not a
+  pure geographic one.
+- In PRJNA852873, tank is a balanced block (2 fish per group per tank).
+- In GSE179972, infection is confounded with time in the trial: there are no time-matched
+  uninfected controls.
+
+## 7. Orthology and pathway enrichment
+
+- **Proteins.**
+  - Salmon: one protein per gene, translated from the longest open reading frame of the gene's
+    NM/XM transcripts, giving 42,519 genes with a protein.
+  - Human: the same procedure applied to RefSeq Select transcripts, giving 19,484 sequences.
+- **Orthology.**
+  - DIAMOND 2.2.8 `blastp --sensitive` (e ≤ 1e-5, best hit) gave 38,057 salmon genes with any
+    hit.
+  - Filtering hits to e ≤ 1e-10 and query coverage ≥ 50% kept 34,337 genes. These map to
+    13,342 human genes, a median of 2 salmon genes per human gene, as expected after the
+    salmonid genome duplication.
+  - Reciprocal best hits (12,642) are recorded, but are not required.
+  - Counts come from `results/tables/orthology_summary.json`.
+- **Ranking.** Salmon genes are ranked by the DESeq2 Wald statistic and collapsed to one
+  value per human gene, by largest |stat|. Mean-collapse is a sensitivity option.
+- **Enrichment.** fgsea 1.36.2 (multilevel, `eps = 0`, gene-set size 15–500) against MSigDB
+  v7.5.1 Hallmark (50 sets), GO:BP (7,658) and Reactome (1,615), as exported by msigdbr 7.5.1.
+  Benjamini-Hochberg adjustment is applied within each collection and contrast.
+
+## 8. Cross-study synthesis and confounding (`workflow/scripts/cross_study_synthesis.py`)
+
+- **No count pooling and no batch correction across studies.** A rank check on the design
+  matrix shows region is not estimable once study is in the model
+  (`results/synthesis/region_study_aliasing.json`): each dataset belongs to exactly one region.
+  Batch correction would either remove any regional signal or invent one (Nygaard et al. 2016).
+- **Pathway-level comparison.**
+  - Hallmark NES values from every within-study contrast form one matrix.
+  - Pairs of contrasts are compared by Spearman correlation of NES, and by sign agreement
+    among pathways significant in both (padj < 0.05).
+  - The comparison is descriptive. Theme pairs (`docs/screening_report.md` §4) are compared
+    like for like, and agreement in direction is reported without a cross-study p-value.
+- **Variance partition (illustration).** Counts merged on shared genes are converted to
+  log-CPM, and PCA is run on the 2,000 most variable genes. For each component the code
+  reports the variance explained by study and the additional variance explained by the
+  within-study condition.
+
+## 9. Validation
+
+- **Synthetic end-to-end test** (`tests/test_pipeline_e2e.py`). A random 60-gene
+  transcriptome is generated (80 transcripts; every third gene has two isoforms). Paired-end
+  reads (60,000 pairs, 2 × 75 bp) are simulated for two groups of three samples, with 16 genes
+  planted up or down fourfold. The real quantification script and DESeq2/fgsea code are run
+  on these reads. The test requires:
+  - at least 14 of the 16 planted genes recovered at padj < 0.05;
+  - at most 2 false positives;
+  - a median log2FC near 2;
+  - enrichment of the planted gene set.
+- **Unit tests** cover the BLAST database decoder (round trip through `makeblastdb`), title
+  parsing, gill detection, label matching (one-to-one enforcement), screening gates and class
+  rules, and QC flags.
+- **Replication checks against the publications.**
+  - DEG counts and directions are compared with Król et al. 2020 (E-MTAB-8855) and Talbot
+    et al. 2021 (GSE179972), where the papers report comparable contrasts.
+  - Differences are expected: reference assembly, depth (6 M spots), quantifier and model all
+    differ. Large discrepancies are investigated, not tuned away.
+- **Sensitivity analyses.**
+  - Depth: 6 M spots vs full depth for one run.
+  - PRJNA852873 without the outlier sample A25, which the authors excluded.
+  - Mean-collapse instead of max-|stat| in enrichment.
+
+## 10. Limitations
+
+1. **Region is aliased with study.**
+   - Each region is represented by different laboratories, stocks, life stages, disease
+     models, sample types and sequencing set-ups.
+   - No analysis here can attribute a difference to geography. Cross-region statements are
+     limited to whether similar biological contrasts give similar pathway directions.
+2. **Geographic evidence is weak for most public data.**
+   - 21 of the 38 gill projects have none.
+   - Among the reprocessed datasets, PRJNA852873's "Scotland" comes from team notes only.
+   - Chile (GSE293344) rests on a second-hand view of the GEO record.
+3. **Biological contrasts are only partly matched.** The two seawater contrasts differ:
+   - E-MTAB-8276 is a 24 h challenge.
+   - The duration in PRJNA816922 is not recorded.
+
+   The AGD pair compares a whole-arch time course with lesion biopsies. The gill disease pair
+   compares a PGD score with damaged vs non-damaged tissue.
+4. **Reduced depth.**
+   - Only the first 6 M spots are used, so power for low-count genes is lower than in the
+     original studies.
+   - The first spots are not a random sample of the run. Tile effects on quality are possible,
+     although transcript composition should not depend on read order.
+   - The depth sensitivity check covers a single run.
+5. **Reference.**
+   - The RefSeq transcriptome was quantified without genome decoys, so intronic or
+     intergenic reads can be assigned to similar transcripts. Mapping rates are therefore not
+     directly comparable with decoy-aware pipelines.
+   - The original studies used ICSASG_v2, so gene identifiers differ and published gene lists
+     are compared only by count and direction.
+6. **Ohnologues and orthology.**
+   - About two salmon genes map to each human gene, and collapsing them by the largest
+     |stat| favours extreme values.
+   - Genes without a filtered human orthologue are invisible to the pathway analysis. That is
+     8,182 of the 42,519 genes with a protein (19%), plus the 8,045 genes without one
+     (non-coding).
+   - Human gene sets may describe gill biology poorly, for example ionocyte or mucous-cell
+     programmes.
+7. **Technical heterogeneity.** Layouts and read lengths differ (single-end 101 bp to
+   paired-end 2 × 150 bp). So do library preparations (unstranded or stranded) and sample
+   types (arch, filament, biopsy, lesion). Within-study contrasts are unaffected, but this
+   heterogeneity is a further reason not to compare absolute expression across studies.
+8. **Small groups.**
+   - GSE166760 has 3–4 fish per group and GSE293344 has 3, so power is low and null results
+     are uninformative.
+   - In the GSE179972 time course, each time point has different fish and there are no
+     time-matched controls.
+9. **Metadata verification.**
+   - GEO, ENA and ArrayExpress pages were not accessible. Labels come from SRA attributes and
+     published tables.
+   - Items marked [VERIFY] need a human check.
+   - Curation and scoring were done by an AI assistant and have not been double-scored.
+10. **Snapshot dependence.** The SRA metadata and BLAST snapshots are pinned. Newer
+    submissions and newer annotation releases are not included.

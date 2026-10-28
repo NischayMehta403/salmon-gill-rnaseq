@@ -4,7 +4,7 @@ PRJNA852873	PRJNA852873	C1_within_study_location	18	Scotland	24	freshwater reari
 PRJNA517818	PRJNA517818	C1_within_study_location	17	Unknown	34	infectious salmon anaemia virus (ISAV) challenge, isolates CA/NS and CA/NL; smolt gills	False
 PRJEB122990	PRJEB122990	C1_within_study_location	17	Unknown	48	autumn vs spring smolts sampled at two anonymised sites and two times	False
 PRJNA1252754	PRJNA1252754	C1_within_study_location	13	Unknown	18	farmed vs wild fish gills at two time points	False
-PRJEB34224	E-MTAB-8276	C2_within_study_de	19	Norway	167	smoltification - photoperiod history and 24 h seawater challenge	False
+PRJEB34224	E-MTAB-8276	C2_within_study_de	19	Norway	167	smoltification - photoperiod history and 24 h seawater challenge	True
 PRJNA701915	GSE166760	C2_within_study_de	19	Australia	14	amoebic gill disease; dual host-parasite RNA-seq of lesion biopsies	True
 PRJNA745995	GSE179972	C2_within_study_de	19	Ireland	30	early amoebic gill disease (P. perurans immersion challenge), 0-16 days post inoculation	True
 PRJNA816922	PRJNA816922	C2_within_study_de	19	USA	35	smolts in freshwater or seawater, with or without an acute handling stressor	True

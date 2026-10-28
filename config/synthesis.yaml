@@ -1,0 +1,33 @@
+# Cross-study synthesis settings (workflow/scripts/cross_study_synthesis.py).
+# The theme pairs were fixed on 2026-10-28, before any within-study result was inspected
+# (DECISIONS.md D-011). Every other pair of contrasts is still reported in
+# results/synthesis/hallmark_contrast_concordance.tsv, so the pairs cannot be cherry-picked.
+
+collection: msigdb_v7.5.1_hallmark
+alpha: 0.05
+# Factors that are blocks rather than conditions (excluded when defining "condition").
+blocking_factors: [tank]
+
+# Fixed display order and labels (short: two-line label for narrow column groups).
+datasets:
+  - {id: E-MTAB-8855, label: "Scotland · PGD-scored farms (E-MTAB-8855)", short: "Scotland\nPGD"}
+  - {id: PRJNA1244153, label: "Chile · complex gill disease (GSE293344)", short: "Chile\nCGD"}
+  - {id: GSE179972, label: "Ireland · AGD challenge (GSE179972)", short: "Ireland\nAGD"}
+  - {id: GSE166760, label: "Australia · AGD lesions (GSE166760)", short: "Australia\nAGD"}
+  - {id: PRJNA816922, label: "USA · smolts FW/SW x stress (PRJNA816922)", short: "USA\nFW/SW"}
+  - {id: E-MTAB-8276, label: "Norway · 24 h seawater challenge (E-MTAB-8276)", short: "Norway\nSW 24 h"}
+  - {id: PRJNA852873, label: "Scotland [VERIFY] · RAS vs loch (PRJNA852873)", short: "Scotland?\nRAS/loch"}
+
+theme_pairs:
+  - theme: amoebic gill disease
+    a: "GSE179972:d16_vs_d00"
+    b: "GSE166760:lesion_vs_naive"
+    rationale: "latest (most advanced) time point of the Irish challenge vs established lesions in Australia"
+  - theme: multifactorial / complex gill disease
+    a: "E-MTAB-8855:PGD3_vs_PGD1"
+    b: "PRJNA1244153:CGDdt_vs_Control"
+    rationale: "gross gill score 3 vs 1 within Scottish farms vs damaged gill tissue vs healthy fish in Chile"
+  - theme: seawater exposure of smolts
+    a: "PRJNA816922:SW_control_vs_FW_control"
+    b: "E-MTAB-8276:SW_vs_FW"
+    rationale: "seawater vs fresh water in unstressed smolts (USA) vs 24 h seawater challenge (Norway)"

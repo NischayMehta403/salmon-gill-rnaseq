@@ -118,6 +118,8 @@ PRJEB34224:
   region: "Norway"
   confounders: [single-end 101 bp]
   scores: {C01: 1, C02: 3, C03: 2, C04: 1, C06: 2, C08: 2, C09: 2, C10: 1, C11: 0}
+  analysed: true
+  analysis_note: "SP->LL photoperiod arm only (35 of 167 samples; D-010)"
 
 PRJNA552604:
   label: "PRJNA552604"
@@ -334,7 +336,7 @@ PRJNA816922:
   theme: "smoltification / seawater"
   design: "salinity (FW 17 / SW 18) x treatment (control 20 / stress 15)"
   stage: "smolt"
-  geography: {stock: "USDA National Cold Water Marine Aquaculture Center (Franklin, Maine, USA) per BioSample birth_location", site: not stated, country: USA, evidence: repository BioSample attribute}
+  geography: {stock: "USDA National Cold Water Marine Aquaculture Center per BioSample birth_location (the centre is in Franklin, Maine [VERIFY])", site: "not stated (rearing and sampling site not recorded)", country: USA, evidence: repository BioSample attribute}
   region: "USA"
   confounders: ["single-end 101 bp, ~4 M reads per sample"]
   scores: {C01: 1, C02: 3, C03: 2, C04: 2, C06: 2, C08: 1, C09: 2, C10: 1, C11: 0}

@@ -40,3 +40,4 @@ analyses:
   - config/analyses/PRJNA852873.yaml
   - config/analyses/PRJNA816922.yaml
   - config/analyses/PRJNA1244153.yaml
+  - config/analyses/E-MTAB-8276.yaml

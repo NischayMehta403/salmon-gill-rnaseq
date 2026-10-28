@@ -1,0 +1,55 @@
+import importlib.util
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+from sgr import replication  # noqa: E402
+
+_spec = importlib.util.spec_from_file_location("css", ROOT / "workflow/scripts/cross_study_synthesis.py")
+css = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(css)
+
+
+def _fgsea(contrast_id, nes, padj):
+    paths = [f"P{i}" for i in range(len(nes))]
+    return pd.DataFrame({"pathway": paths, "NES": nes, "padj": padj, "contrast_id": contrast_id})
+
+
+def test_pair_stats_counts_agreement_among_jointly_significant_pathways():
+    fg = pd.concat([_fgsea("A:x", [2.0, 1.5, -1.8, 0.2, -0.1], [0.01, 0.01, 0.01, 0.9, 0.9]),
+                    _fgsea("B:y", [1.9, -1.4, -1.7, 0.1, 0.3], [0.01, 0.01, 0.01, 0.9, 0.9])])
+    r = css.concordance(fg).iloc[0]
+    assert r.pathways_sig_in_both == 3
+    assert r.sig_same_direction == 2 and r.sig_opposite_direction == 1
+    assert r.shared_opposite_direction == "P1" and not r.same_dataset
+
+
+def test_theme_pairs_reports_missing_contrasts():
+    fg = _fgsea("A:x", [1.0, 2.0, 3.0, 4.0], [0.5] * 4)
+    out = css.theme_pairs(fg, [{"theme": "t", "a": "A:x", "b": "B:missing"}])
+    assert "not available" in out.rationale.iloc[0]
+
+
+def test_region_is_not_estimable_when_constant_within_study():
+    s = pd.DataFrame({"dataset": ["d1"] * 3 + ["d2"] * 3 + ["d3"] * 3,
+                      "region": ["Norway"] * 3 + ["Scotland"] * 3 + ["Norway"] * 3})
+    a = css.aliasing(s)
+    assert a["rank_study_only"] == 3 and not a["region_estimable_given_study"]
+    s.loc[0, "region"] = "Scotland"  # region now varies inside d1
+    assert css.aliasing(s)["region_estimable_given_study"]
+
+
+def test_replication_counts_at_published_thresholds(tmp_path):
+    de = pd.DataFrame({"gene_id": list("abcde"), "padj": [0.001, 0.004, 0.02, 0.001, np.nan],
+                       "log2FC_mle": [2.0, -1.5, 3.0, 0.5, 4.0]})
+    (tmp_path / "D").mkdir()
+    de.to_csv(tmp_path / "D" / "de_c1.tsv.gz", sep="\t", index=False)
+    pub = {"D": {"source": "s", "method": "m", "threshold": {"padj": 0.01, "abs_log2fc": 1},
+                 "targets": [{"contrast": "c1", "published_contrast": "c1", "degs": 4, "quote": "q"}]}}
+    r = replication.compare(pub, tmp_path).iloc[0]
+    assert (r.ours_degs, r.ours_up, r.ours_down, r.ours_genes_tested) == (2, 1, 1, 4)
+    assert r.ratio_ours_to_published == 0.5

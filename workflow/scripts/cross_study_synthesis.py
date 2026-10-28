@@ -14,8 +14,12 @@
    component is then decomposed into the variance explained by study versus by the
    within-study condition.
 
+3. Pre-specified theme pairs (config/synthesis.yaml, D-011): the same statistics for the
+   pairs of contrasts that ask a similar biological question in two regions, plus the
+   pathways significant in both.
+
 Usage: cross_study_synthesis.py --results results --curation config/dataset_curation.yaml
-         --analyses config/analyses --outdir results/synthesis
+         --analyses config/analyses --synthesis config/synthesis.yaml --outdir results/synthesis
 """
 from __future__ import annotations
 
@@ -47,20 +51,42 @@ def load_fgsea(results: Path, collection: str = HALLMARK) -> pd.DataFrame:
     return out
 
 
+def pair_stats(nes: pd.DataFrame, padj: pd.DataFrame, a: str, b: str, alpha: float = 0.05) -> dict:
+    both = nes[[a, b]].dropna()
+    rho, p = spearmanr(both[a], both[b]) if len(both) > 3 else (np.nan, np.nan)
+    sig = (padj[a] < alpha) & (padj[b] < alpha)
+    agree = np.sign(nes.loc[sig, a]) == np.sign(nes.loc[sig, b])
+    return {"contrast_a": a, "contrast_b": b, "same_dataset": a.split(":")[0] == b.split(":")[0],
+            "pathways_compared": len(both), "spearman_rho_nes": rho, "spearman_p": p,
+            "pathways_sig_in_both": int(sig.sum()), "sig_same_direction": int(agree.sum()),
+            "sig_opposite_direction": int((~agree).sum()),
+            "shared_same_direction": ";".join(sorted(agree[agree].index)),
+            "shared_opposite_direction": ";".join(sorted(agree[~agree].index))}
+
+
 def concordance(fg: pd.DataFrame, alpha: float = 0.05) -> pd.DataFrame:
     nes = fg.pivot_table(index="pathway", columns="contrast_id", values="NES")
     padj = fg.pivot_table(index="pathway", columns="contrast_id", values="padj")
+    return pd.DataFrame([pair_stats(nes, padj, a, b, alpha) for a, b in itertools.combinations(nes.columns, 2)])
+
+
+def theme_pairs(fg: pd.DataFrame, pairs: list[dict], alpha: float = 0.05) -> pd.DataFrame:
+    nes = fg.pivot_table(index="pathway", columns="contrast_id", values="NES")
+    padj = fg.pivot_table(index="pathway", columns="contrast_id", values="padj")
     rows = []
-    for a, b in itertools.combinations(nes.columns, 2):
-        both = nes[[a, b]].dropna()
-        rho, p = spearmanr(both[a], both[b]) if len(both) > 3 else (np.nan, np.nan)
-        sig = (padj[a] < alpha) & (padj[b] < alpha)
-        same = int((np.sign(nes.loc[sig, a]) == np.sign(nes.loc[sig, b])).sum())
-        rows.append({"contrast_a": a, "contrast_b": b, "same_dataset": a.split(":")[0] == b.split(":")[0],
-                     "pathways_compared": len(both), "spearman_rho_nes": rho, "spearman_p": p,
-                     "pathways_sig_in_both": int(sig.sum()), "sig_same_direction": same,
-                     "sig_opposite_direction": int(sig.sum()) - same})
+    for tp in pairs:
+        if tp["a"] in nes and tp["b"] in nes:
+            rows.append({"theme": tp["theme"], **pair_stats(nes, padj, tp["a"], tp["b"], alpha),
+                         "rationale": tp.get("rationale", "")})
+        else:
+            rows.append({"theme": tp["theme"], "contrast_a": tp["a"], "contrast_b": tp["b"],
+                         "rationale": "not available: one or both contrasts have no results yet"})
     return pd.DataFrame(rows)
+
+
+def _span(values: pd.Series) -> str:
+    v = sorted({int(float(x)) for x in values.dropna()})
+    return "" if not v else str(v[0]) if len(v) == 1 else f"{v[0]}-{v[-1]}"
 
 
 def design_table(curation: dict, analyses: dict) -> pd.DataFrame:
@@ -71,26 +97,42 @@ def design_table(curation: dict, analyses: dict) -> pd.DataFrame:
         sheet = pd.read_csv(spec["sample_sheet"], sep="\t", dtype=str)
         rows.append({"dataset": aid, "bioproject": spec["bioproject"], "region": cur.get("region"),
                      "theme": cur.get("theme"), "stock": geo.get("stock"), "site": geo.get("site"),
-                     "stage": cur.get("stage"), "layout": sheet.layout.iloc[0],
-                     "read_length_total_bp": sheet.read_length.iloc[0], "n_samples": len(sheet),
+                     "stage": cur.get("stage"), "layout": "; ".join(sorted(set(sheet.layout))),
+                     "read_length_total_bp": _span(sheet.read_length), "n_samples": len(sheet),
                      "design": spec["design"]})
     return pd.DataFrame(rows)
 
 
-def aliasing(design: pd.DataFrame) -> dict:
-    """Rank check: does adding region to a model that already has study add any column?"""
-    study = pd.get_dummies(design["dataset"]).astype(float)
-    region = pd.get_dummies(design["region"]).astype(float)
-    r_study = np.linalg.matrix_rank(study.to_numpy())
-    r_both = np.linalg.matrix_rank(np.hstack([study.to_numpy(), region.to_numpy()]))
-    return {"datasets": int(len(design)), "regions": int(design.region.nunique()),
+def aliasing(samples: pd.DataFrame) -> dict:
+    """Sample-level rank check. With one row per sample, does adding region indicators to a
+    model that already has study indicators add any column? It does only if region varies
+    within at least one study."""
+    study = pd.get_dummies(samples["dataset"]).astype(float).to_numpy()
+    region = pd.get_dummies(samples["region"]).astype(float).to_numpy()
+    r_study = np.linalg.matrix_rank(study)
+    r_both = np.linalg.matrix_rank(np.hstack([study, region]))
+    within = samples.groupby("dataset").region.nunique()
+    return {"samples": int(len(samples)), "datasets": int(samples.dataset.nunique()),
+            "regions": int(samples.region.nunique()),
             "rank_study_only": int(r_study), "rank_study_plus_region": int(r_both),
             "region_estimable_given_study": bool(r_both > r_study),
-            "note": "Each dataset belongs to exactly one region, so region columns are sums of "
-                    "study columns: no region effect can be separated from study."}
+            "datasets_with_more_than_one_region": sorted(within[within > 1].index),
+            "note": "Region is constant within every dataset, so each region indicator is a sum of "
+                    "study indicators: no region effect can be separated from study."
+                    if r_both == r_study else "Region varies within at least one dataset."}
 
 
-def merged_pca(results: Path, analyses: dict, condition_col: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
+def sample_regions(design: pd.DataFrame, analyses: dict) -> pd.DataFrame:
+    rows = []
+    for _, d in design.iterrows():
+        sheet = pd.read_csv(analyses[d.dataset]["sample_sheet"], sep="\t", dtype=str)
+        rows.append(pd.DataFrame({"dataset": d.dataset, "sample_id": sheet.sample_id, "region": d.region}))
+    return pd.concat(rows, ignore_index=True)
+
+
+def merged_pca(results: Path, analyses: dict, condition_cols: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """PCA of log-CPM on genes kept in every dataset. "Condition" is the combination of a
+    dataset's non-blocking design factors, so R2 for condition is measured within study."""
     mats, meta = [], []
     for aid, spec in analyses.items():
         f = results / "de" / aid / "gene_counts.tsv.gz"
@@ -101,7 +143,8 @@ def merged_pca(results: Path, analyses: dict, condition_col: dict) -> tuple[pd.D
         c = c[[s for s in c.columns if s in sheet.index]]
         mats.append(c.add_prefix(f"{aid}|"))
         for s in c.columns:
-            meta.append({"sample": f"{aid}|{s}", "dataset": aid, "condition": f"{aid}:{sheet.at[s, condition_col[aid]]}"})
+            cond = "_".join(str(sheet.at[s, f]) for f in condition_cols[aid])
+            meta.append({"sample": f"{aid}|{s}", "dataset": aid, "condition": f"{aid}:{cond}"})
     if len(mats) < 2:
         return pd.DataFrame(), pd.DataFrame()
     m = pd.concat(mats, axis=1, join="inner").fillna(0)
@@ -133,9 +176,12 @@ def main(argv=None) -> int:
     ap.add_argument("--results", type=Path, default=Path("results"))
     ap.add_argument("--curation", type=Path, default=Path("config/dataset_curation.yaml"))
     ap.add_argument("--analyses", type=Path, default=Path("config/analyses"))
+    ap.add_argument("--synthesis", type=Path, default=Path("config/synthesis.yaml"))
     ap.add_argument("--outdir", type=Path, default=Path("results/synthesis"))
     args = ap.parse_args(argv)
     args.outdir.mkdir(parents=True, exist_ok=True)
+    synth = yaml.safe_load(open(args.synthesis))
+    alpha = float(synth.get("alpha", 0.05))
     curation = yaml.safe_load(open(args.curation))
     analyses = {}
     for p in sorted(args.analyses.glob("*.yaml")):
@@ -143,18 +189,21 @@ def main(argv=None) -> int:
         analyses[s["id"]] = s
     design = design_table(curation, analyses)
     design.to_csv(args.outdir / "design_by_dataset.tsv", sep="\t", index=False)
-    (args.outdir / "region_study_aliasing.json").write_text(json.dumps(aliasing(design), indent=1))
+    (args.outdir / "region_study_aliasing.json").write_text(
+        json.dumps(aliasing(sample_regions(design, analyses)), indent=1))
 
-    fg = load_fgsea(args.results)
+    fg = load_fgsea(args.results, synth.get("collection", HALLMARK))
     if not fg.empty:
         fg.to_csv(args.outdir / "hallmark_fgsea_all_contrasts.tsv", sep="\t", index=False)
         fg.pivot_table(index="pathway", columns="contrast_id", values="NES").to_csv(
             args.outdir / "hallmark_nes_matrix.tsv", sep="\t")
-        concordance(fg).to_csv(args.outdir / "hallmark_contrast_concordance.tsv", sep="\t", index=False)
+        concordance(fg, alpha).to_csv(args.outdir / "hallmark_contrast_concordance.tsv", sep="\t", index=False)
+        theme_pairs(fg, synth.get("theme_pairs", []), alpha).to_csv(
+            args.outdir / "theme_pairs.tsv", sep="\t", index=False)
 
-    condition_col = {aid: next(iter(s["factors"])) if len(s["factors"]) == 1 else
-                     [f for f in s["factors"] if f not in ("tank", "pgd")][0] for aid, s in analyses.items()}
-    pcs, var = merged_pca(args.results, analyses, condition_col)
+    blocks = set(synth.get("blocking_factors", []))
+    condition_cols = {aid: [f for f in s["factors"] if f not in blocks] for aid, s in analyses.items()}
+    pcs, var = merged_pca(args.results, analyses, condition_cols)
     if not pcs.empty:
         pcs.to_csv(args.outdir / "merged_pca_samples.tsv", sep="\t", index=False)
         var.to_csv(args.outdir / "merged_pca_variance_partition.tsv", sep="\t", index=False)
