@@ -29,25 +29,31 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` to do · `[!]` blocked (reason 
 - [x] Extract RefSeq *S. salar* transcriptome from the BLAST database (D-004)
 - [x] tx2gene table; Salmon index; human RefSeq Select proteins; DIAMOND orthology
 - [x] Snakemake workflow: S3 download → fastp → Salmon → tximport → DESeq2 → fgsea
-- [x] Synthetic end-to-end test; unit tests (47 tests + 1 BLAST round-trip test, plus the end-to-end test)
+- [x] Tissue-identity check (D-013) and library-profile check (D-015)
+- [x] Synthetic end-to-end test; unit tests (51 tests + 1 BLAST round-trip test, plus the end-to-end test)
 - [x] Depth/mode benchmark (D-008)
 
 ## 6 · Analysis
-- [~] Quantify 7 datasets, 188 samples (queue in `work/queue_next.sh`; log `work/logs/`).
-      Done: GSE179972, PRJNA816922. Running: E-MTAB-8276, then E-MTAB-8855, PRJNA1244153,
-      PRJNA852873, GSE166760
-- [~] Within-study DE and enrichment per dataset (done for the two finished datasets)
+- [x] Quantify 7 datasets, 188 runs (10.2 h on 4 cores); 184 runs analysed
+- [x] Within-study DE and enrichment for all 7 datasets (23 contrasts)
 - [x] Tissue-identity check: 4 GSE179972 runs have a liver profile and are excluded (D-013)
 - [x] Library-profile check: PRJNA816922 is 3'-end and is counted without length offset (D-015)
-- [~] Replication checks: Talbot 2021 4 dpi 5,159 vs 4,838 DEGs; Król 2020 pending
-- [~] Sensitivity: depth check done (6 M vs full: log-CPM r 0.991); PRJNA852873 without A25,
-      E-MTAB-8276 by day, GSE179972 all 30 runs and mean-collapse run after the queue
-      (`workflow/run_sensitivity.sh`)
-- [ ] Cross-study pathway synthesis; region/study aliasing; merged PCA variance partition
+- [x] Replication checks: Talbot 2021 (4 dpi 5,159 vs 4,838 DEGs); Król 2020 (same order,
+      about half the published transcript counts)
+- [x] Sensitivity: depth, A25, mean-collapse, by-day (D-012); all-30 GSE179972 (D-013); length
+      offset (D-015); S44 (D-016); sex (D-017); paired GSE166760 (D-018); theme-pair variants
+- [x] Cross-study synthesis: region/study aliasing (rank 7 = 7, 184 samples); merged PCA
+      variance partition; theme pairs ranked among 225 cross-study pairs; seawater marker genes
+- [x] Figures 5–10 (reviewed for overlap and legibility)
 
 ## 7 · Reporting and QA
 - [x] Literature review; screening report; methods & limitations; compute requirements;
       data access & provenance
-- [ ] Feasibility report (manuscript-style)
-- [x] README with reproduction guide; HANDOFF.md (updated as results arrive)
-- [ ] QA pass (tests, large-file check, citations); commit and push
+- [x] Feasibility report (manuscript-style draft, `docs/feasibility_report.md`)
+- [x] README with reproduction guide; HANDOFF.md
+- [x] QA pass (tests, large-file check, citations); commit and push
+
+## 8 · Open (needs the repository owner or wider network access)
+- [ ] [VERIFY] items in `HANDOFF.md` §3 (GEO/ENA/ArrayExpress pages, paywalled papers)
+- [ ] Decide whether to report the GSE179972 liver runs to the authors or GEO (`HANDOFF.md` §4)
+- [ ] Choose a licence; decide on a pull request

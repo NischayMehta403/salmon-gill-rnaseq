@@ -1,14 +1,42 @@
 # Comparative feasibility analysis of public Atlantic salmon gill RNA-seq datasets across aquaculture regions
 
 *Draft for internal review, 2026-10-28. AI-assisted (Claude Code; DECISIONS.md D-007). Not peer
-reviewed, not submitted.*
-
-<!-- RESULTS-PENDING: sections marked "pending" are completed from results/ when the
-     analyses finish. Every number must come from a committed table. -->
+reviewed, not submitted. Every number below comes from a committed table under `results/`.*
 
 ## Abstract
 
-*(pending)*
+Public RNA-seq data are an obvious way to ask whether Atlantic salmon gill biology differs
+between aquaculture regions. We inventoried every *Salmo salar* gill RNA-seq project in the
+NCBI SRA metadata snapshot of 2026-10-27: 38 BioProjects, 4,942 runs. We scored them with a
+transparent rubric, and reprocessed seven datasets from six regions (188 runs) through one
+tested pipeline.
+
+Two problems that the metadata did not show came to light:
+- four GSE179972 runs labelled as 7-day gill samples are liver transcriptomes;
+- one dataset is a 3'-end library.
+
+With these handled, the pipeline reproduced published results where they were comparable
+(4 dpi in GSE179972: 5,159 vs 4,838 DEGs). It also recovered the seawater switch in gill
+ionocyte genes in two regions.
+
+A regional effect was not estimable. Each dataset comes from a single region (design rank 7
+with or without region, 184 samples). Study explained 82–98% of the variance of each of the
+first five principal components of the merged data, and the 3'-end library alone defined the
+first.
+
+Three cross-region theme pairs were fixed before the results were seen. They gave mixed
+answers:
+- **Gill damage (Scotland and Chile): agreement.** Hallmark NES Spearman ρ = 0.54, third of
+  225 cross-study pairs.
+- **Seawater exposure (USA and Norway): moderate agreement that depends on sampling day.**
+  ρ = 0.34, or 0.06–0.67 for single days.
+- **Amoebic gill disease (Ireland and Australia): strong disagreement.** ρ = −0.77, with all
+  19 jointly significant pathways in opposite directions. The pattern is consistent with
+  design differences: a whole-arch time course against day-0 controls, and lesion biopsies
+  against naive fish.
+
+The public record supports within-study analyses and descriptive cross-study comparisons. It
+does not support regional inference. We describe a study design that would.
 
 ## 1. Introduction
 
@@ -38,7 +66,8 @@ reviewed in `docs/literature_review.md`.
 ## 2. Methods (summary)
 
 Full methods are in `docs/methods_and_limitations.md`. Provenance is in
-`docs/data_access_and_provenance.md`.
+`docs/data_access_and_provenance.md`. Every analysis choice and deviation is recorded in
+`DECISIONS.md`.
 
 - **Discovery.** Every *S. salar* run in the NCBI SRA metadata snapshot of 2026-10-27 was
   scanned (45.0 million runs). A sample counted as gill only when a tissue-describing field
@@ -49,19 +78,30 @@ Full methods are in `docs/methods_and_limitations.md`. Provenance is in
     sequencing centre.
   - Ordered rules that assign each dataset a comparability class (`config/screening_rubric.yaml`).
 - **Reprocessing.**
-  - Seven datasets (188 samples, six regions) went through one Snakemake workflow: first
-    6 M spots per run, fastp, then Salmon against 96,661 RefSeq *S. salar* transcripts.
+  - Seven datasets (188 runs, six regions) went through one Snakemake workflow: first 6 M
+    spots per run, fastp, then Salmon against 96,661 RefSeq *S. salar* transcripts.
   - Genes were summarised with tximport, and DESeq2 tested each study's own design (apeglm
     shrinkage, BH adjustment).
   - Enrichment used fgsea on MSigDB Hallmark, GO:BP and Reactome via DIAMOND human
     orthologues.
+- **Sample and library checks.**
+  - Every run was scored with a priori liver and gill marker panels (D-013).
+  - One run per dataset was mapped with read positions recorded, to class the library as
+    full-length or 3'-end and to record strandedness (D-015).
 - **Replication.** DEG counts were recomputed at the authors' thresholds and compared with
   Król et al. 2020 and Talbot et al. 2021.
-- **Cross-study.** A sample-level rank check tested whether region is estimable given study.
-  Hallmark NES values were compared for three cross-region theme pairs fixed in advance
-  (D-011). A merged PCA measured how much variance study and condition explain.
-- **Sensitivity.** Four analyses: depth, outlier exclusion, ohnologue collapse and
-  day-specific contrasts (D-012).
+- **Cross-study.**
+  - A sample-level rank check tested whether region is estimable given study.
+  - Hallmark NES values were compared for three cross-region theme pairs fixed in advance
+    (D-011). Each pair was ranked against all cross-study pairs of contrasts.
+  - A merged PCA measured how much variance study and condition explain.
+- **Sensitivity.**
+  - Four analyses fixed in advance: depth, an outlier the authors excluded, ohnologue
+    collapse, and day-specific contrasts (D-012).
+  - Five more, added after the results were seen and reported as such: the GSE179972 run
+    exclusion (D-013), a library-specific count model (D-015), an outlier (D-016), sex
+    adjustment (D-017) and a paired design (D-018).
+  - Variants of each theme pair.
 
 ## 3. Results
 
@@ -102,32 +142,76 @@ four C1 datasets contrast:
 
 ### 3.3 Uniform reprocessing and QC
 
-*(pending: `results/qc/*/qc_summary.tsv`, Figure 5)*
+All 188 runs were quantified. No run failed the read-level QC flags (Figure 5;
+`results/tables/dataset_summary.tsv`).
+
+| Dataset (region) | Runs analysed | Layout | Library | Reads after fastp (median, M) | Mapped (median) | rRNA reads (median) |
+|---|---|---|---|---|---|---|
+| E-MTAB-8855 (Scotland) | 44 of 44 | paired 2 × 50 | stranded, full-length | 11.9 | 86.8% | 1.1% |
+| PRJNA1244153 (Chile) | 9 of 9 | paired | stranded, full-length | 11.9 | 69.6% | 44.9% |
+| GSE179972 (Ireland) | 26 of 30 | paired 2 × 150 | unstranded, full-length | 11.9 | 90.4% | 0.5% |
+| GSE166760 (Australia) | 11 of 11 | paired 2 × 150 | stranded, full-length | 11.6 | 85.0% | 1.7% |
+| PRJNA816922 (USA) | 35 of 35 | single 101 | sense-stranded, **3'-end** | 4.1 | 72.3% | 14.8% |
+| E-MTAB-8276 (Norway) | 35 of 35 | single 101 | stranded, full-length | 6.0 | 82.1% | 2.0% |
+| PRJNA852873 (Scotland [VERIFY]) | 24 of 24 | paired 2 × 150 | unstranded, full-length | 11.9 | 87.1% | 0.9% |
+
+Three findings came from these checks, not from the metadata:
+
+- **Four GSE179972 runs are liver, not gill** (D-013). Runs SRR15110223–SRR15110226,
+  labelled 7 dpi gill, take 13–18% of their transcripts from hepatocyte plasma-protein genes:
+  albumin, apolipoproteins, fibrinogens, transferrin and hemopexin. Gill ionocyte transporters
+  are 15–30 TPM, against 1,671–4,555 TPM in the other runs
+  (`results/qc/GSE179972/tissue_identity.tsv`; Figure 5, right).
+  - These runs match, by exact read count, the libraries labelled 7 dpi F2–F5 in the paper's
+    Table S1.
+  - The paper reports that "four of the six AGD-affected samples at 7 dpi clustered together"
+    on a PC1 that explained 70% of the variance (Talbot et al. 2021).
+  - They were excluded. No other run in any dataset was flagged.
+- **PRJNA816922 is a 3'-end library** (D-015). Read starts pile up at the 3' end of
+  transcripts: 60% fall in the last 500 nt, against 9–20% in the other six datasets
+  (`results/qc/position_bias.tsv`). Its genes are counted without tximport's length offset.
+  The choice changes little (DEG Jaccard 0.96–0.98) but is the correct model.
+- **Library composition varies widely.**
+  - rRNA takes 34–65% of reads in the Chilean dataset, against 0.5–2% in five others, so its
+    effective depth is lower.
+  - Strandedness also differs between studies.
+
+**Depth.** On one run with 23.5 M fragments, the 6 M-spot cap agrees with full depth at
+log-CPM r = 0.991 (0.995 in the top expression quartile, 0.74 in the bottom one). It loses
+20% of the genes with at least 10 reads (`results/qc/subsampling_sensitivity/`).
 
 ### 3.4 Within-study results and replication of published findings
 
 DEG counts are at padj < 0.05 with no fold-change cut-off, unless stated otherwise
-(`results/de/*/de_summary.tsv`; Figure 7). Per-dataset reports, with top genes and pathways,
-are in `results/reports/`.
-
-*(pending: summary table for all seven datasets, Figures 6–7)*
+(`results/de/*/de_summary.tsv`; Figure 7). Within-study PCA is in Figure 6. Per-dataset
+reports, with top genes, top pathways and curator notes, are in `results/reports/`.
 
 **Ireland: AGD challenge (GSE179972; 26 of 30 runs).**
-- **Exclusion.** Four 7 dpi runs have a liver expression profile and are excluded (§3.3; D-013).
 - **Replication of Talbot et al. (2021) at their threshold.** 4 dpi vs 0 dpi gives 5,159 DEGs
   (2,031 up, 3,128 down), against 4,838 published (1,853 up, 2,985 down), a ratio of 1.07
   (`results/tables/replication_checks.tsv`). The share of up-regulated genes is below one half
   at 4, 14 and 16 dpi (0.39, 0.44 and 0.40), as in the paper (0.38, 0.48 and 0.45).
-- **7 dpi.** The published shift towards up-regulation at 7 dpi (59.6% up) is not seen
-  without the liver-profile runs. With two fish, 7 dpi gives 282 DEGs, 38% of them up. With
-  all 30 runs (sensitivity analysis) it gives *(pending)* DEGs.
+- **7 dpi.** With the two remaining fish, 7 dpi gives 282 DEGs, 38% of them up. With all 30
+  runs (sensitivity analysis), 7 dpi gives 9,572 DEGs, 53% up. This is close to the paper's
+  pattern (59.6% up; 9,469 genes significant only at 7 dpi). The four liver runs also inflate
+  the dispersion of every contrast: with them, 4 dpi falls to 1,728 DEGs.
 - **Pathways.** Every time point shows the same direction: oxidative phosphorylation, MYC
   targets, mTORC1 signalling and the unfolded protein response are lower than at 0 dpi, and
-  myogenesis is higher. Only 0 dpi fish were sequenced as controls, so these shifts combine
-  infection with time in the trial.
+  myogenesis is higher. This already holds at 4 dpi, before lesions are visible. Only 0 dpi
+  fish were sequenced as controls, so these shifts combine infection with time in the trial.
+
+**Australia: AGD lesions (GSE166760; 11 biopsies).**
+- **Lesions.** Lesion vs naive gives 8,488 DEGs, distal (non-lesion) tissue vs naive 3,463, and
+  lesion vs distal 2,117. In both lesion and distal tissue, MYC and E2F targets, mTORC1
+  signalling and the unfolded protein response are up, and epithelial–mesenchymal transition,
+  myogenesis and TGF-β signalling are down. This is a proliferation signal that extends beyond
+  the lesion.
+- **Pairing.** Lesion and distal biopsies come from the same three fish. A within-fish paired
+  analysis gives the same pathway picture (Hallmark NES ρ = 0.90; D-018).
+- **Composition.** Lesion libraries have a lower gill marker panel (374–953 TPM, against
+  2,456–3,164 TPM in naive fish), which points to a different cell composition.
 
 **USA: smolts in fresh water or seawater, with or without a stressor (PRJNA816922; 35 runs).**
-- **Library.** 3'-end library, counted without a length offset (D-015).
 - **Seawater vs fresh water, unstressed.** 1,171 DEGs (704 up). mTORC1 signalling and
   oxidative phosphorylation are higher in seawater. Interferon-α and interferon-γ responses
   are lower.
@@ -141,6 +225,8 @@ are in `results/reports/`.
 - **Seawater vs fresh water (days 68, 89 and 110, additive model).** 4,840 DEGs, mostly small
   changes (177 with |log2FC| > 1). Hypoxia, mTORC1 and angiogenesis pathways are up.
   Interferon-α/γ responses and allograft rejection are down.
+- **By day.** The seawater response is strongest on day 68 (4,084 DEGs) and much weaker on
+  days 89 and 110 (838 and 702). Iversen et al. (2021) report the same.
 - **Time.** Day 110 vs day 68 gives 12,990 DEGs. Day explains 80% of the variance of PC1, so
   time since the return to continuous light is the dominant source of variation in this
   design.
@@ -159,19 +245,19 @@ are in `results/reports/`.
   phosphorylation higher in PGD3 gills. This is a coordinated but small shift.
 - **Replication of Król et al. (2020) at their threshold (padj < 0.01, |log2FC| > 1).**
 
-  | Contrast | This project | Published |
-  |---|---|---|
-  | C vs A | 719 | 1,360 |
-  | C vs B | 288 | 708 |
-  | B vs A | 117 | 240 |
-  | PGD3 vs PGD1 | 0 | 0 |
+  | Contrast | This project | Without S44 | Published |
+  |---|---|---|---|
+  | C vs A | 719 | 811 | 1,360 |
+  | C vs B | 288 | 359 | 708 |
+  | B vs A | 117 | 129 | 240 |
+  | PGD3 vs PGD1 | 0 | 0 | 0 |
 
   The order is the same, at about half the number. The paper counted transcripts, used edgeR
   and full-depth reads with 43 samples. This project counts genes from 6 M spots with 44
-  samples. Without S44 (sensitivity analysis, D-016): *(pending)*.
+  samples.
 - **Outlier.** S44 (site C) is the PCA outlier, with blood and antimicrobial transcripts
   raised. It is probably the unnamed site C library that the authors removed. It is kept in
-  the main analysis (D-016).
+  the main analysis, and removing it moves the counts towards the published ones (D-016).
 
 **Chile: complex gill disease at a sea-cage farm (PRJNA1244153 / GSE293344; 9 libraries, 3
 per group).**
@@ -184,8 +270,8 @@ per group).**
   record [VERIFY]) names mmp9, ccl19 and il8 as up in damaged tissue. Here, mmp9 (log2FC 3.2)
   and ccl19a.1 (log2FC 2.4) are up, both padj < 1e-10. The il8 genes are below 13 TPM and are
   removed by the count pre-filter, so they are not tested.
-- **Library.** 34–65% of reads fall on rRNA, so about 4–5 M reads per run remain for genes.
-  With three fish per group, absent effects are not evidence of no effect.
+- **Power.** With three fish per group and about 4–5 M non-rRNA reads per run, absent effects
+  are not evidence of no effect.
 
 **Scotland [VERIFY]: freshwater RAS or open-loch rearing, then poly I:C two weeks after
 seawater transfer (PRJNA852873; 24 fish).**
@@ -204,8 +290,6 @@ seawater transfer (PRJNA852873; 24 fish).**
 - **Sex.** All six RAS controls are male. Adjusting for sex lowers the rearing contrast to
   1,212 DEGs but leaves its immune pathways unchanged (D-017).
 
-**Australia: AGD lesions (GSE166760).** *(pending)*
-
 **Known seawater biology is recovered in both regions** (`results/synthesis/theme_marker_genes.tsv`).
 - **Na+/K+-ATPase α1.** All six paralogues change in the same direction in the two seawater
   contrasts: four rise and two fall. The change is significant for all six in the Norwegian
@@ -219,27 +303,122 @@ seawater transfer (PRJNA852873; 24 fish).**
 
 ### 3.5 Is a regional effect estimable?
 
-Every reprocessed dataset comes from a single region. On the 188-sample design matrix,
-adding region indicators to study indicators leaves the rank unchanged (7 and 7), so **no
-regional effect can be separated from study** (`results/synthesis/region_study_aliasing.json`).
-This is a property of the public record, not of the analysis. It also holds across all 22
-eligible datasets: none is documented as sampling more than one region.
+**No.** Every reprocessed dataset comes from a single region. On the design matrix of the
+184 analysed samples, adding region indicators to study indicators leaves the rank unchanged
+(7 and 7), so no regional effect can be separated from study
+(`results/synthesis/region_study_aliasing.json`). This is a property of the public record,
+not of the analysis. It also holds across all 22 eligible datasets: none is documented as
+sampling more than one region.
 
-*(pending: merged PCA variance partition, Figure 10)*
+**Study dominates the merged data.** Counts from all seven datasets were merged on 22,794
+shared genes and analysed with PCA (Figure 10; `results/synthesis/merged_pca_variance_partition.tsv`).
+
+| Merged PC | Variance | Explained by study | Added by condition within study |
+|---|---|---|---|
+| PC1 | 33% | 98% | 1% |
+| PC2 | 11% | 82% | 7% |
+| PC3 | 9% | 96% | 3% |
+| PC4 | 5% | 93% | 6% |
+| PC5 | 5% | 87% | 7% |
+
+The largest axis separates the one 3'-end library (PRJNA816922) from all other samples. The
+second places the high-rRNA Chilean libraries at one end. The leading structure of the
+pooled public data is therefore library protocol and study, not biology. This is why counts
+are not pooled across studies and no batch correction is applied (Nygaard et al. 2016).
 
 ### 3.6 Like-for-like comparisons across regions (descriptive)
 
-*(pending: `results/synthesis/theme_pairs.tsv`, `hallmark_contrast_concordance.tsv`,
-Figures 8–9)*
+Hallmark NES values were compared for the three theme pairs fixed in advance (D-011;
+`results/synthesis/theme_pairs.tsv`; Figure 9). Pathway NES values are not independent, so
+each pair is placed among all 225 cross-study pairs of the 23 main contrasts. The
+background is centred on zero: median ρ = −0.05, interquartile range −0.32 to 0.20
+(`hallmark_contrast_concordance.tsv`; Figure 8).
+
+| Theme | Contrasts | ρ (NES) | Rank of 225 | Significant in both: same / opposite |
+|---|---|---|---|---|
+| Gill damage | Scotland PGD3 vs PGD1 ↔ Chile damaged vs healthy | 0.54 | 3 | 9 / 2 |
+| Seawater | USA SW vs FW ↔ Norway SW vs FW | 0.34 | 27 | 6 / 0 |
+| AGD | Ireland 16 vs 0 dpi ↔ Australia lesion vs naive | −0.77 | 220 | 0 / 19 |
+
+- **Gill damage.** The Scottish and Chilean contrasts share a proliferation and remodelling
+  signal: MYC and E2F targets, epithelial–mesenchymal transition, coagulation, oxidative
+  phosphorylation and DNA repair, all higher in damaged gills. The agreement holds with
+  ohnologue mean-collapse (ρ = 0.52), but weakens without the Scottish outlier S44 (ρ = 0.39,
+  3 pathways significant in both; `results/synthesis/theme_pair_robustness.tsv`).
+- **Seawater.** Both regions show lower interferon-α and interferon-γ responses and
+  allograft rejection, and higher mTORC1 signalling, in seawater. Agreement depends strongly
+  on the Norwegian sampling day: ρ = 0.06 on day 68, 0.67 on day 89 and 0.18 on day 110. The
+  two designs are only partly matched: a 24 h challenge in Norway, and an unrecorded exposure
+  in the USA.
+- **AGD.** The two AGD datasets disagree. All 19 pathways significant in both go in opposite
+  directions: MYC/E2F targets, mTORC1, oxidative phosphorylation and the unfolded protein
+  response are down in Ireland and up in Australia. The disagreement is robust:
+  - ρ = −0.79 with Irish 4 dpi, before lesions are visible;
+  - ρ = −0.84 with Australian distal, non-lesion tissue;
+  - ρ = −0.86 with mean-collapse;
+  - ρ = −0.79 with all 30 Irish runs.
+
+  The two designs differ in ways that could each produce it. Ireland is a whole-arch time
+  course against day-0 controls only, so time in the trial is confounded with infection.
+  Australia is a set of lesion and distal biopsies from established infections against naive
+  fish. Geography cannot be separated from either design.
 
 ### 3.7 Sensitivity analyses
 
-*(pending: `results/qc/subsampling_sensitivity/`, PRJNA852873 without A25, mean-collapse,
-E-MTAB-8276 by day)*
+| Analysis | Result | Record |
+|---|---|---|
+| Depth (6 M spots vs full depth, one run) | log-CPM r = 0.991; 20% of genes with ≥ 10 reads lost | D-012 |
+| Ohnologue mean-collapse instead of max-\|stat\| | Hallmark NES ρ 0.89–0.98 over 23 contrasts (median 0.96) | D-012 |
+| PRJNA852873 without A25 | RAS poly I:C response 3,476 → 4,207 DEGs | D-012 |
+| E-MTAB-8276 by day | seawater DEGs 4,084 / 838 / 702 on days 68 / 89 / 110 | D-012 |
+| GSE179972 with all 30 runs | 7 dpi 282 → 9,572 DEGs; 4 dpi 5,159 → 1,728 | D-013 |
+| PRJNA816922 without length offset | DEG Jaccard 0.96–0.98; Hallmark NES ρ ≥ 0.996 | D-015 |
+| E-MTAB-8855 without S44 | site DEGs move towards the published counts | D-016 |
+| PRJNA852873 with sex | rearing contrast 1,607 → 1,212 DEGs; immune pathways unchanged | D-017 |
+| GSE166760 paired within fish | lesion vs distal 2,117 → 1,024 DEGs; Hallmark NES ρ = 0.90 | D-018 |
+
+The within-study conclusions do not depend on these choices. Among the cross-study
+conclusions, the AGD disagreement is robust. The size of the other two agreements depends on
+analysis choices: the Scottish outlier for the gill-damage pair, and the sampling day for
+the seawater pair.
 
 ## 4. Discussion
 
-*(pending: interpretation of 3.3–3.7)*
+**The public record answers within-study questions well.** Uniform reprocessing reproduced
+published DEG counts where the designs allowed it (Talbot et al. 2021 at 4 dpi: ratio 1.07).
+Where it did not match exactly, it reproduced their order and direction (Król et al. 2020).
+It also recovered textbook seawater biology in two regions, and the findings that the
+PRJNA852873 and GSE293344 authors highlight. Reprocessing from raw reads is therefore
+feasible and reliable at 6 M spots per run.
+
+**Uniform reprocessing also finds problems that metadata hide.**
+- In GSE179972, four "gill" libraries are liver. They are probably the source of that study's
+  distinctive 7 dpi result.
+- One library is 3'-end, and that protocol alone dominates the merged data.
+
+Neither problem is visible in the SRA records. Both are cheap to detect with the tissue and
+library checks described here, which should precede any reuse of public data.
+
+**Regional inference is not possible with these data.** Every study samples one region, so
+region is aliased with study. Study, laboratory, stock, life stage, disease model, sampling
+design and library protocol all move together with region. The merged PCA shows the
+consequence: study explains 82–98% of the variance of every leading component, and the first
+is a library protocol. No batch correction can separate region from study when the two are
+the same (Nygaard et al. 2016).
+
+**Descriptive comparisons are informative, but mostly about design.**
+- **Gill damage.** The best-matched pair, damaged vs less damaged gills in Scotland and
+  Chile, shares a proliferation and remodelling programme. This looks like a general gill
+  damage response. Australian AGD lesions show it too.
+- **Seawater.** The seawater pair agrees on the ionocyte genes but only moderately at the
+  pathway level, and that agreement depends on the sampling day.
+- **AGD.** Two studies of the same disease disagree completely. The Irish signal appears
+  before lesions and at every time point, which suggests that the day-0-only control design,
+  not the disease, drives much of it.
+
+A naive cross-study analysis would have read the AGD disagreement as a regional difference
+in AGD biology between Ireland and Australia. The evidence here does not support that
+reading.
 
 ### 4.1 What would make a regional comparison possible
 
@@ -255,34 +434,70 @@ need:
    genetics. Reciprocal transplants separate the two further.
 3. **Matched timing and life stage.** Sample at the same days since seawater transfer and in
    the same season, or record temperature and salinity so they can be modelled. In
-   E-MTAB-8855, site was confounded with a 5.7–13.9 °C range of water temperatures.
-4. **One protocol and randomised processing.** Use the same gill sample type (for example the
-   second left arch, mid-filament). Extract RNA, prepare libraries and sequence in batches
-   that are balanced across sites, so batch is not aliased with region.
-5. **Machine-readable metadata at submission**, in the SRA/ENA sample attributes. Record:
+   E-MTAB-8855, site was confounded with a 5.7–13.9 °C range of water temperatures. In
+   E-MTAB-8276, the seawater response changed several-fold between sampling days.
+4. **Time-matched controls.** Every infected or treated time point needs its own controls.
+   GSE179972 shows how a day-0-only control design can dominate a time course.
+5. **One protocol and randomised processing.** Use the same gill sample type (for example the
+   second left arch, mid-filament) and one library protocol. Extract RNA, prepare libraries
+   and sequence in batches that are balanced across sites, so batch is not aliased with
+   region.
+6. **Sample identity checks before submission.** Run marker-panel checks like the one here
+   (D-013).
+7. **Machine-readable metadata at submission**, in the SRA/ENA sample attributes. Record:
    `geo_loc_name` with site, rearing system, stock and its origin, life stage, days since
-   transfer, water temperature and salinity, disease score, and sampling date. Of the 38
-   projects found here, 21 had no usable geographic information at all.
+   transfer, water temperature and salinity, disease score, sex, and sampling date. Of the
+   38 projects found here, 21 had no usable geographic information at all.
 
 ### 4.2 What the existing data can still support
 
-*(pending)*
+- **Within-study reanalysis** of any of the 22 eligible datasets, with the checks and the
+  pipeline here. Seven are done. The costs of the others are in
+  `docs/compute_requirements.md`.
+- **Gene- and pathway-level descriptions** of conserved gill responses that recur across
+  independent studies, such as the gill damage programme or the seawater ionocyte switch.
+  These must be framed as consistency across studies, not as regional effects.
+- **Hypotheses for a designed study.** For example, whether the rearing-history effect on
+  baseline immune state (PRJNA852873) is general, or whether the gill damage programme is
+  shared between AGD and complex gill disease. These need the designs listed in §4.1.
+- **Data-quality screening** of public salmon data, as in D-013 and D-015, which is useful
+  for any future meta-analysis.
 
 ## 5. Limitations
 
 See `docs/methods_and_limitations.md` §10. The main ones:
-- Region is aliased with study.
-- Geographic evidence is weak.
-- Contrasts are only partly matched.
-- Reads were capped at 6 M spots.
-- The reference has no genome decoys.
-- Orthology-based enrichment misses teleost-specific genes.
-- GEO, ENA and ArrayExpress records could not be verified from this environment
+- **Region is aliased with study** in every dataset.
+- **Geographic evidence is weak**, especially for PRJNA852873 ("Scotland" from team notes
+  only) and Chile (second-hand summary).
+- **Theme pairs are only partly matched** by stage, timing, tissue sample and protocol.
+- **Reads were capped at 6 M spots.**
+- **The reference has no genome decoys.**
+- **Orthology-based enrichment misses teleost-specific genes**, and Hallmark sets describe
+  gill cell types poorly.
+- **Several analyses were added after results were seen** (D-013 and D-015 to D-018, the
+  marker genes and the theme-pair variants). They are labelled as such and are not
+  confirmatory.
+- **Records were not verified from this environment.** GEO, ENA and ArrayExpress pages, and
+  the full texts of Lorgen-Ritchie et al. 2024 and the GSE293344 study, could not be opened
   ([VERIFY] items in `HANDOFF.md`).
+- **The analysis is AI-curated** and has not been double-checked by a person.
 
 ## 6. Conclusions
 
-*(pending)*
+1. **Data found.** Public *S. salar* gill RNA-seq data are plentiful: 38 projects and 4,942
+   runs. But most records lack the geographic and design metadata needed for cross-region
+   use.
+2. **Reprocessing works.** Uniform reprocessing of seven datasets reproduced published
+   within-study results and known seawater biology. It also uncovered a tissue swap and a
+   protocol difference that the metadata did not show.
+3. **No regional effect.** A regional effect is not estimable from the public record:
+   region is aliased with study, and study and protocol dominate the merged data.
+4. **Design, not geography.** Pre-specified cross-region comparisons were descriptive and
+   mixed: agreement for gill damage, day-dependent agreement for seawater exposure, and
+   disagreement for AGD that is better explained by design than by geography.
+5. **New data needed.** Answering the regional question needs a purpose-built,
+   multi-region study with sites nested in regions, a common stock, time-matched controls,
+   one protocol and complete metadata (§4.1).
 
 ## Data, code and AI-use statement
 
@@ -293,10 +508,23 @@ See `docs/methods_and_limitations.md` §10. The main ones:
 - **AI use.** The analysis, curation and writing were done by an AI assistant (Claude Code)
   working autonomously. Every curated judgement is recorded with its evidence. Items that
   still need a human check are marked [VERIFY].
+- **Data quality.** The GSE179972 tissue-identity finding has not been communicated to the
+  authors or to GEO. That is the repository owner's decision (`HANDOFF.md` §4).
 
 ## References
 
-The verified references are listed in `docs/literature_review.md` (✓ = DOI matched to the
-PMC record). Those cited here: Król et al. 2020; Talbot et al. 2021; Botwright et al. 2021;
-Iversen et al. 2020, 2021; Leek et al. 2010; Nygaard et al. 2016; Love et al. 2014 (DESeq2);
-Patro et al. 2017 (Salmon); Korotkevich et al. (fgsea) †; Lorgen-Ritchie et al. 2024 †.
+Full entries are in `docs/literature_review.md` (literature) and
+`docs/methods_and_limitations.md` §11 (software). ✓ = DOI matched to the PMC record. Those
+cited here:
+- Król et al. 2020;
+- Talbot et al. 2021;
+- Botwright et al. 2021;
+- Iversen et al. 2020, 2021;
+- Leek et al. 2010;
+- Nygaard et al. 2016;
+- Love et al. 2014 (DESeq2);
+- Patro et al. 2017 (Salmon);
+- Korotkevich et al. (fgsea) †;
+- Lorgen-Ritchie et al. 2024 †.
+
+† = not verified against a primary record from this environment.

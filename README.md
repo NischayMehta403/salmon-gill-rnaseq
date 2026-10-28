@@ -11,8 +11,9 @@ compared? If so, how? This repository holds everything needed to repeat the answ
 - within-study differential expression;
 - a cross-study comparison that does not mistake study effects for geography.
 
-**Status:** see `TASKS.md`. The main results are summarised in
-`docs/feasibility_report.md` (written when the analyses finish).
+**Status:** analyses complete (see `TASKS.md`). The results, discussion and conclusions are
+in `docs/feasibility_report.md`, a draft for internal review. Open verification items and
+decisions for the repository owner are in `HANDOFF.md`.
 
 ## Where to start
 

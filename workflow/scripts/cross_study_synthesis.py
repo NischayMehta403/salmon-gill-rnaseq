@@ -106,6 +106,31 @@ def benchmark(themes: pd.DataFrame, conc: pd.DataFrame) -> pd.DataFrame:
     return themes
 
 
+def _hallmark(results: Path, contrast_id: str, root: str = "enrichment",
+              collection: str = HALLMARK) -> pd.DataFrame | None:
+    ds, ct = contrast_id.split(":")
+    f = results / root / ds / f"fgsea_{ct}__{collection}.tsv.gz"
+    return pd.read_csv(f, sep="\t").set_index("pathway") if f.exists() else None
+
+
+def variant_pairs(results: Path, variants: list[dict], alpha: float = 0.05) -> pd.DataFrame:
+    """Theme-pair statistics recomputed with sensitivity variants (another contrast of the same
+    study, a sensitivity analysis, or the mean-collapse enrichment), to show how much a
+    theme pair's agreement depends on analysis choices."""
+    rows = []
+    for v in variants:
+        a, b = (_hallmark(results, v[k], v.get("root", "enrichment")) for k in ("a", "b"))
+        if a is None or b is None:
+            continue
+        nes = pd.DataFrame({v["a"]: a.NES, v["b"]: b.NES})
+        padj = pd.DataFrame({v["a"]: a.padj, v["b"]: b.padj})
+        st = pair_stats(nes, padj, v["a"], v["b"], alpha)
+        rows.append({"theme": v["theme"], "variant": v["variant"], "root": v.get("root", "enrichment"),
+                     **{k: st[k] for k in ("contrast_a", "contrast_b", "pathways_compared", "spearman_rho_nes",
+                                           "pathways_sig_in_both", "sig_same_direction", "sig_opposite_direction")}})
+    return pd.DataFrame(rows)
+
+
 def theme_markers(results: Path, pairs: list[dict], products: pd.Series) -> pd.DataFrame:
     """DE statistics of marker genes (exact RefSeq product names, `marker_products` in a theme
     pair) in both contrasts of the pair, so a known biological response can be checked gene
@@ -251,6 +276,9 @@ def main(argv=None) -> int:
         conc.to_csv(args.outdir / "hallmark_contrast_concordance.tsv", sep="\t", index=False)
         benchmark(theme_pairs(fg, synth.get("theme_pairs", []), alpha), conc).to_csv(
             args.outdir / "theme_pairs.tsv", sep="\t", index=False)
+    variants = variant_pairs(args.results, synth.get("theme_pair_variants", []), alpha)
+    if not variants.empty:
+        variants.to_csv(args.outdir / "theme_pair_robustness.tsv", sep="\t", index=False)
     products = pd.read_csv(args.tx2gene, sep="\t", usecols=["gene_id", "product"]).groupby("gene_id")["product"].first()
     markers = theme_markers(args.results, synth.get("theme_pairs", []), products)
     if not markers.empty:

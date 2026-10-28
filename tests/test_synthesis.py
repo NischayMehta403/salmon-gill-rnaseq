@@ -166,3 +166,17 @@ def test_load_fgsea_keeps_only_main_analyses(tmp_path):
             tmp_path / "enrichment" / ds / "fgsea_a_vs_b__msigdb_v7.5.1_hallmark.tsv.gz", sep="\t", index=False)
     assert set(css.load_fgsea(tmp_path, datasets={"MAIN"}).dataset) == {"MAIN"}
     assert set(css.load_fgsea(tmp_path).dataset) == {"MAIN", "MAIN_sens"}
+
+
+def test_variant_pairs_reads_any_enrichment_root(tmp_path):
+    for root, ds, nes in [("enrichment", "A", [1.0, 2.0, -1.0, 0.5]), ("enrichment_mean_collapse", "B", [1.1, 2.1, -0.9, 0.4])]:
+        (tmp_path / root / ds).mkdir(parents=True)
+        pd.DataFrame({"pathway": ["p1", "p2", "p3", "p4"], "NES": nes, "padj": [0.01, 0.01, 0.01, 0.5]}).to_csv(
+            tmp_path / root / ds / "fgsea_x__msigdb_v7.5.1_hallmark.tsv.gz", sep="\t", index=False)
+    (tmp_path / "enrichment_mean_collapse" / "A").mkdir()
+    (tmp_path / "enrichment" / "A" / "fgsea_x__msigdb_v7.5.1_hallmark.tsv.gz").rename(
+        tmp_path / "enrichment_mean_collapse" / "A" / "fgsea_x__msigdb_v7.5.1_hallmark.tsv.gz")
+    v = css.variant_pairs(tmp_path, [{"theme": "t", "variant": "mc", "root": "enrichment_mean_collapse", "a": "A:x", "b": "B:x"},
+                                     {"theme": "t", "variant": "missing", "a": "A:x", "b": "B:x"}])
+    assert list(v.variant) == ["mc"]
+    assert v.iloc[0].sig_same_direction == 3 and v.iloc[0].spearman_rho_nes == 1.0

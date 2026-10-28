@@ -1,0 +1,15 @@
+theme	variant	root	contrast_a	contrast_b	pathways_compared	spearman_rho_nes	pathways_sig_in_both	sig_same_direction	sig_opposite_direction
+amoebic gill disease	main	enrichment	GSE179972:d16_vs_d00	GSE166760:lesion_vs_naive	50	-0.7743097238895558	19	0	19
+amoebic gill disease	ohnologue mean-collapse	enrichment_mean_collapse	GSE179972:d16_vs_d00	GSE166760:lesion_vs_naive	50	-0.8560384153661464	13	0	13
+amoebic gill disease	Ireland 4 dpi (before lesions)	enrichment	GSE179972:d04_vs_d00	GSE166760:lesion_vs_naive	50	-0.7896758703481392	21	1	20
+amoebic gill disease	Australia distal (non-lesion) tissue	enrichment	GSE179972:d16_vs_d00	GSE166760:distal_vs_naive	50	-0.8402881152460985	17	0	17
+amoebic gill disease	Ireland all 30 runs	enrichment	GSE179972_all30:d16_vs_d00	GSE166760:lesion_vs_naive	50	-0.7933253301320528	16	0	16
+multifactorial / complex gill disease	main	enrichment	E-MTAB-8855:PGD3_vs_PGD1	PRJNA1244153:CGDdt_vs_Control	50	0.5366146458583434	11	9	2
+multifactorial / complex gill disease	ohnologue mean-collapse	enrichment_mean_collapse	E-MTAB-8855:PGD3_vs_PGD1	PRJNA1244153:CGDdt_vs_Control	50	0.5195198079231693	7	7	0
+multifactorial / complex gill disease	Scotland without S44	enrichment	E-MTAB-8855_noS44:PGD3_vs_PGD1	PRJNA1244153:CGDdt_vs_Control	50	0.3897719087635054	3	2	1
+multifactorial / complex gill disease	Chile damaged vs non-damaged tissue	enrichment	E-MTAB-8855:PGD3_vs_PGD1	PRJNA1244153:CGDdt_vs_CGDndt	50	0.6325570228091236	6	6	0
+seawater exposure of smolts	main	enrichment	PRJNA816922:SW_control_vs_FW_control	E-MTAB-8276:SW_vs_FW	50	0.33608643457382953	6	6	0
+seawater exposure of smolts	ohnologue mean-collapse	enrichment_mean_collapse	PRJNA816922:SW_control_vs_FW_control	E-MTAB-8276:SW_vs_FW	50	0.39274909963985594	6	6	0
+seawater exposure of smolts	Norway day 68 only	enrichment	PRJNA816922:SW_control_vs_FW_control	E-MTAB-8276_byday:SW_vs_FW_d068	50	0.06439375750300119	13	5	8
+seawater exposure of smolts	Norway day 89 only	enrichment	PRJNA816922:SW_control_vs_FW_control	E-MTAB-8276_byday:SW_vs_FW_d089	50	0.6727010804321728	9	9	0
+seawater exposure of smolts	Norway day 110 only	enrichment	PRJNA816922:SW_control_vs_FW_control	E-MTAB-8276_byday:SW_vs_FW_d110	50	0.18300120048019208	9	6	3

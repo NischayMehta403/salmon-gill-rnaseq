@@ -161,7 +161,9 @@ Design notes:
   (`results/synthesis/region_study_aliasing.json`): each dataset belongs to exactly one region.
   Batch correction would either remove any regional signal or invent one (Nygaard et al. 2016).
 - **Pathway-level comparison.**
-  - Hallmark NES values from every within-study contrast form one matrix.
+  - Hallmark NES values from every within-study contrast of the seven main analyses form one
+    matrix (23 contrasts). Sensitivity analyses are kept out of it, so that near-duplicate
+    variants of one study do not enter the cross-study background.
   - Pairs of contrasts are compared by Spearman correlation of NES, and by sign agreement
     among pathways significant in both (padj < 0.05).
   - The comparison is descriptive. Theme pairs (`docs/screening_report.md` §4) are compared
@@ -201,12 +203,20 @@ Design notes:
     et al. 2021 (GSE179972), where the papers report comparable contrasts.
   - Differences are expected: reference assembly, depth (6 M spots), quantifier and model all
     differ. Large discrepancies are investigated, not tuned away.
-- **Sensitivity analyses** (D-012).
+- **Sensitivity analyses fixed in advance** (D-012).
   - Depth: 2 M and 6 M spots vs full depth for one run.
   - PRJNA852873 without the outlier sample A25, which the authors excluded.
   - Mean-collapse instead of max-|stat| in enrichment.
   - E-MTAB-8276 seawater response on each sampling day separately.
+- **Sensitivity analyses added after the results were seen**, and reported as such.
   - GSE179972 with all 30 runs, including the four with a liver profile (D-013).
+  - PRJNA816922 with the tximport length offset (the main analysis has none; D-015).
+  - E-MTAB-8855 without its PCA outlier S44 (D-016).
+  - PRJNA852873 with sex as a covariate (D-017).
+  - GSE166760 lesion vs distal, paired within fish (D-018).
+  - Theme-pair variants (`theme_pair_variants` in `config/synthesis.yaml`;
+    `results/synthesis/theme_pair_robustness.tsv`): mean-collapse enrichment, other time
+    points or tissues of the same studies, and the outlier-free and all-run versions above.
 
 ## 10. Limitations
 
@@ -274,3 +284,36 @@ Design notes:
       time-point label, or contamination by other tissues.
     - Labels recovered by read-count matching (GSE179972, GSE166760) are only as correct as
       the published tables they match.
+12. **Analyses added after the results were seen.** Five sensitivity analyses, the seawater
+    marker genes and the theme-pair variants were defined after the main results had been
+    inspected. They test the robustness of what was found and are labelled as post hoc. Only
+    the three theme pairs and the four D-012 analyses were fixed in advance.
+
+## 11. Software references
+
+Titles and citations below are taken from the PMC records matched by DOI
+(`docs/references_verification.tsv`). ✓ means the DOI matches the PMC record; † means the
+reference could not be checked from this environment, so only its DOI is given.
+
+- ✓ Camacho et al. 2009. BLAST+: architecture and applications. *BMC Bioinformatics*
+  10:421. doi:10.1186/1471-2105-10-421 (PMC2803857).
+- ✓ Chen et al. 2018. fastp: an ultra-fast all-in-one FASTQ preprocessor. *Bioinformatics*
+  34(17):i884–90. doi:10.1093/bioinformatics/bty560 (PMC6129281).
+- ✓ Patro et al. 2017. Salmon: fast and bias-aware quantification of transcript expression
+  using dual-phase inference. *Nat Methods*. doi:10.1038/nmeth.4197 (PMC5600148).
+- ✓ Soneson et al. 2015. Differential analyses for RNA-seq: transcript-level estimates
+  improve gene-level inferences (tximport). *F1000Research* 4:1521.
+  doi:10.12688/f1000research.7563.2 (PMC4712774).
+- ✓ Love et al. 2014. Moderated estimation of fold change and dispersion for RNA-seq data
+  with DESeq2. *Genome Biol* 15(12):550. doi:10.1186/s13059-014-0550-8 (PMC4302049).
+- ✓ Zhu et al. 2019. Heavy-tailed prior distributions for sequence count data: removing the
+  noise and preserving large differences (apeglm). *Bioinformatics* 35(12):2084–92.
+  doi:10.1093/bioinformatics/bty895 (PMC6581436).
+- † Korotkevich et al. fgsea preprint. doi:10.1101/060012.
+- ✓ Liberzon et al. 2015. The Molecular Signatures Database (MSigDB) hallmark gene set
+  collection. *Cell Syst*. doi:10.1016/j.cels.2015.12.004 (PMC4707969).
+- ✓ Buchfink et al. 2021. Sensitive protein alignments at tree-of-life scale using DIAMOND.
+  *Nat Methods* 18(4):366–8. doi:10.1038/s41592-021-01101-x (PMC8026399).
+- ✓ Mölder et al. 2021. Sustainable data analysis with Snakemake. *F1000Research* 10:33.
+  doi:10.12688/f1000research.29032.3 (PMC8114187).
+- † Katz et al. 2022. Sequence Read Archive. doi:10.1093/nar/gkab1053.

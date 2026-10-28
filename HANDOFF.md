@@ -5,22 +5,32 @@
 
 ## 1. Where things stand
 
-- **Done and committed.**
+Everything below is done and committed. Nothing is running.
+
+- **Discovery and screening.**
   - Discovery: 38 gill BioProjects in the SRA snapshot.
   - Screening: rubric, catalogue, log, shortlist and figures 1–4.
   - Literature review: 28 of 32 references verified.
-  - Reference provenance.
-  - A tested workflow (47 unit tests, a BLAST round-trip test and a synthetic end-to-end test).
-  - Reports: screening, methods and limitations, compute, provenance.
-- **Running when this file was written.** Quantification and within-study DE of 7 datasets
-  (188 samples) in the cloud session. The queue is `work/queue_next.sh`; logs are in
-  `work/logs/run_staged*.log`.
-- **Still to do.** See `TASKS.md` §6–7:
-  - replication checks (`python -m sgr.replication`);
-  - sensitivity analyses (`workflow/run_sensitivity.sh`, `python -m sgr.depth_check`);
-  - cross-study synthesis and figures 5–10;
-  - the feasibility report (`docs/feasibility_report.md`);
-  - final QA.
+- **Reprocessing of 7 datasets (188 runs, 184 analysed).**
+  - QC, tissue-identity and library-profile checks.
+  - Within-study DE and enrichment.
+  - Replication checks and nine sensitivity analyses.
+  - Outputs: `results/qc/`, `results/de/`, `results/enrichment/`, `results/reports/`.
+- **Cross-study synthesis.**
+  - Aliasing check, merged PCA, theme pairs and their robustness, seawater marker genes:
+    `results/synthesis/`.
+  - Figures 5–10.
+- **Reports.**
+  - `docs/feasibility_report.md`: full draft with results, discussion and conclusions.
+  - Screening, methods and limitations, compute and provenance reports.
+- **Tests.** 51 unit tests, a BLAST round-trip test and a synthetic end-to-end test. All pass
+  when the tool paths are set (README step 3).
+- **Headline findings.**
+  - Region is not estimable.
+  - Four GSE179972 "gill" runs are liver (D-013).
+  - PRJNA816922 is a 3'-end library (D-015).
+  - The three theme pairs give agreement (gill damage), day-dependent agreement (seawater)
+    and strong disagreement (AGD). See `docs/feasibility_report.md` §3.6.
 
 ## 2. If the cloud session was lost
 
@@ -30,7 +40,7 @@ After a container reset it is gone. To rebuild:
 1. Create the environments and `work/local_config.yaml` (README §Reproducing, steps 1–2).
 2. Run `workflow/run_staged.sh` (README step 5). It rebuilds the reference from the pinned
    BLAST snapshot, which takes about 15 min including the index. It then re-quantifies every
-   run: about 8 h on 4 cores at 6 M spots (`docs/compute_requirements.md`).
+   run: about 10 h on 4 cores at 6 M spots (`docs/compute_requirements.md`).
 3. **If the BLAST snapshot `2026-10-22-01-05-01` has been retired:**
    - Pick a newer snapshot in `config/config.yaml`.
    - Compare its extraction manifest with `data/reference/Salmo_salar_refseq_rna.manifest.tsv.gz`.
@@ -51,6 +61,8 @@ Most important first:
 | GSE293344 ↔ PRJNA1244153 link; Aysén Region site; publication status | Chile is represented only by this dataset | GEO record GSE293344 |
 | PRJNA816922 publication (Monette & Velotta 2022?) and duration of seawater exposure | USA half of the seawater theme pair | Dryad doi:10.5061/dryad.c2fqz61b3 and the paper |
 | Sample labels recovered from SRA attributes or by read-count matching | all analysed datasets | GEO series matrices and the ArrayExpress SDRF (E-MTAB-8855, E-MTAB-8276) |
+| Is S44 the site C library that Król et al. 2020 removed? | E-MTAB-8855 sensitivity analysis (D-016) | the paper's supplementary data or the authors |
+| PRJNA816922 library protocol (3'-end by read positions; D-015) | count model of the USA dataset | the paper's methods |
 | GSE166686 ↔ PRJNA701613 (single-nucleus data) | qualitative reference only | GEO record |
 | Remaining [VERIFY] notes in `config/dataset_curation.yaml` (20 entries) | catalogue fields | as noted in each entry |
 

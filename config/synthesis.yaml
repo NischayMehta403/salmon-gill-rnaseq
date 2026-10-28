@@ -39,3 +39,24 @@ theme_pairs:
       - cystic fibrosis transmembrane conductance regulator I
       - cystic fibrosis transmembrane conductance regulator II
       - solute carrier family 12 member 2
+
+# Robustness of the theme pairs (results/synthesis/theme_pair_robustness.tsv). Each variant
+# recomputes one pair with another analysis choice. The variants were listed on 2026-10-28
+# after the main theme-pair results were seen, so they show sensitivity and are not
+# confirmatory. root: enrichment (default) or enrichment_mean_collapse.
+theme_pair_variants:
+  - {theme: amoebic gill disease, variant: main, a: "GSE179972:d16_vs_d00", b: "GSE166760:lesion_vs_naive"}
+  - {theme: amoebic gill disease, variant: ohnologue mean-collapse, root: enrichment_mean_collapse, a: "GSE179972:d16_vs_d00", b: "GSE166760:lesion_vs_naive"}
+  - {theme: amoebic gill disease, variant: "Ireland 4 dpi (before lesions)", a: "GSE179972:d04_vs_d00", b: "GSE166760:lesion_vs_naive"}
+  - {theme: amoebic gill disease, variant: "Australia distal (non-lesion) tissue", a: "GSE179972:d16_vs_d00", b: "GSE166760:distal_vs_naive"}
+  - {theme: amoebic gill disease, variant: "Ireland all 30 runs", a: "GSE179972_all30:d16_vs_d00", b: "GSE166760:lesion_vs_naive"}
+  - {theme: multifactorial / complex gill disease, variant: main, a: "E-MTAB-8855:PGD3_vs_PGD1", b: "PRJNA1244153:CGDdt_vs_Control"}
+  - {theme: multifactorial / complex gill disease, variant: ohnologue mean-collapse, root: enrichment_mean_collapse, a: "E-MTAB-8855:PGD3_vs_PGD1", b: "PRJNA1244153:CGDdt_vs_Control"}
+  - {theme: multifactorial / complex gill disease, variant: "Scotland without S44", a: "E-MTAB-8855_noS44:PGD3_vs_PGD1", b: "PRJNA1244153:CGDdt_vs_Control"}
+  - {theme: multifactorial / complex gill disease, variant: "Chile damaged vs non-damaged tissue", a: "E-MTAB-8855:PGD3_vs_PGD1", b: "PRJNA1244153:CGDdt_vs_CGDndt"}
+  - {theme: seawater exposure of smolts, variant: main, a: "PRJNA816922:SW_control_vs_FW_control", b: "E-MTAB-8276:SW_vs_FW"}
+  - {theme: seawater exposure of smolts, variant: ohnologue mean-collapse, root: enrichment_mean_collapse, a: "PRJNA816922:SW_control_vs_FW_control", b: "E-MTAB-8276:SW_vs_FW"}
+  - {theme: seawater exposure of smolts, variant: "Norway day 68 only", a: "PRJNA816922:SW_control_vs_FW_control", b: "E-MTAB-8276_byday:SW_vs_FW_d068"}
+  - {theme: seawater exposure of smolts, variant: "Norway day 89 only", a: "PRJNA816922:SW_control_vs_FW_control", b: "E-MTAB-8276_byday:SW_vs_FW_d089"}
+  - {theme: seawater exposure of smolts, variant: "Norway day 110 only", a: "PRJNA816922:SW_control_vs_FW_control", b: "E-MTAB-8276_byday:SW_vs_FW_d110"}
+
