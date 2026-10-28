@@ -1,0 +1,4 @@
+contrast	factor	numerator	denominator	n_numerator	n_denominator	genes_tested	padj_lt_0.05	up	down	padj_lt_0.05_abs_lfc_gt_1
+SW_vs_FW_d068	group	SW_d068	FW_d068	6	5	32118	4084	2316	1768	913
+SW_vs_FW_d089	group	SW_d089	FW_d089	6	6	29627	838	519	319	138
+SW_vs_FW_d110	group	SW_d110	FW_d110	6	6	32118	702	423	279	155

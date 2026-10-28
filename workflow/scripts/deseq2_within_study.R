@@ -18,7 +18,9 @@ opt <- parse_args(OptionParser(option_list = list(
   make_option("--spec"), make_option("--quant-dir"), make_option("--tx2gene"),
   make_option("--outdir"), make_option("--threads", type = "integer", default = 1L)
 )))
-spec <- yaml::read_yaml(opt$spec)
+# "native.enc": no re-encoding, so a non-ASCII comment in a spec cannot truncate the read
+# under a C/POSIX locale (read_yaml's default UTF-8 conversion fails there).
+spec <- yaml::read_yaml(opt$spec, fileEncoding = "native.enc")
 dir.create(opt$outdir, recursive = TRUE, showWarnings = FALSE)
 set.seed(20261028)
 

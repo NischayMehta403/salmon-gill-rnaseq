@@ -1,5 +1,5 @@
 # Sensitivity analysis (DECISIONS.md D-016, defined after the results were seen): E-MTAB-8855
-# without sample S44. Król et al. 2020 removed one site C library as an outlier (n = 43; site C
+# without sample S44. Krol et al. 2020 removed one site C library as an outlier (n = 43; site C
 # 13) without naming it. S44 (site C, PGD3) is the most extreme sample in this project's PCA
 # (PC2 -48, against -21 to +12 for the other 43 samples), so this analysis matches the paper's
 # sample composition, assuming S44 is the library they removed [VERIFY]. Same sheet and

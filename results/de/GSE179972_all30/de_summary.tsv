@@ -1,0 +1,5 @@
+contrast	factor	numerator	denominator	n_numerator	n_denominator	genes_tested	padj_lt_0.05	up	down	padj_lt_0.05_abs_lfc_gt_1
+d04_vs_d00	dpi	d04	d00	6	6	30036	1728	550	1178	547
+d07_vs_d00	dpi	d07	d00	6	6	30631	9572	5078	4494	6089
+d14_vs_d00	dpi	d14	d00	6	6	30631	1128	435	693	395
+d16_vs_d00	dpi	d16	d00	6	6	30631	1674	574	1100	664

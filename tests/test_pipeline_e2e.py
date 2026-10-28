@@ -85,11 +85,14 @@ def test_end_to_end_recovers_planted_de(tmp_path: Path):
 
     # The 3'-end path (no length offset, D-015) must give the same calls on these
     # full-length reads, because isoform composition does not change between groups.
+    # The spec also carries a non-ASCII comment and R runs under the C locale, a case that
+    # once truncated the spec silently.
     (tmp_path / "spec_nooffset.yaml").write_text(
-        (tmp_path / "spec.yaml").read_text() + "length_offset: false\n")
+        "# Tromsø, Kårvik\n" + (tmp_path / "spec.yaml").read_text() + "length_offset: false\n", encoding="utf-8")
     subprocess.run([tool(RBIN, "Rscript"), str(ROOT / "workflow/scripts/deseq2_within_study.R"),
                     "--spec", str(tmp_path / "spec_nooffset.yaml"), "--quant-dir", str(tmp_path / "salmon"),
-                    "--tx2gene", str(ref / "tx2gene.tsv"), "--outdir", str(tmp_path / "de_nooffset")], check=True)
+                    "--tx2gene", str(ref / "tx2gene.tsv"), "--outdir", str(tmp_path / "de_nooffset")], check=True,
+                   env={**os.environ, "LC_ALL": "C", "LANG": "C"})
     de2 = pd.read_csv(tmp_path / "de_nooffset" / "de_B_vs_A.tsv.gz", sep="\t").set_index("gene_id")
     sig1, sig2 = set(de.index[de.padj < 0.05]), set(de2.index[de2.padj < 0.05])
     assert len(sig1 ^ sig2) <= 2, f"offset vs no offset differ in {len(sig1 ^ sig2)} calls"
