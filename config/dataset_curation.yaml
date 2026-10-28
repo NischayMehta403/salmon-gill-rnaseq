@@ -11,6 +11,7 @@
 #   design           design factors among the gill samples (from repository attributes unless noted)
 #   stage            developmental stage
 #   geography        stock origin; rearing/challenge/sampling site; country; evidence
+#   theme            controlled vocabulary of biological themes (used for figures and synthesis)
 #   region           controlled vocabulary: Norway, Scotland, Ireland, Canada, USA, Chile,
 #                    Australia, Unknown
 #   contrast_type    within-study location/environment/origin contrast, if any
@@ -23,6 +24,7 @@
 PRJNA72713:
   label: "PRJNA72713"
   context: "multi-tissue reference transcriptome panel (one gill library)"
+  theme: "reference / population panel"
   design: "none for gill (single library)"
   stage: "mixed"
   geography: {stock: not stated, site: "repository geo_loc_name 'Canada: Campbell River'", country: Canada, evidence: repository geo field}
@@ -33,6 +35,7 @@ PRJNA72713:
 PRJNA260929:
   label: "PRJNA260929"
   context: "multi-tissue panel (MiSeq; one gill BioSample sequenced twice)"
+  theme: "reference / population panel"
   design: "none for gill"
   stage: "stated per sample"
   geography: {stock: not stated, site: not stated, country: Unknown, evidence: none}
@@ -43,6 +46,7 @@ PRJNA260929:
 PRJNA359635:
   label: "PRJNA359635"
   context: "multi-tissue panel; gill from male/female fish in fresh- and saltwater (sample names)"
+  theme: "reference / population panel"
   design: "4 gill libraries (sex x salinity, n = 1 each)"
   stage: "stated per sample"
   geography: {stock: not stated, site: not stated, country: Unknown, evidence: none}
@@ -53,6 +57,7 @@ PRJNA359635:
 PRJNA472087:
   label: "PRJNA472087"
   context: "gill, head kidney and liver (4 gill libraries, MiSeq)"
+  theme: "reference / population panel"
   design: "sample names T1-T3 only"
   stage: "stated"
   geography: {stock: not stated, site: not stated, country: Unknown, evidence: none (submitter in Chile is not evidence of origin)}
@@ -63,6 +68,7 @@ PRJNA472087:
 PRJNA509327:
   label: "PRJNA509327"
   context: "amoebic gill disease (AGD); breeding-company submission"
+  theme: "amoebic gill disease"
   design: "36 runs attached to a single BioSample; individual fish and phenotypes not recoverable"
   stage: "stated"
   geography: {stock: not stated, site: not stated, country: Unknown, evidence: none}
@@ -74,6 +80,7 @@ PRJNA509327:
 PRJEB25636:
   label: "PRJEB25636"
   context: "fry gill; LPS exposure x stress regime (control / acute / chronic)"
+  theme: "infection / immune stimulation"
   design: "lps_exposure (yes 24 / no 24) x stress_treatment (16 each)"
   stage: "fry"
   geography: {stock: not stated, site: not stated, country: Unknown, evidence: none}
@@ -85,6 +92,7 @@ PRJEB25636:
 PRJNA517818:
   label: "PRJNA517818"
   context: "infectious salmon anaemia virus (ISAV) challenge, isolates CA/NS and CA/NL; smolt gills"
+  theme: "infection / immune stimulation"
   design: "treatment (ISAV 28 / non-infected 6) x viral load x fish source (A 15 / B 19)"
   stage: "smolt"
   geography: {stock: "two unnamed fish sources (A, B)", site: not stated, country: Unknown, evidence: "isolate names indicate Canadian virus isolates, not fish location"}
@@ -103,6 +111,7 @@ PRJEB34224:
   verification: "V3"
   author_reference: "STAR + HTSeq (Iversen 2020); ICSASG_v2 annotation (Iversen 2021)"
   context: "smoltification - photoperiod history and 24 h seawater challenge"
+  theme: "smoltification / seawater"
   design: "photoperiod regime (LL / SP / SP->LL) x fresh vs salt water x time (days 0-110)"
   stage: "juvenile (parr-smolt transition)"
   geography: {stock: "Aquagen commercial strain", site: "Tromsø Aquaculture Research Station (Kårvik), Norway, 69.867 N 18.935 E", country: Norway, evidence: "PMC8049429 Methods"}
@@ -117,6 +126,7 @@ PRJNA552604:
   verification: "V3"
   author_reference: "ICSASG_v2 (GCF_000233375.1); STAR and kallisto, NCBI Annotation Release 100"
   context: "AGD challenge; genetic resistance (phenotypes in the paper's Additional file 3)"
+  theme: "amoebic gill disease"
   design: "all 23 gill samples AGD-infected; resistant vs susceptible labels not in SRA records"
   stage: "post-smolt (~18 months)"
   geography: {stock: "Landcatch breeding programme (UK)", site: "University of Stirling Marine Environmental Research Laboratory, Machrihanish, Scotland", country: United Kingdom, evidence: "PMC7106639 Methods"}
@@ -132,6 +142,7 @@ PRJEB37113:
   verification: "V3"
   author_reference: "ICSASG_v2 (GCF_000233375.1); Flexbar + HISAT2; edgeR GLMM"
   context: "sea-farmed fish; proliferative / multifactorial gill disease scored by PGD"
+  theme: "multifactorial / complex gill disease"
   design: "site (A 20, B 10, C 14) x PGD score (1: 26, 3: 18); one RNA-seq outlier removed by the authors"
   stage: "post-smolt in sea (ENA 'mature'; entered sea spring 2017)"
   geography: {stock: "strain Fanad, one egg batch; freshwater hatcheries Couldoran (A), Pettigo-Damph (B), Knock-Frisa (C)", site: "Scottish Sea Farms marine sites A (Isle of Mull), B and C (Shetland)", country: United Kingdom, evidence: "PMC7316992 Methods and Table 1"}
@@ -148,6 +159,7 @@ PRJEB37113:
 PRJNA552428:
   label: "PRJNA552428"
   context: "juvenile gill and skin; infected vs control (pathogen not stated in record) [VERIFY]"
+  theme: "infection / immune stimulation"
   design: "disease (infected 16 / control 16)"
   stage: "juvenile"
   geography: {stock: not stated, site: not stated, country: Unknown, evidence: none}
@@ -158,6 +170,7 @@ PRJNA552428:
 PRJNA670709:
   label: "PRJNA670709"
   context: "smolt gills across a salinity series (freshwater, 10, 20, 30 PSU; 3 replicates each)"
+  theme: "smoltification / seawater"
   design: "salinity encoded in isolate names (FW_R1 ... 30PSU_R3)"
   stage: "smolt"
   geography: {stock: not stated, site: not stated, country: Unknown, evidence: "none (submitter in Chile is not evidence of origin)"}
@@ -173,6 +186,7 @@ PRJNA701613:
     - {citation: "West AC, et al. (2021) Front Immunol 12:669889", doi: 10.3389/fimmu.2021.669889, pmcid: PMC8129531, evidence: "GSE166686 in Methods (PMC full text)"}
   verification: "V2"
   context: "single-nucleus RNA-seq of gill through smoltification and 24 h seawater (labelled bulk TRANSCRIPTOMIC in SRA)"
+  theme: "smoltification / seawater"
   design: "photoperiod history T1-T4 (duplicates)"
   stage: "parr to smolt"
   geography: {stock: not stated, site: "Kårvik havbruksstasjon (Tromsø Aquaculture Research Station), Norway", country: Norway, evidence: "PMC8129531 Methods"}
@@ -188,6 +202,7 @@ PRJNA701915:
   verification: "V3"
   author_reference: "ICSASG_v2; HISAT2 + HTSeq (reverse-stranded counting)"
   context: "amoebic gill disease; dual host-parasite RNA-seq of lesion biopsies"
+  theme: "amoebic gill disease"
   design: "naive (4), distal-to-lesion (4) and lesion (3; same fish as distal) gill biopsies; head kidney and spleen excluded (not gill)"
   stage: "smolt/post-smolt in seawater (all-female) [VERIFY exact stage]"
   geography: {stock: "commercial Tasmanian hatchery (Tasmanian stock imported from River Philip, Canada, in the 1960s)", site: "AGD challenge at Bribie Island Research Centre, Woorim, Queensland, Australia; N. perurans from a Tasmanian farm", country: Australia, evidence: "PMC8202022 Methods"}
@@ -207,6 +222,7 @@ PRJNA745995:
   verification: "V3"
   author_reference: "ICSASG_v2 (GCF_000233375.1); Trimmomatic + HISAT2 + featureCounts"
   context: "early amoebic gill disease (P. perurans immersion challenge), 0-16 days post inoculation"
+  theme: "amoebic gill disease"
   design: "dpi 0, 4, 7, 14, 16 (6 fish each); only day-0 controls sequenced"
   stage: "smolt (78.8 ± 20.6 g) in artificial seawater"
   geography: {stock: "local freshwater hatchery, west coast of Ireland", site: "Marine and Freshwater Research Centre, GMIT, Galway, Ireland (RAS, artificial seawater 30 ppt, 12 °C); P. perurans from a west-coast Irish farm", country: Ireland, evidence: "PMC8526816 Methods"}
@@ -218,10 +234,11 @@ PRJNA745995:
 PRJNA761374:
   label: "PRJNA761374"
   publication:
-    - {citation: "Gallardo-Escárate C, et al. (2022) Biology (Basel) 11:1 [VERIFY first author]", doi: 10.3390/biology11010001, pmcid: PMC8772943, evidence: "PRJNA761374 in Methods (PMC full text)"}
+    - {citation: "Valenzuela-Muñoz V, et al. (2022) Biology (Basel) 11:1", doi: 10.3390/biology11010001, pmcid: PMC8772943, evidence: "PRJNA761374 in Methods (PMC full text)"}
   verification: "V3"
   author_reference: "GCF_000233385.1 as printed in the paper [VERIFY]; CLC Genomics Workbench v21"
   context: "seawater adaptation (gradual salinity vs salinity shock); gill, intestine, head kidney"
+  theme: "smoltification / seawater"
   design: "6 gill samples; treatment labels absent from SRA records"
   stage: "smolt"
   geography: {stock: not stated in excerpt, site: not stated in excerpt, country: Unknown, evidence: "authors at University of Concepción (not evidence of origin) [VERIFY Methods]"}
@@ -231,6 +248,7 @@ PRJNA761374:
 PRJEB47409:
   label: "PRJEB47409"
   context: "AQUA-FAANG BodyMap - healthy tissues at two ages (gill filament)"
+  theme: "reference / population panel"
   design: "age (immature 6 / mature 6); recirculating freshwater system; mixed Illumina and ONT runs"
   stage: "stated per sample"
   geography: {stock: "AquaGen commercial salmon", site: "not stated (NMBU submission)", country: Unknown, evidence: none}
@@ -241,6 +259,7 @@ PRJEB47409:
 PRJNA765183:
   label: "PRJNA765183"
   context: "multi-tissue (gill, spleen, head kidney; 3 gill libraries)"
+  theme: "reference / population panel"
   design: "none"
   stage: "stated"
   geography: {stock: not stated, site: not stated, country: Unknown, evidence: none}
@@ -251,6 +270,7 @@ PRJNA765183:
 PRJNA780199:
   label: "PRJNA780199"
   context: "disease challenge in parr - resistant vs susceptible genotypes at 0 and 7 dpi (pathogen not stated in record) [VERIFY]"
+  theme: "infection / immune stimulation"
   design: "genotype (resistant 12 / susceptible 12) x dpi"
   stage: "parr"
   geography: {stock: not stated, site: "repository geo_loc_name 'Norway'", country: Norway, evidence: repository geo field}
@@ -261,6 +281,7 @@ PRJNA780199:
 PRJNA680991:
   label: "PRJNA680991"
   context: "long-read (PacBio Sequel) plus short-read transcript annotation, few gill samples"
+  theme: "reference / population panel"
   design: "none"
   stage: "stated"
   geography: {stock: not stated, site: not stated, country: Unknown, evidence: none}
@@ -272,6 +293,7 @@ PRJNA680991:
 PRJNA802646:
   label: "PRJNA802646"
   context: "large vs small smolts (6 runs from 2 BioSamples)"
+  theme: "smoltification / seawater"
   design: "2 BioSamples (possibly pools) [VERIFY]"
   stage: "smolt"
   geography: {stock: not stated, site: not stated, country: Unknown, evidence: "none (University of Tasmania submitter is not evidence of origin)"}
@@ -282,6 +304,7 @@ PRJNA802646:
 PRJNA782179:
   label: "PRJNA782179"
   context: "dietary additive (LAN4) vs control diet x acute stress time course"
+  theme: "environment / husbandry"
   design: "diet (2) x stress time (initial, 1 h, 6 h); n = 3 per cell"
   stage: "not stated"
   geography: {stock: not stated, site: not stated, country: Unknown, evidence: none}
@@ -295,6 +318,7 @@ PRJNA814764:
     - {citation: "CSIRO data collection 'mRNA and microRNA sequencing of Atlantic salmon challenged with POMV' (2021)", doi: 10.25919/y789-gg64, evidence: "dataset description found by search (gill, 0/8/12/19 dpi); accession not confirmed [VERIFY]"}
   verification: "V2"
   context: "pilchard orthomyxovirus (POMV) challenge time course in post-smolts"
+  theme: "infection / immune stimulation"
   design: "disease stage pre-challenge / early / intermediate / late (n = 3 each); 3 samples flagged not in final analysis"
   stage: "post-smolt (female)"
   geography: {stock: not stated, site: "not stated in record; the related POMV trial (PMC7600774) was in Tasmania [VERIFY]", country: Unknown, evidence: none for this dataset}
@@ -307,6 +331,7 @@ PRJNA816922:
     - {citation: "Monette MY, Velotta JP (2022) [VERIFY journal and accession]", evidence: "identified through a search summary of the Dryad record doi:10.5061/dryad.c2fqz61b3; accession not confirmed"}
   verification: "V2"
   context: "smolts in freshwater or seawater, with or without an acute handling stressor"
+  theme: "smoltification / seawater"
   design: "salinity (FW 17 / SW 18) x treatment (control 20 / stress 15)"
   stage: "smolt"
   geography: {stock: "USDA National Cold Water Marine Aquaculture Center (Franklin, Maine, USA) per BioSample birth_location", site: not stated, country: USA, evidence: repository BioSample attribute}
@@ -318,6 +343,7 @@ PRJNA816922:
 PRJEB47441:
   label: "PRJEB47441"
   context: "population-scale gill RNA-seq (2,805 gill libraries + fin clips); no design attributes in the record"
+  theme: "reference / population panel"
   design: "not recoverable from repository records"
   stage: "not stated"
   geography: {stock: "submitter IDs suggest Norwegian breeding year classes ('NO') [VERIFY]", site: not stated, country: Unknown, evidence: none}
@@ -328,6 +354,7 @@ PRJEB47441:
 PRJEB45301:
   label: "PRJEB45301"
   context: "photoperiod (short vs long) winter-signal time course; gill and liver"
+  theme: "smoltification / seawater"
   design: "photoperiod (SP 30 / LP 18) x time point (8 levels); 8 runs per sample (lanes)"
   stage: "juvenile (age in days recorded)"
   geography: {stock: Aquagen, site: not stated, country: Unknown, evidence: none}
@@ -340,6 +367,7 @@ PRJEB60388:
   label: "E-MTAB-12723"
   linked: {E-MTAB-12723: "ENA sample names 'E-MTAB-12723:GCn' (SRA snapshot)"}
   context: "healthy smolt gill filament (paired with olfactory rosette)"
+  theme: "reference / population panel"
   design: "none for gill (6 normal fish)"
   stage: "smolt"
   geography: {stock: not stated, site: not stated, country: Unknown, evidence: none}
@@ -350,6 +378,7 @@ PRJEB60388:
 PRJNA1004542:
   label: "PRJNA1004542"
   context: "parr gill (6), strain Fanad; no design factor"
+  theme: "reference / population panel"
   design: "none"
   stage: "parr (10 months)"
   geography: {stock: "strain Fanad", site: "repository geo_loc_name 'Ireland'", country: Ireland, evidence: repository geo field}
@@ -364,6 +393,7 @@ PRJNA852873:
   verification: "V2"
   author_reference: "Ssal_v3.1 (GCA_905237065.2) with nf-core/rnaseq 3.3 STAR-RSEM, per team notes [VERIFY]"
   context: "freshwater rearing history (RAS vs open loch) and poly I:C viral mimic, 2 weeks after seawater transfer"
+  theme: "infection / immune stimulation"
   design: "rearing (RAS / LOCH) x stimulation (control / poly I:C), n = 6; 3 tanks balanced (2 per cell)"
   stage: "post-smolt"
   geography: {stock: not stated, site: "freshwater RAS vs freshwater loch; Scotland per team notes [VERIFY in paper]", country: United Kingdom, evidence: "team notes only (data/external/team_drive_logs); not verified in primary text"}
@@ -376,6 +406,7 @@ PRJNA852873:
 PRJNA1116796:
   label: "PRJNA1116796"
   context: "freshwater vs seawater juveniles treated with urocortin-3 or CRF-a (stress-axis peptides) vs control"
+  theme: "smoltification / seawater"
   design: "salinity (FW 24 / SW 24) x treatment (control / ucn3 / crfa; 16 each)"
   stage: "juvenile"
   geography: {stock: "LaHave River stock (ecotype field)", site: "repository geo_loc_name 'Canada: Guelph'", country: Canada, evidence: repository BioSample attributes}
@@ -386,6 +417,7 @@ PRJNA1116796:
 PRJNA1178875:
   label: "PRJNA1178875"
   context: "pre-smolt gills from several breeding companies and years (2014, 2021, 2022); condition not recorded"
+  theme: "reference / population panel"
   design: "not recoverable (company and year only)"
   stage: "pre-smolt"
   geography: {stock: "MOWI / SalmoBreed / AquaGen", site: "repository geo_loc_name 'Norway'", country: Norway, evidence: repository geo field}
@@ -399,6 +431,7 @@ PRJNA1234164:
     - {citation: "dataset title 'Climate change-related stressors in aquaculture: modulation of gill microbiota and transcriptome in Atlantic salmon' (via OmicsDI search summary) [VERIFY]"}
   verification: "V1"
   context: "heatwave (Hw) and heatwave plus low oxygen (HwDo) vs control, crossed with infection status"
+  theme: "environment / husbandry"
   design: "treatment (Con 40 / Hw 40 / HwDo 36) x infection (Inf 56 / NonInf 60) x sampling day (1 d / 3 d)"
   stage: "not stated (dev_stage field holds infection status)"
   geography: {stock: not stated, site: "repository geo_loc_name 'Norway'", country: Norway, evidence: repository geo field}
@@ -408,6 +441,7 @@ PRJNA1234164:
 PRJNA1245613:
   label: "PRJNA1245613"
   context: "infection challenge time course, 0-72 h (gill, skin, tongue)"
+  theme: "infection / immune stimulation"
   design: "treatment (infected 20 / control 24) x time (T0-T72)"
   stage: "not stated (dev_stage field holds time)"
   geography: {stock: not stated, site: "repository geo_loc_name 'Norway'", country: Norway, evidence: repository geo field}
@@ -418,6 +452,7 @@ PRJNA1245613:
 PRJNA1252754:
   label: "PRJNA1252754"
   context: "farmed vs wild fish gills at two time points"
+  theme: "environment / husbandry"
   design: "origin (farm 9 / wild 9) x time (1 / 2)"
   stage: "not stated"
   geography: {stock: "farm vs wild (unnamed)", site: not stated, country: Unknown, evidence: none}
@@ -429,6 +464,7 @@ PRJNA1252754:
 PRJNA1277115:
   label: "PRJNA1277115"
   context: "adult gills (12; with head kidney); no design factor in record"
+  theme: "reference / population panel"
   design: "not recoverable"
   stage: "adult"
   geography: {stock: not stated, site: "repository geo_loc_name 'Canada'", country: Canada, evidence: repository geo field}
@@ -443,6 +479,7 @@ PRJNA1244153:
     - {citation: "complex gill disease study, possibly Fish Shellfish Immunol 2025 [VERIFY]", evidence: "university repository and trade-press summaries disagree on publication status"}
   verification: "V2"
   context: "complex gill disease (CGD) in a commercial sea-cage farm - damaged vs non-damaged tissue vs healthy controls"
+  theme: "multifactorial / complex gill disease"
   design: "Control (3), CGDndt (3), CGDdt (3); fish identity not recorded"
   stage: "not stated (marine farm)"
   geography: {stock: not stated, site: "open sea-cage farm, Aysén Region, Chile (GEO record summary via OmicsDI and search) [VERIFY on GEO]", country: Chile, evidence: "secondary summary of the GEO record"}
@@ -454,6 +491,7 @@ PRJNA1244153:
 PRJEB66191:
   label: "PRJEB66191"
   context: "population-scale gill RNA-seq (703 fish); no design attributes beyond country and a single date"
+  theme: "reference / population panel"
   design: "not recoverable"
   stage: "not stated"
   geography: {stock: not stated, site: "repository field 'Norway'", country: Norway, evidence: repository geo field}
@@ -464,6 +502,7 @@ PRJEB66191:
 PRJEB122990:
   label: "PRJEB122990"
   context: "autumn vs spring smolts sampled at two anonymised sites and two times"
+  theme: "smoltification / seawater"
   design: "smolt type (autumn / spring) x site (X / Y) x sampling time (1 / 2); 12 per smolt type x site"
   stage: "smolt"
   geography: {stock: not stated, site: "two anonymised sites 'X' and 'Y'", country: Unknown, evidence: "repository geographic location 'not collected'"}

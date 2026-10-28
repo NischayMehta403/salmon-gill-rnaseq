@@ -1,0 +1,45 @@
+# Reference list for the project documents. Each entry is checked by
+#   python -m sgr.citations --references docs/references.yaml --out docs/references_verification.tsv
+# "verified" means the DOI matches the PubMed Central record of that PMCID. Entries without
+# a PMCID are not verifiable in this session (no access to Crossref/doi.org) and are marked
+# as such in the documents.
+
+# --- datasets' primary publications
+botwright2021: {citation: "Botwright NA, Mohamed AR, Slinger J, Lima PC, Wynne JW. Host-parasite interaction of Atlantic salmon (Salmo salar) and the ectoparasite Neoparamoeba perurans in amoebic gill disease. Front Immunol. 2021;12:672700.", doi: 10.3389/fimmu.2021.672700, pmcid: PMC8202022}
+krol2020: {citation: "Król E, Noguera P, Shaw S, Costelloe E, Gajardo K, Valdenegro V, Bickerdike R, Douglas A, Martin SAM. Integration of transcriptome, gross morphology and histopathology in the gill of sea farmed Atlantic salmon (Salmo salar): lessons from multi-site sampling. Front Genet. 2020;11:610.", doi: 10.3389/fgene.2020.00610, pmcid: PMC7316992}
+talbot2021: {citation: "Talbot A, Gargan L, Moran G, Prudent L, O'Connor I, Mirimin L, Carlsson J, MacCarthy E. Investigation of the transcriptomic response in Atlantic salmon (Salmo salar) gill exposed to Paramoeba perurans during early onset of disease. Sci Rep. 2021;11:20682.", doi: 10.1038/s41598-021-99996-1, pmcid: PMC8526816}
+lorgenritchie2024: {citation: "Lorgen-Ritchie M, Chalmers L, Clarkson M, Taylor JF, MacKenzie S, Migaud H, Martin SAM. Impact of freshwater rearing history on Atlantic salmon gill response to viral stimulation post seawater transfer. Fish Shellfish Immunol. 2024;150:109653.", doi: 10.1016/j.fsi.2024.109653}
+robledo2020: {citation: "Robledo D, Hamilton A, Gutiérrez AP, Bron JE, Houston RD. Characterising the mechanisms underlying genetic resistance to amoebic gill disease in Atlantic salmon using RNA sequencing. BMC Genomics. 2020;21:271.", doi: 10.1186/s12864-020-6694-x, pmcid: PMC7106639}
+iversen2020: {citation: "Iversen M, Mulugeta T, Gellein Blikeng B, West AC, Jørgensen EH, Rød Sandven S, Hazlerigg D. RNA profiling identifies novel, photoperiod-history dependent markers associated with enhanced saltwater performance in juvenile Atlantic salmon. PLoS One. 2020;15:e0227496.", doi: 10.1371/journal.pone.0227496, pmcid: PMC7141700}
+iversen2021: {citation: "Iversen M, Mulugeta T, West AC, Jørgensen EH, Martin SAM, Sandve SR, Hazlerigg D. Photoperiod-dependent developmental reprogramming of the transcriptional response to seawater entry in Atlantic salmon (Salmo salar). G3. 2021;11:jkab072.", doi: 10.1093/g3journal/jkab072, pmcid: PMC8049429}
+west2021: {citation: "West AC, Mizoro Y, Wood SH, Ince LM, Iversen M, Jørgensen EH, Nome T, Sandve SR, Martin SAM, Loudon ASI, Hazlerigg DG. Immunologic profiling of the Atlantic salmon gill by single nuclei transcriptomics. Front Immunol. 2021;12:669889.", doi: 10.3389/fimmu.2021.669889, pmcid: PMC8129531}
+samsing2020: {citation: "Samsing F, Alexandre P, Rigby M, Taylor RS, Chong R, Wynne JW. Transcriptome response of Atlantic salmon (Salmo salar) to a new piscine orthomyxovirus. Pathogens. 2020;9:807.", doi: 10.3390/pathogens9100807, pmcid: PMC7600774}
+valenzuela2022: {citation: "Valenzuela-Muñoz V, Gallardo-Escárate C, Benavente BP, Valenzuela-Miranda D, Núñez-Acuña G, Escobar-Sepulveda H, Váldes JA. Whole-genome transcript expression profiling reveals novel insights into transposon genes and non-coding RNAs during Atlantic salmon seawater adaptation. Biology (Basel). 2022;11:1.", doi: 10.3390/biology11010001, pmcid: PMC8772943}
+emam2022: {citation: "Emam M, Caballero-Solares A, Xue X, Umasuthan N, Milligan B, Taylor RG, Balder R, Rise ML. Gill and liver transcript expression changes associated with gill damage in Atlantic salmon (Salmo salar). Front Immunol. 2022;13:806484.", doi: 10.3389/fimmu.2022.806484, pmcid: PMC8996064}
+
+# --- background cited in the team proposal
+foyle2020: {citation: "Foyle KL, Hess S, Powell MD, Herbert NA. What is gill health and what is its role in marine finfish aquaculture in the face of a changing climate? Front Mar Sci. 2020;7:400.", doi: 10.3389/fmars.2020.00400}
+keel2022: {citation: "Keel BN, Lindholm-Perry AK. Recent developments and future directions in meta-analysis of differential gene expression in livestock RNA-Seq. Front Genet. 2022;13:983043.", doi: 10.3389/fgene.2022.983043, pmcid: PMC9527320}
+sprang2022: {citation: "Sprang M, Andrade-Navarro MA, Fontaine JF. Batch effect detection and correction in RNA-seq data using machine-learning-based automated assessment of quality. BMC Bioinformatics. 2022;23:279.", doi: 10.1186/s12859-022-04775-y, pmcid: PMC9284682}
+yu2024: {citation: "Yu Y, Mai Y, Zheng Y, Shi L. Assessing and mitigating batch effects in large-scale omics studies. Genome Biol. 2024;25:254.", doi: 10.1186/s13059-024-03401-9, pmcid: PMC11447944, note: "The team proposal cites this title as Yu, Fuscoe & Zhao, Brief Bioinform 25:bbae394, doi:10.1093/bib/bbae394; no such record was found. The title, authors and DOI here are those of the PMC record."}
+
+# --- confounding and cross-study methods
+leek2010: {citation: "Leek JT, Scharpf RB, Bravo HC, et al. Tackling the widespread and critical impact of batch effects in high-throughput data. Nat Rev Genet. 2010;11:733-739.", doi: 10.1038/nrg2825, pmcid: PMC3880143}
+nygaard2016: {citation: "Nygaard V, Rødland EA, Hovig E. Methods that remove batch effects while retaining group differences may lead to exaggerated confidence in downstream analyses. Biostatistics. 2016;17:29-39.", doi: 10.1093/biostatistics/kxv027, pmcid: PMC4679072}
+zhang2020combatseq: {citation: "Zhang Y, Parmigiani G, Johnson WE. ComBat-seq: batch effect adjustment for RNA-seq count data. NAR Genom Bioinform. 2020;2:lqaa078.", doi: 10.1093/nargab/lqaa078, pmcid: PMC7518324}
+rau2014: {citation: "Rau A, Marot G, Jaffrézic F. Differential meta-analysis of RNA-seq data from multiple studies. BMC Bioinformatics. 2014;15:91.", doi: 10.1186/1471-2105-15-91, pmcid: PMC4021464}
+
+# --- reference genome, databases and software
+lien2016: {citation: "Lien S, Koop BF, Sandve SR, et al. The Atlantic salmon genome provides insights into rediploidization. Nature. 2016;533:200-205.", doi: 10.1038/nature17164, pmcid: PMC8127823}
+katz2022sra: {citation: "Katz K, Shutov O, Lapoint R, Kimelman M, Brister JR, O'Sullivan C. The Sequence Read Archive: a decade more of explosive growth. Nucleic Acids Res. 2022;50:D387-D390.", doi: 10.1093/nar/gkab1053}
+oleary2016: {citation: "O'Leary NA, Wright MW, Brister JR, et al. Reference sequence (RefSeq) database at NCBI: current status, taxonomic expansion, and functional annotation. Nucleic Acids Res. 2016;44:D733-D745.", doi: 10.1093/nar/gkv1189, pmcid: PMC4702849}
+camacho2009: {citation: "Camacho C, Coulouris G, Avagyan V, et al. BLAST+: architecture and applications. BMC Bioinformatics. 2009;10:421.", doi: 10.1186/1471-2105-10-421, pmcid: PMC2803857}
+patro2017: {citation: "Patro R, Duggal G, Love MI, Irizarry RA, Kingsford C. Salmon provides fast and bias-aware quantification of transcript expression. Nat Methods. 2017;14:417-419.", doi: 10.1038/nmeth.4197, pmcid: PMC5600148}
+chen2018fastp: {citation: "Chen S, Zhou Y, Chen Y, Gu J. fastp: an ultra-fast all-in-one FASTQ preprocessor. Bioinformatics. 2018;34:i884-i890.", doi: 10.1093/bioinformatics/bty560, pmcid: PMC6129281}
+soneson2015: {citation: "Soneson C, Love MI, Robinson MD. Differential analyses for RNA-seq: transcript-level estimates improve gene-level inferences. F1000Res. 2015;4:1521.", doi: 10.12688/f1000research.7563.2, pmcid: PMC4712774}
+love2014: {citation: "Love MI, Huber W, Anders S. Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. Genome Biol. 2014;15:550.", doi: 10.1186/s13059-014-0550-8, pmcid: PMC4302049}
+zhu2019apeglm: {citation: "Zhu A, Ibrahim JG, Love MI. Heavy-tailed prior distributions for sequence count data: removing the noise and preserving large differences. Bioinformatics. 2019;35:2084-2092.", doi: 10.1093/bioinformatics/bty895, pmcid: PMC6581436}
+korotkevich2016fgsea: {citation: "Korotkevich G, Sukhov V, Budin N, Shpak B, Artyomov MN, Sergushichev A. Fast gene set enrichment analysis. bioRxiv. 2016:060012.", doi: 10.1101/060012}
+liberzon2015: {citation: "Liberzon A, Birger C, Thorvaldsdóttir H, Ghandi M, Mesirov JP, Tamayo P. The Molecular Signatures Database (MSigDB) hallmark gene set collection. Cell Syst. 2015;1:417-425.", doi: 10.1016/j.cels.2015.12.004, pmcid: PMC4707969}
+buchfink2021: {citation: "Buchfink B, Reuter K, Drost HG. Sensitive protein alignments at tree-of-life scale using DIAMOND. Nat Methods. 2021;18:366-368.", doi: 10.1038/s41592-021-01101-x, pmcid: PMC8026399}
+molder2021: {citation: "Mölder F, Jablonski KP, Letcher B, et al. Sustainable data analysis with Snakemake. F1000Res. 2021;10:33.", doi: 10.12688/f1000research.29032.3, pmcid: PMC8114187, note: "version 3 (2025) is the version held in PMC"}

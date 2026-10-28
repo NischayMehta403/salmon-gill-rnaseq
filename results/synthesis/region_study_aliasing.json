@@ -1,0 +1,8 @@
+{
+ "datasets": 6,
+ "regions": 5,
+ "rank_study_only": 6,
+ "rank_study_plus_region": 6,
+ "region_estimable_given_study": false,
+ "note": "Each dataset belongs to exactly one region, so region columns are sums of study columns: no region effect can be separated from study."
+}

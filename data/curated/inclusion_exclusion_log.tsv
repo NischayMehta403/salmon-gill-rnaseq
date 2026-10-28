@@ -1,0 +1,39 @@
+bioproject	label	class	total_score	failed_gates	analysed	decision	reason
+PRJNA72713	PRJNA72713	C3_qualitative	7	G4_min_gill_samples; G6_sample_resolution	False	qualitative use only	G4_min_gill_samples; G6_sample_resolution
+PRJNA260929	PRJNA260929	C3_qualitative	6	G4_min_gill_samples; G6_sample_resolution	False	qualitative use only	G4_min_gill_samples; G6_sample_resolution
+PRJNA359635	PRJNA359635	C3_qualitative	8	G4_min_gill_samples	False	qualitative use only	G4_min_gill_samples
+PRJNA472087	PRJNA472087	C3_qualitative	6	G4_min_gill_samples	False	qualitative use only	G4_min_gill_samples
+PRJNA509327	PRJNA509327	C3_qualitative	8	G4_min_gill_samples; G6_sample_resolution	False	qualitative use only	G4_min_gill_samples; G6_sample_resolution
+PRJEB25636	PRJEB25636	C2_within_study_de	16		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
+PRJNA517818	PRJNA517818	C1_within_study_location	17		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
+PRJEB34224	E-MTAB-8276	C2_within_study_de	19		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
+PRJNA552604	PRJNA552604	C2_within_study_de	18		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
+PRJEB37113	E-MTAB-8855	C1_within_study_location	22		True	included - analysed	eligible and selected for reprocessing
+PRJNA552428	PRJNA552428	C2_within_study_de	14		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
+PRJNA670709	PRJNA670709	C2_within_study_de	13		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
+PRJNA701613	GSE166686	C3_qualitative	15	G3_bulk_short_read	False	qualitative use only	G3_bulk_short_read
+PRJNA701915	GSE166760	C2_within_study_de	19		True	included - analysed	eligible and selected for reprocessing
+PRJNA745995	GSE179972	C2_within_study_de	19		True	included - analysed	eligible and selected for reprocessing
+PRJNA761374	PRJNA761374	C3_qualitative	10		False	qualitative use only	conditions not recoverable from records (C03 = 0)
+PRJEB47409	PRJEB47409	C2_within_study_de	16		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
+PRJNA765183	PRJNA765183	C3_qualitative	6	G4_min_gill_samples	False	qualitative use only	G4_min_gill_samples
+PRJNA780199	PRJNA780199	C2_within_study_de	17		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
+PRJNA680991	PRJNA680991	C3_qualitative	5	G3_bulk_short_read; G4_min_gill_samples	False	qualitative use only	G3_bulk_short_read; G4_min_gill_samples
+PRJNA802646	PRJNA802646	C3_qualitative	9	G4_min_gill_samples	False	qualitative use only	G4_min_gill_samples
+PRJNA782179	PRJNA782179	C2_within_study_de	12		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
+PRJNA814764	PRJNA814764	C2_within_study_de	15		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
+PRJNA816922	PRJNA816922	C2_within_study_de	19		True	included - analysed	eligible and selected for reprocessing
+PRJEB47441	PRJEB47441	C3_qualitative	8		False	qualitative use only	conditions not recoverable from records (C03 = 0)
+PRJEB45301	PRJEB45301	C2_within_study_de	14		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
+PRJEB60388	E-MTAB-12723	C3_qualitative	8		False	qualitative use only	conditions not recoverable from records (C03 = 0)
+PRJNA1004542	PRJNA1004542	C3_qualitative	9		False	qualitative use only	conditions not recoverable from records (C03 = 0)
+PRJNA852873	PRJNA852873	C1_within_study_location	18		True	included - analysed	eligible and selected for reprocessing
+PRJNA1116796	PRJNA1116796	C2_within_study_de	18		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
+PRJNA1178875	PRJNA1178875	C3_qualitative	11		False	qualitative use only	conditions not recoverable from records (C03 = 0)
+PRJNA1234164	PRJNA1234164	C2_within_study_de	15		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
+PRJNA1245613	PRJNA1245613	C2_within_study_de	14		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
+PRJNA1252754	PRJNA1252754	C1_within_study_location	13		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
+PRJNA1277115	PRJNA1277115	C3_qualitative	10		False	qualitative use only	conditions not recoverable from records (C03 = 0)
+PRJNA1244153	GSE293344	C2_within_study_de	15		True	included - analysed	eligible and selected for reprocessing
+PRJEB66191	PRJEB66191	C3_qualitative	9		False	qualitative use only	conditions not recoverable from records (C03 = 0)
+PRJEB122990	PRJEB122990	C1_within_study_location	17		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget

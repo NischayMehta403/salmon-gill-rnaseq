@@ -1,0 +1,28 @@
+{
+ "database": "refseq_select_rna",
+ "taxid": 9606,
+ "n_oids": 19484,
+ "n_written": 19484,
+ "n_taxid_mismatch": 0,
+ "fasta_md5": "700ce5c8acab65a748795fb643e77190",
+ "volumes": [
+  {
+   "name": "refseq_select_rna",
+   "title": "RefSeq Select RNA sequences",
+   "date": "Oct 19, 2026  4:54 PM",
+   "num_oids": 60444
+  }
+ ],
+ "elapsed_s": 88.9,
+ "retrieved_utc": "2026-10-28T11:54:26Z",
+ "source": "s3://ncbi-blast-databases/2026-10-22-01-05-01/",
+ "snapshot": "2026-10-22-01-05-01",
+ "db_metadata": {
+  "dbname": "refseq_select_rna",
+  "description": "RefSeq Select RNA sequences",
+  "last-updated": "2026-10-19T00:00:00",
+  "number-of-sequences": 60444,
+  "number-of-letters": 191995999,
+  "version": "1.1"
+ }
+}

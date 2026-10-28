@@ -102,3 +102,13 @@ banner, and items that still need human checking are marked **[VERIFY]**.
   transcript identity for FASTQ-submitted runs, but it can carry flowcell-tile effects on
   quality. The depth sensitivity is checked by comparing 6 M with full depth for SRR15110210.
   Runs larger than 5 GB are streamed from S3 (`fastq-dump -X`) instead of being downloaded.
+
+### D-009 · Reference provenance files are committed (2026-10-28) · Active
+- **Decision:** commit `data/reference/` (about 9 MB). It holds the gzipped manifest of
+  every extracted transcript (accession, length, sequence MD5), the transcript-to-gene table
+  and the extraction summaries. The 405 MB FASTA and the Salmon index stay uncommitted
+  (`.gitignore`).
+- **Why:** NCBI keeps only recent BLAST database snapshots, so the pinned snapshot
+  `2026-10-22-01-05-01` will disappear. The manifest is then the only record of exactly
+  which sequences were quantified. The transcript-to-gene table is needed to rebuild gene
+  counts from Salmon output without re-extracting the reference.

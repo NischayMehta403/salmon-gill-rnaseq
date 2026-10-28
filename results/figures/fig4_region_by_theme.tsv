@@ -1,0 +1,23 @@
+bioproject	dataset_label	region	region_confidence	theme	class	analysed
+PRJEB25636	PRJEB25636	Unknown	none	infection / immune stimulation	C2_within_study_de	False
+PRJNA517818	PRJNA517818	Unknown	none	infection / immune stimulation	C1_within_study_location	False
+PRJEB34224	E-MTAB-8276	Norway	high	smoltification / seawater	C2_within_study_de	False
+PRJNA552604	PRJNA552604	Scotland	high	amoebic gill disease	C2_within_study_de	False
+PRJEB37113	E-MTAB-8855	Scotland	high	multifactorial / complex gill disease	C1_within_study_location	True
+PRJNA552428	PRJNA552428	Unknown	none	infection / immune stimulation	C2_within_study_de	False
+PRJNA670709	PRJNA670709	Unknown	none	smoltification / seawater	C2_within_study_de	False
+PRJNA701915	GSE166760	Australia	high	amoebic gill disease	C2_within_study_de	True
+PRJNA745995	GSE179972	Ireland	high	amoebic gill disease	C2_within_study_de	True
+PRJEB47409	PRJEB47409	Unknown	none	reference / population panel	C2_within_study_de	False
+PRJNA780199	PRJNA780199	Norway	low	infection / immune stimulation	C2_within_study_de	False
+PRJNA782179	PRJNA782179	Unknown	none	environment / husbandry	C2_within_study_de	False
+PRJNA814764	PRJNA814764	Unknown	none	infection / immune stimulation	C2_within_study_de	False
+PRJNA816922	PRJNA816922	USA	high	smoltification / seawater	C2_within_study_de	True
+PRJEB45301	PRJEB45301	Unknown	none	smoltification / seawater	C2_within_study_de	False
+PRJNA852873	PRJNA852873	Scotland	none	infection / immune stimulation	C1_within_study_location	True
+PRJNA1116796	PRJNA1116796	Canada	high	smoltification / seawater	C2_within_study_de	False
+PRJNA1234164	PRJNA1234164	Norway	low	environment / husbandry	C2_within_study_de	False
+PRJNA1245613	PRJNA1245613	Norway	low	infection / immune stimulation	C2_within_study_de	False
+PRJNA1252754	PRJNA1252754	Unknown	none	environment / husbandry	C1_within_study_location	False
+PRJNA1244153	GSE293344	Chile	medium	multifactorial / complex gill disease	C2_within_study_de	True
+PRJEB122990	PRJEB122990	Unknown	none	smoltification / seawater	C1_within_study_location	False

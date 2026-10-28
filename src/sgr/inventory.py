@@ -88,7 +88,7 @@ def build(parquet: Path):
                    rna[elsewhere & ~rna.is_gill].bioproject.nunique()))
     rna["tissue_raw"] = rna["attrs"].map(tissue_value)
     gill = rna[rna.is_gill].copy()
-    funnel.append(("gill-related metadata", len(gill), gill.bioproject.nunique()))
+    funnel.append(("gill tissue in sample metadata", len(gill), gill.bioproject.nunique()))
 
     run_cols = ["acc", "bioproject", "sra_study", "experiment", "biosample", "sample_name",
                 "library_name", "center_name", "releasedate", "instrument", "platform",

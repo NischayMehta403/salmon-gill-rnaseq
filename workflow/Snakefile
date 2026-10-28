@@ -165,7 +165,7 @@ rule quantify:
           --out {WORK}/salmon/{wildcards.run} --fastp-json {output.fastp} \
           --fastp-html {WORK}/qc/fastp/{wildcards.run}.fastp.html --threads {threads} \
           --tmp {WORK}/tmp/{wildcards.run} --bin '{BIO}' --salmon-extra '{config[salmon_extra]}' \
-          > {log} 2>&1
+          --delete-input > {log} 2>&1
         rm -f {params.sra}
         """
 

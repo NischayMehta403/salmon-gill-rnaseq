@@ -1,0 +1,154 @@
+{
+ "database": "refseq_rna",
+ "taxid": 8030,
+ "n_oids": 96661,
+ "n_written": 96661,
+ "n_taxid_mismatch": 0,
+ "fasta_md5": "9a96b7cee3b0166d72c8f8001386169c",
+ "volumes": [
+  {
+   "name": "refseq_rna.00",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4034034
+  },
+  {
+   "name": "refseq_rna.01",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4036288
+  },
+  {
+   "name": "refseq_rna.02",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4036249
+  },
+  {
+   "name": "refseq_rna.03",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4037352
+  },
+  {
+   "name": "refseq_rna.04",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4035717
+  },
+  {
+   "name": "refseq_rna.05",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4038451
+  },
+  {
+   "name": "refseq_rna.06",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4036668
+  },
+  {
+   "name": "refseq_rna.07",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4037117
+  },
+  {
+   "name": "refseq_rna.08",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4032120
+  },
+  {
+   "name": "refseq_rna.09",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4036509
+  },
+  {
+   "name": "refseq_rna.10",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4033088
+  },
+  {
+   "name": "refseq_rna.11",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4031999
+  },
+  {
+   "name": "refseq_rna.12",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4032181
+  },
+  {
+   "name": "refseq_rna.13",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4033889
+  },
+  {
+   "name": "refseq_rna.14",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4036597
+  },
+  {
+   "name": "refseq_rna.15",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4033078
+  },
+  {
+   "name": "refseq_rna.16",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4031535
+  },
+  {
+   "name": "refseq_rna.17",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4035349
+  },
+  {
+   "name": "refseq_rna.18",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4035579
+  },
+  {
+   "name": "refseq_rna.19",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4034787
+  },
+  {
+   "name": "refseq_rna.20",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 4035926
+  },
+  {
+   "name": "refseq_rna.21",
+   "title": "NCBI Transcript Reference Sequences",
+   "date": "Oct 14, 2026  8:38 PM",
+   "num_oids": 309294
+  }
+ ],
+ "elapsed_s": 554.7,
+ "retrieved_utc": "2026-10-28T11:07:16Z",
+ "source": "s3://ncbi-blast-databases/2026-10-22-01-05-01/",
+ "snapshot": "2026-10-22-01-05-01",
+ "db_metadata": {
+  "dbname": "refseq_rna",
+  "description": "NCBI Transcript Reference Sequences",
+  "last-updated": "2026-10-14T00:00:00",
+  "number-of-sequences": 85043807,
+  "number-of-letters": 252665746381,
+  "version": "1.1"
+ }
+}

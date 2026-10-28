@@ -10,6 +10,11 @@ data/raw/
 *.cram
 *.sam
 reference/
+# Small provenance records of the reference are kept; sequences are not.
+!data/reference/
+data/reference/*.fa
+data/reference/*.fa.gz
+data/reference/*.faa
 *.salmon_index/
 results/**/*.rds
 results/qc/fastp/*.html

@@ -9,10 +9,13 @@
 #
 # Usage: quantify_run.sh --input <run.sra | r1.fq[.gz]> [--input2 r2.fq[.gz]] --layout PAIRED|SINGLE
 #        --max-spots N (0 = all) --index DIR --out DIR --fastp-json F --fastp-html F
-#        --threads N --tmp DIR [--bin DIR] [--salmon-extra "..."]
+#        --threads N --tmp DIR [--bin DIR] [--salmon-extra "..."] [--delete-input]
+#
+# --delete-input removes a local .sra archive as soon as its reads have been extracted, so
+# only the temporary FASTQ occupies disk while Salmon runs.
 set -euo pipefail
 
-INPUT2="" ; BIN="" ; SALMON_EXTRA="--gcBias --seqBias" ; MAX_SPOTS=0 ; THREADS=4
+INPUT2="" ; BIN="" ; DELETE_INPUT=0 ; SALMON_EXTRA="--gcBias --seqBias" ; MAX_SPOTS=0 ; THREADS=4
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --input) INPUT="$2"; shift 2;;
@@ -27,6 +30,7 @@ while [[ $# -gt 0 ]]; do
     --tmp) TMP="$2"; shift 2;;
     --bin) BIN="$2"; shift 2;;
     --salmon-extra) SALMON_EXTRA="$2"; shift 2;;
+    --delete-input) DELETE_INPUT=1; shift;;
     *) echo "unknown argument $1" >&2; exit 2;;
   esac
 done
@@ -58,12 +62,14 @@ emit_reads() {
 if [[ "$LAYOUT" == "PAIRED" ]]; then
   emit_reads | "${P}fastp" --stdin --interleaved_in -o "$TMP/r1.fq" -O "$TMP/r2.fq" \
       -w "$THREADS" -j "$FJSON" -h "$FHTML" 2> "$TMP/fastp.log"
+  [[ "$DELETE_INPUT" == 1 && "$INPUT" == *.sra ]] && rm -f "$INPUT"
   # shellcheck disable=SC2086
   "${P}salmon" quant -i "$INDEX" -l A -1 "$TMP/r1.fq" -2 "$TMP/r2.fq" -p "$THREADS" \
       $SALMON_EXTRA -o "$OUT" > "$TMP/salmon.log" 2>&1
 else
   emit_reads | "${P}fastp" --stdin -o "$TMP/r.fq" -w "$THREADS" -j "$FJSON" -h "$FHTML" \
       2> "$TMP/fastp.log"
+  [[ "$DELETE_INPUT" == 1 && "$INPUT" == *.sra ]] && rm -f "$INPUT"
   # shellcheck disable=SC2086
   "${P}salmon" quant -i "$INDEX" -l A -r "$TMP/r.fq" -p "$THREADS" $SALMON_EXTRA \
       -o "$OUT" > "$TMP/salmon.log" 2>&1
