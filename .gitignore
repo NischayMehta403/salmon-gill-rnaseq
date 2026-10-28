@@ -1,0 +1,22 @@
+# Large or regenerable artefacts are never committed.
+work/
+data/raw/
+*.sra
+*.fastq
+*.fastq.gz
+*.fq
+*.fq.gz
+*.bam
+*.cram
+*.sam
+reference/
+*.salmon_index/
+results/**/*.rds
+results/qc/fastp/*.html
+logs/*.log
+.snakemake/
+__pycache__/
+*.pyc
+.pytest_cache/
+.Rhistory
+.RData

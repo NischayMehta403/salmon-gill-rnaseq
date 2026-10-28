@@ -1,0 +1,17 @@
+# Command-line bioinformatics tools and the Snakemake workflow engine.
+# Exact build used in this project: envs/lock/sgr-bio.linux-64.explicit.txt
+name: sgr-bio
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.12
+  - snakemake-minimal=9.27
+  - sra-tools=3.4.1
+  - salmon=2.8.0
+  - fastp=1.4.0
+  - fastqc
+  - multiqc=1.35
+  - seqkit
+  - blast
+  - diamond=2.2.8
+  - pyyaml
+  - pandas

@@ -1,0 +1,21 @@
+# Python environment: metadata processing, screening, figures, tests.
+# Exact build used in this project: envs/lock/sgr-py.linux-64.explicit.txt
+name: sgr-py
+channels: [conda-forge]
+dependencies:
+  - python=3.12
+  - pandas=3.1
+  - numpy=2.5
+  - scipy=1.18
+  - pyarrow=25
+  - matplotlib=3.11
+  - statsmodels=0.15
+  - scikit-learn=1.9
+  - pyyaml=6.0
+  - requests=2.34
+  - pytest=9.1
+  - openpyxl
+  - python-docx
+  - pip
+  - pip:
+      - lmdb==3.0.0

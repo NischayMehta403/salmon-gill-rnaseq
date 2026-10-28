@@ -1,0 +1,21 @@
+# R / Bioconductor 3.22 environment for differential expression and enrichment.
+# R 4.5 is used deliberately: Bioconductor 3.22's GenomicRanges depends on Seqinfo rather than
+# GenomeInfoDb, whose data package downloads from bioconductor.org at install time (blocked in
+# the cloud session). Exact build: envs/lock/sgr-r.linux-64.explicit.txt
+name: sgr-r
+channels: [conda-forge, bioconda]
+dependencies:
+  - r-base=4.5
+  - bioconductor-deseq2=1.50
+  - bioconductor-tximport=1.38
+  - bioconductor-apeglm=1.32
+  - bioconductor-fgsea=1.36
+  - bioconductor-limma=3.68
+  - bioconductor-edger=4.10
+  - r-ggplot2
+  - r-pheatmap
+  - r-yaml
+  - r-optparse
+  - r-data.table
+  - r-jsonlite
+  - r-testthat

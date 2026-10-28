@@ -1,0 +1,9 @@
+# Minimal R 4.4 environment used only to export MSigDB v7.5.1 gene sets (bundled in
+# msigdbr 7.5.1) to GMT files. msigdbr >= 10 needs a separate data package that is not on
+# conda-forge, and 7.5.1 has no R 4.5 build. Exact build: envs/lock/sgr-gs.linux-64.explicit.txt
+name: sgr-gs
+channels: [conda-forge]
+dependencies:
+  - r-base=4.4
+  - r-msigdbr=7.5.1
+  - r-data.table

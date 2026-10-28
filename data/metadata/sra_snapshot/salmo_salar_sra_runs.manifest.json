@@ -1,0 +1,160 @@
+{
+ "source": "s3://sra-pub-metadata-us-east-1/sra/metadata/",
+ "scanned_utc": "2026-10-28T11:10:17Z",
+ "organism_filter": "Salmo salar",
+ "objects": [
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_1129eed1-7e06-4c25-b95b-cf8d733a947f",
+   "size": 495974604,
+   "last_modified": "2026-10-27T23:12:18.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_12df05b1-aa96-4e03-b744-46feb960dd0c",
+   "size": 502617775,
+   "last_modified": "2026-10-27T23:12:24.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_16200895-a701-4692-903e-de58f40ae6eb",
+   "size": 476008577,
+   "last_modified": "2026-10-27T23:12:28.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_19fe8683-2e0a-4f40-b8ce-e5c8de2bd8fe",
+   "size": 488790162,
+   "last_modified": "2026-10-27T23:12:31.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_1e810343-139d-4749-b112-72010191fddc",
+   "size": 493078903,
+   "last_modified": "2026-10-27T23:12:35.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_1f981f50-f9b4-43ed-aa04-cb80f627dc9e",
+   "size": 416019896,
+   "last_modified": "2026-10-27T23:12:39.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_2699ce38-916a-41dc-a02d-6f619dac2a0b",
+   "size": 467941121,
+   "last_modified": "2026-10-27T23:12:42.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_269a7f56-53a7-46ae-9eb5-579d12e5e3e8",
+   "size": 470087495,
+   "last_modified": "2026-10-27T23:12:46.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_2c77e190-1662-460c-9c93-317e8f1eb8d4",
+   "size": 492815619,
+   "last_modified": "2026-10-27T23:12:50.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_2ead2189-fbbd-48d1-b5a1-e0dcaf87776b",
+   "size": 476239344,
+   "last_modified": "2026-10-27T23:12:54.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_4238852e-d83c-4188-b064-4af26bba6b47",
+   "size": 475194819,
+   "last_modified": "2026-10-27T23:12:57.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_4c0bd379-7077-40b0-b231-e6295598b8aa",
+   "size": 414634557,
+   "last_modified": "2026-10-27T23:13:01.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_66ac41c4-4531-4559-aabd-afc796de3a0b",
+   "size": 475756468,
+   "last_modified": "2026-10-27T23:13:04.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_6f72fe95-0d07-4a0e-97cd-db7fb3e35db3",
+   "size": 415727496,
+   "last_modified": "2026-10-27T23:13:08.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_79407b95-8f61-49a6-86af-4de90a859638",
+   "size": 471594720,
+   "last_modified": "2026-10-27T23:13:12.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_89c20711-67cb-4b46-8669-960e27401ce0",
+   "size": 468656095,
+   "last_modified": "2026-10-27T23:13:17.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_8d5142a4-4fce-4138-be86-0676b17ace74",
+   "size": 466701611,
+   "last_modified": "2026-10-27T23:13:22.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_8fb0e30a-3e65-41eb-8ca9-9f697d26cd25",
+   "size": 471425494,
+   "last_modified": "2026-10-27T23:13:25.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_a4d75961-7aa0-4df4-bbeb-201426654afd",
+   "size": 500149745,
+   "last_modified": "2026-10-27T23:13:29.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_a67240c7-984f-4554-bb54-06019db8adc3",
+   "size": 471332892,
+   "last_modified": "2026-10-27T23:13:32.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_a8a5ac73-2e74-4e58-9cec-6cf931acf26e",
+   "size": 473862390,
+   "last_modified": "2026-10-27T23:13:36.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_b733b66f-b8f5-43df-9fd3-3a6e4131b034",
+   "size": 471511911,
+   "last_modified": "2026-10-27T23:13:40.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_ca229a57-7c68-4506-8a5a-183603d9a8f3",
+   "size": 497821822,
+   "last_modified": "2026-10-27T23:13:44.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_d366e3bb-b5a9-43d0-bc5d-9e7a4ff5d36d",
+   "size": 472205704,
+   "last_modified": "2026-10-27T23:13:48.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_d50e35ba-57e7-4338-bd4a-23a1c42ddf63",
+   "size": 473801685,
+   "last_modified": "2026-10-27T23:13:52.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_e560b68e-16de-47b4-9867-d9ea05869a42",
+   "size": 462263227,
+   "last_modified": "2026-10-27T23:13:55.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_e6a03686-f1cf-4d9e-806f-583c333f9341",
+   "size": 480177000,
+   "last_modified": "2026-10-27T23:13:59.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_ec9c5f4e-d0e6-4a0b-9eef-11288ebc9db5",
+   "size": 493002588,
+   "last_modified": "2026-10-27T23:14:03.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_f4a83e0e-8139-4b8a-a66a-f54d02f5d833",
+   "size": 469237439,
+   "last_modified": "2026-10-27T23:14:07.000Z"
+  },
+  {
+   "key": "sra/metadata/20261027_230917_00115_5c79i_f7f98967-8f04-4c61-996d-52d4c1acdaab",
+   "size": 475894631,
+   "last_modified": "2026-10-27T23:14:11.000Z"
+  }
+ ],
+ "total_runs_scanned": 44994852,
+ "matching_runs": 28299,
+ "elapsed_s": 152.3
+}
