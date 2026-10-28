@@ -289,3 +289,14 @@ reported next to the main results without replacing them.
   fish (PC1 = -12.7, against -40 to -17 for controls and +20 to +46 for stimulated fish). This
   is consistent with the authors excluding it as an outlier. The pre-specified analysis
   without A25 (D-012) is run as planned.
+
+### D-018 · GSE166760: lesion vs distal is also tested paired within fish (2026-10-28) · Active
+- **Observation.** Fish F5, F6 and F8 gave both a lesion and a distal biopsy. The main model
+  (`~ group`) treats lesion and distal libraries as independent, as stated in the spec.
+- **Decision.** A sensitivity analysis compares lesion with distal tissue within fish
+  (`~ fish + group` on the six paired libraries; `config/sensitivity/GSE166760_paired.yaml`).
+  It was defined after the main results were seen.
+- **Result.** 1,024 DEGs, against 2,117 in the unpaired model. With three fish the paired
+  model has two residual degrees of freedom. 811 of the 1,024 are also significant unpaired.
+  log2 fold changes correlate at r = 0.94, and Hallmark NES at Spearman rho = 0.90. The
+  pathway picture does not depend on the pairing.

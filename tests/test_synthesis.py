@@ -157,3 +157,12 @@ def test_dataset_summary_counts_exclusions_and_flags(tmp_path):
                                     pd.DataFrame(columns=["dataset"]))
     assert (row["runs"], row["analysed"], row["excluded"], row["runs_flagged_tissue"]) == (3, 2, "b", 1)
     assert row["geo_evidence_C02"] == 3 and row["median_rrna_read_share"] == 0.02
+
+
+def test_load_fgsea_keeps_only_main_analyses(tmp_path):
+    for ds in ["MAIN", "MAIN_sens"]:
+        (tmp_path / "enrichment" / ds).mkdir(parents=True)
+        pd.DataFrame({"pathway": ["HALLMARK_X"], "NES": [1.0], "padj": [0.01], "contrast": ["a_vs_b"]}).to_csv(
+            tmp_path / "enrichment" / ds / "fgsea_a_vs_b__msigdb_v7.5.1_hallmark.tsv.gz", sep="\t", index=False)
+    assert set(css.load_fgsea(tmp_path, datasets={"MAIN"}).dataset) == {"MAIN"}
+    assert set(css.load_fgsea(tmp_path).dataset) == {"MAIN", "MAIN_sens"}

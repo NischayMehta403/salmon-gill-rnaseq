@@ -1,0 +1,4 @@
+contrast	factor	numerator	denominator	n_numerator	n_denominator	genes_tested	padj_lt_0.05	up	down	padj_lt_0.05_abs_lfc_gt_1
+distal_vs_naive	group	distal	naive	4	4	30508	3463	1806	1657	2054
+lesion_vs_naive	group	lesion	naive	3	4	30508	8488	4506	3982	5528
+lesion_vs_distal	group	lesion	distal	3	4	26958	2117	1107	1010	1339

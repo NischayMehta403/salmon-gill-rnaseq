@@ -1,0 +1,16 @@
+# Sensitivity analysis (DECISIONS.md D-018, defined after the results were seen): GSE166760
+# lesion vs distal gill, paired within fish. Fish F5, F6 and F8 gave both a lesion and a
+# distal biopsy, so the comparison is made within fish (~ fish + group) on those six
+# libraries. The main analysis treats the groups as independent. Same sheet as
+# config/analyses/GSE166760.yaml.
+id: GSE166760_paired
+bioproject: PRJNA701915
+sample_sheet: data/curated/sample_sheets/GSE166760.tsv
+exclude_samples: [C_GILL_F1, C_GILL_F2, C_GILL_F3, C_GILL_F4, INF_D_GILL_F7]
+design: "~ fish + group"
+factors:
+  fish: {levels: [F5, F6, F8]}
+  group: {levels: [distal, lesion]}
+contrasts:
+  - {name: lesion_vs_distal, factor: group, numerator: lesion, denominator: distal}
+min_group_size: 3

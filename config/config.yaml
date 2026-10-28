@@ -48,3 +48,4 @@ analyses:
   - config/sensitivity/GSE179972_all30.yaml
   - config/sensitivity/E-MTAB-8855_noS44.yaml
   - config/sensitivity/PRJNA852873_sex.yaml
+  - config/sensitivity/GSE166760_paired.yaml

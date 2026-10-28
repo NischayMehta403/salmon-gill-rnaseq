@@ -1,0 +1,8 @@
+dataset	region	geo_evidence_C02	runs	analysed	excluded	layout	design	length_offset	salmon_library_type	median_reads_after_fastp_M	median_percent_mapped	runs_flagged_read_qc	runs_flagged_tissue	median_rrna_read_share	median_gill_panel_tpm	library_profile	reverse_strand_share	contrasts	genes_tested_max	degs_padj05_range
+E-MTAB-8276	Norway	3	35	35		SINGLE	~ day + salinity	True	SR	6.0	82.1	0	0	0.02	2774	full_length	0.984	2	32115	4840-12990
+E-MTAB-8855	Scotland	3	44	44		PAIRED	~ pgd + site	True	ISR	11.89	86.8	0	0	0.011	2632	full_length	0.982	4	32047	2-9926
+GSE166760	Australia	3	11	11		PAIRED	~ group	True	ISR	11.57	85.0	0	0	0.017	1397	full_length	0.985	3	30508	2117-8488
+GSE179972	Ireland	3	30	26	d07_F2;d07_F3;d07_F4;d07_F5	PAIRED	~ dpi	True	IU	11.87	90.4	0	4	0.005	2799	full_length	0.491	4	30461	282-5159
+PRJNA1244153	Chile	2	9	9		PAIRED	~ group	True	ISR	11.91	69.6	0	0	0.449	1169	full_length	0.92	3	27649	13-1116
+PRJNA816922	USA	3	35	35		SINGLE	~ group	False	SF	4.07	72.3	0	0	0.148	1440	3prime	0.026	3	25947	1171-2630
+PRJNA852873	Scotland	0	24	24		PAIRED	~ tank + group	True	IU	11.89	87.1	0	0	0.009	3130	full_length	0.497	4	31672	1607-3988

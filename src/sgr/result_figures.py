@@ -172,7 +172,8 @@ def de_counts(results: Path, synth: dict, out: Path) -> None:
         for _, r in sub.iterrows():
             ypos.append(y)
             ticks.append(y)
-            labels.append(f"{r.numerator} vs {r.denominator}".replace("_", " "))
+            labels.append(f"{r.numerator} vs {r.denominator}".replace("_", " ")
+                          + f" (n {r.n_numerator} v {r.n_denominator})")
             y += 1.0
         y += 0.5
     s["_y"] = ypos
@@ -265,6 +266,29 @@ def nes_heatmap(results: Path, synth: dict, out: Path) -> None:
     save(fig, out, twin)
 
 
+def _label_points(ax, pts: pd.DataFrame) -> None:
+    """Label a few points without overlap. A label sits on the side of its point away from
+    the nearer vertical edge, labels on one side are stacked at least 8% of the y-range
+    apart, and each label is joined to its point by a thin line."""
+    if pts.empty:
+        return
+    (x0, x1), (y0, y1) = ax.get_xlim(), ax.get_ylim()
+    gap, dx = 0.08 * (y1 - y0), 0.06 * (x1 - x0)
+    right = pts.x > (x0 + x1) / 2
+    for on_right, sub in pts.groupby(right):
+        sub = sub.sort_values("y", ascending=False)
+        ty = []
+        for y in sub.y:
+            ty.append(y if not ty else min(y, ty[-1] - gap))
+        # A stack pushed below the axis is moved up as a whole, keeping its spacing.
+        lift = max(0.0, (y0 + gap / 2) - ty[-1])
+        for (name, r), t in zip(sub.iterrows(), ty):
+            ax.annotate(name.replace("_", " ").lower(), (r.x, r.y),
+                        xytext=(r.x - dx if on_right else r.x + dx, t + lift), fontsize=6, color=INK2,
+                        va="center", ha="right" if on_right else "left",
+                        arrowprops={"arrowstyle": "-", "color": MUTED, "linewidth": 0.6})
+
+
 def theme_pair_panels(results: Path, synth: dict, out: Path) -> None:
     fg = _load_hallmark(results, synth)
     tp_f = results / "synthesis" / "theme_pairs.tsv"
@@ -298,11 +322,9 @@ def theme_pair_panels(results: Path, synth: dict, out: Path) -> None:
         ax.scatter(d.nes_a[opp], d.nes_b[opp], s=30, color=CAT[1], marker="D", edgecolor=SURFACE, linewidth=1,
                    zorder=3, label="significant in both, opposite")
         top = d[both].assign(m=lambda x: x.nes_a.abs() + x.nes_b.abs()).nlargest(4, "m")
-        for pth, t in top.iterrows():
-            ax.annotate(pth.replace("_", " ").lower(), (t.nes_a, t.nes_b), fontsize=6, color=INK2,
-                        xytext=(4, 3), textcoords="offset points")
-        ax.set_xlabel(f"NES, {a.replace(':', ' ').replace('_vs_', ' vs ')}", fontsize=7.5)
-        ax.set_ylabel(f"NES, {b.replace(':', ' ').replace('_vs_', ' vs ')}", fontsize=7.5)
+        _label_points(ax, top.rename(columns={"nes_a": "x", "nes_b": "y"}))
+        ax.set_xlabel(f"NES, {a.replace(':', ' ').replace('_vs_', ' vs ').replace('_', ' ')}", fontsize=7.5)
+        ax.set_ylabel(f"NES, {b.replace(':', ' ').replace('_vs_', ' vs ').replace('_', ' ')}", fontsize=7.5)
         rank = (f"\nrank {int(r.cross_study_pairs_rho_ge)} of {int(r.cross_study_pairs)} cross-study pairs"
                 if "cross_study_pairs" in r and pd.notna(r.cross_study_pairs_rho_ge) else "")
         ax.set_title(f"{r.theme}\nSpearman rho = {r.spearman_rho_nes:.2f} ({int(r.pathways_compared)} pathways){rank}",
@@ -324,9 +346,9 @@ def study_vs_condition(results: Path, synth: dict, out: Path) -> None:
     v = pd.read_csv(vf, sep="\t")
     p = pd.read_csv(sf, sep="\t")
     ds = [d for d in _datasets(synth) if d["id"] in set(p.dataset)]
-    fig = plt.figure(figsize=(10.5, 4.6))
+    fig = plt.figure(figsize=(11.5, 4.8))
     ncol = int(np.ceil(len(ds) / 2))
-    gs = fig.add_gridspec(2, 1 + ncol, width_ratios=[1.6] + [1] * ncol, hspace=0.55, wspace=0.3)
+    gs = fig.add_gridspec(2, 1 + ncol, width_ratios=[1.9] + [1] * ncol, hspace=0.6, wspace=0.3)
     ax = fig.add_subplot(gs[:, 0])
     resid = 1 - v.r2_study - v.r2_condition_within_study_added
     y = np.arange(len(v))
@@ -341,13 +363,13 @@ def study_vs_condition(results: Path, synth: dict, out: Path) -> None:
     ax.set_xlabel("share of the component's variance")
     ax.tick_params(axis="y", length=0)
     ax.legend(loc="upper left", bbox_to_anchor=(0.0, -0.13), fontsize=7, ncol=3)
-    ax.set_title("Variance of each merged PC explained by\nstudy and by condition within study", loc="left", fontsize=9)
+    ax.set_title("Share of each merged PC explained by\nstudy, and by condition within study", loc="left", fontsize=8.5)
     for i, d in enumerate(ds):
         a2 = fig.add_subplot(gs[i // ncol, 1 + i % ncol])
         m = p.dataset.eq(d["id"])
         a2.scatter(p.PC1[~m], p.PC2[~m], s=6, color=GRID, linewidth=0, zorder=2)
         a2.scatter(p.PC1[m], p.PC2[m], s=10, color=CAT[0], linewidth=0, zorder=3)
-        a2.set_title(d["label"].split(" (")[0], loc="left", fontsize=6.5)
+        a2.set_title(d.get("short", d["label"].split(" (")[0]), loc="left", fontsize=6.5)
         a2.set_xticks([])
         a2.set_yticks([])
         for sp in a2.spines.values():

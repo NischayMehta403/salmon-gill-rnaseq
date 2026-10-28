@@ -31,7 +31,7 @@ def _fake_results(root: Path) -> dict:
         pd.DataFrame({"pc": ["PC1", "PC2"], "percent_variance": [40.0, 20.0]}).to_csv(
             root / "de" / d / "pca_variance.tsv", sep="\t", index=False)
         pd.DataFrame({"contrast": ["x_vs_y"], "factor": ["group"], "numerator": ["x"], "denominator": ["y"],
-                      "up": [10], "down": [5]}).to_csv(root / "de" / d / "de_summary.tsv", sep="\t", index=False)
+                      "n_numerator": [3], "n_denominator": [3], "up": [10], "down": [5]}).to_csv(root / "de" / d / "de_summary.tsv", sep="\t", index=False)
         fg.append(pd.DataFrame({"pathway": [p.replace("HALLMARK_", "") for p in paths], "NES": rng.normal(0, 1.5, 20),
                                 "padj": rng.uniform(0, 0.2, 20), "dataset": d, "contrast": "x_vs_y",
                                 "contrast_id": f"{d}:x_vs_y"}))

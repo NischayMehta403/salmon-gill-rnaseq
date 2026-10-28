@@ -38,9 +38,14 @@ from scipy.stats import spearmanr
 HALLMARK = "msigdb_v7.5.1_hallmark"
 
 
-def load_fgsea(results: Path, collection: str = HALLMARK) -> pd.DataFrame:
+def load_fgsea(results: Path, collection: str = HALLMARK, datasets: set[str] | None = None) -> pd.DataFrame:
+    """fgsea results of the main analyses. Sensitivity analyses (config/sensitivity/) also
+    write to results/enrichment/, so `datasets` restricts the synthesis to the main ones;
+    otherwise near-duplicate variants of one study would enter the cross-study background."""
     rows = []
     for f in sorted(results.glob(f"enrichment/*/fgsea_*__{collection}.tsv.gz")):
+        if datasets is not None and f.parent.name not in datasets:
+            continue
         d = pd.read_csv(f, sep="\t")
         d["dataset"] = f.parent.name
         rows.append(d)
@@ -237,7 +242,7 @@ def main(argv=None) -> int:
     (args.outdir / "region_study_aliasing.json").write_text(
         json.dumps(aliasing(sample_regions(design, analyses)), indent=1))
 
-    fg = load_fgsea(args.results, synth.get("collection", HALLMARK))
+    fg = load_fgsea(args.results, synth.get("collection", HALLMARK), set(analyses))
     if not fg.empty:
         fg.to_csv(args.outdir / "hallmark_fgsea_all_contrasts.tsv", sep="\t", index=False)
         fg.pivot_table(index="pathway", columns="contrast_id", values="NES").to_csv(

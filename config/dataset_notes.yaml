@@ -45,3 +45,11 @@ PRJNA852873:
   - "All six RAS controls are male; every other group is three males and three females. Sex
     explains 39% of PC3. A sensitivity analysis adds sex to the model (D-017)."
 
+GSE166760:
+  - "Lesion and distal biopsies come from the same three fish (F5, F6, F8). The main model treats
+    them as independent; a paired sensitivity analysis gives the same pathway picture (D-018)."
+  - "Lesion libraries are dual host-parasite RNA-seq. Their gill marker panel is lower (374-953
+    TPM, against 2,456-3,164 TPM in naive fish). TPM is computed over salmon transcripts only,
+    so parasite reads do not lower it; the drop points to a different cell composition in
+    lesion tissue."
+
