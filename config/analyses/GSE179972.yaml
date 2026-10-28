@@ -2,12 +2,19 @@
 # P. perurans at GMIT (Galway) in RAS with artificial seawater. Only 0 dpi controls were
 # sequenced, so each dpi-vs-0 contrast confounds infection with time in the trial.
 # Published reference: 4838 DEGs at 4 dpi (1853 up, 2985 down).
+#
+# Excluded (DECISIONS.md D-013): the four 7 dpi runs SRR15110223-SRR15110226 (d07_F2-F5) have a
+# liver expression profile, not a gill one (results/qc/GSE179972/tissue_identity.tsv). The 7 dpi
+# contrast therefore rests on two fish (d07_F1, d07_F6) and is indicative only. The pre-filter
+# keeps min_group_size 6, the size of every other group. The analysis with all 30 runs is kept
+# as a sensitivity analysis (config/sensitivity/GSE179972_all30.yaml).
 id: GSE179972
 bioproject: PRJNA745995
 sample_sheet: data/curated/sample_sheets/GSE179972.tsv
 design: "~ dpi"
 factors:
   dpi: {levels: [d00, d04, d07, d14, d16]}
+exclude_samples: [d07_F2, d07_F3, d07_F4, d07_F5]
 contrasts:
   - {name: d04_vs_d00, factor: dpi, numerator: d04, denominator: d00}
   - {name: d07_vs_d00, factor: dpi, numerator: d07, denominator: d00}

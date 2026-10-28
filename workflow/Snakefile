@@ -53,6 +53,7 @@ rule all:
         expand(f"{RES}/de/{{aid}}/de_summary.tsv", aid=ANALYSES),
         expand(f"{RES}/enrichment/{{aid}}/ortholog_mapping_by_contrast.tsv", aid=ANALYSES),
         expand(f"{RES}/qc/{{aid}}/qc_summary.tsv", aid=ANALYSES),
+        expand(f"{RES}/qc/{{aid}}/tissue_identity.tsv", aid=ANALYSES),
 
 
 # ----------------------------------------------------------------------------- reference
@@ -181,6 +182,20 @@ rule qc_summary:
     shell:
         "{PY} -m sgr.qc --sample-sheet {params.sheet} --salmon-root {WORK}/salmon"
         " --fastp-root {WORK}/qc/fastp --out {output}"
+
+
+# Do the libraries labelled gill express gill genes? Scores every run in the sheet, including
+# runs a spec excludes, so the evidence for an exclusion stays on record (D-013).
+rule tissue_identity:
+    input:
+        quant=lambda wc: expand(f"{WORK}/salmon/{{run}}/quant.sf", run=runs(wc.aid)),
+        tx2gene=f"{REF}/Salmo_salar_refseq_rna.tx2gene.tsv",
+        markers="config/tissue_markers.yaml",
+    output: f"{RES}/qc/{{aid}}/tissue_identity.tsv"
+    params: sheet=lambda wc: ANALYSES[wc.aid]["sample_sheet"]
+    shell:
+        "{PY} -m sgr.tissue_check --sample-sheet {params.sheet} --salmon-root {WORK}/salmon"
+        " --tx2gene {input.tx2gene} --markers {input.markers} --out {output}"
 
 
 rule deseq2:

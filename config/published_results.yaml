@@ -15,7 +15,7 @@ E-MTAB-8855:
     - {contrast: siteB_vs_siteA, published_contrast: "A vs B", degs: 240, quote: "with 240 to 1360 genes identified as differentially expressed between the sites"}
     - {contrast: PGD3_vs_PGD1, published_contrast: "PGD 3 vs PGD 1", degs: 0, quote: "0 DEGs for comparison PGD 3 vs PGD 1"}
 
-GSE179972:
+GSE179972: &talbot2021
   source: "Talbot et al. 2021, PMC8526816"
   method: "DESeq2 v1.24.0; each time point vs 6 naive fish at 0 dpi; ICSASG_v2"
   threshold: {padj: 0.05, abs_log2fc: 0}
@@ -25,3 +25,7 @@ GSE179972:
     - {contrast: d07_vs_d00, published_contrast: "7 dpi vs 0 dpi", share_up: 0.596, quote: "shifted more toward gene up-regulation at 7 dpi (59.6% vs 40.4%)"}
     - {contrast: d14_vs_d00, published_contrast: "14 dpi vs 0 dpi", share_up: 0.476, quote: "at 4, 14 and 16 dpi identified more genes down-regulated (61.6%, 52.4%, and 54.7% respectively)"}
     - {contrast: d16_vs_d00, published_contrast: "16 dpi vs 0 dpi", share_up: 0.453, quote: "at 4, 14 and 16 dpi identified more genes down-regulated (61.6%, 52.4%, and 54.7% respectively)"}
+
+# The same targets for the sensitivity analysis with all 30 runs (D-013). The main GSE179972
+# analysis excludes the four 7 dpi runs with a liver profile, so its 7 dpi contrast has n = 2.
+GSE179972_all30: *talbot2021

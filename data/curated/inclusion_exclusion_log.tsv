@@ -13,7 +13,7 @@ PRJNA552428	PRJNA552428	C2_within_study_de	14		False	eligible - not analysed	eli
 PRJNA670709	PRJNA670709	C2_within_study_de	13		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
 PRJNA701613	GSE166686	C3_qualitative	15	G3_bulk_short_read	False	qualitative use only	G3_bulk_short_read
 PRJNA701915	GSE166760	C2_within_study_de	19		True	included - analysed	eligible and selected for reprocessing
-PRJNA745995	GSE179972	C2_within_study_de	19		True	included - analysed	eligible and selected for reprocessing
+PRJNA745995	GSE179972	C2_within_study_de	19		True	included - analysed	eligible and selected for reprocessing; four 7 dpi runs with a liver profile excluded (26 of 30 runs; D-013)
 PRJNA761374	PRJNA761374	C3_qualitative	10		False	qualitative use only	conditions not recoverable from records (C03 = 0)
 PRJEB47409	PRJEB47409	C2_within_study_de	16		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
 PRJNA765183	PRJNA765183	C3_qualitative	6	G4_min_gill_samples	False	qualitative use only	G4_min_gill_samples

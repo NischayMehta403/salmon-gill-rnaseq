@@ -86,3 +86,19 @@ def test_depth_check_reports_perfect_agreement_for_scaled_counts():
     assert r["pearson_logcpm"] > 0.999
     assert r["genes_ge10_subset"] <= r["genes_ge10_full"]
     assert 0 <= r["share_of_ge10_genes_lost"] < 0.05
+
+
+def test_tissue_check_flags_a_liver_profile_and_rejects_unknown_markers():
+    from sgr import tissue_check
+    t2g = pd.DataFrame({"transcript_id": ["t1", "t2", "t3", "t4"], "gene_id": ["alb", "fgb", "nka", "act"],
+                        "product": ["serum albumin 1", "fibrinogen beta chain", "Na/K-ATPase", "actin"]})
+    genes = tissue_check.panel_genes(t2g, {"liver": ["serum albumin 1", "fibrinogen beta chain"],
+                                           "gill": ["Na/K-ATPase"]})
+    tpm = pd.DataFrame({"gill_ok": [20.0, 5.0, 3000.0, 1e6], "liver_like": [9e4, 6e4, 30.0, 1e6],
+                        "partial": [6e3, 1e3, 1500.0, 1e6]}, index=["alb", "fgb", "nka", "act"])
+    d = tissue_check.score(tpm, genes, flag_liver_tpm=10000)
+    assert list(d.flag_tissue_identity) == [False, True, True]  # partial: liver panel exceeds gill panel
+    assert d.at["liver_like", "liver_panel_tpm"] == 150000.0
+    import pytest
+    with pytest.raises(ValueError, match="no gene with product"):
+        tissue_check.panel_genes(t2g, {"liver": ["hemopexin a"], "gill": ["Na/K-ATPase"]})

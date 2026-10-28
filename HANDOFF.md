@@ -81,6 +81,11 @@ location or the accession.
      `docs/compute_requirements.md` §6.
 4. **Publication.** No manuscript has been submitted and no external commitment has been
    made. `docs/feasibility_report.md` is a draft for internal review.
+5. **GSE179972 data-quality issue.** Four runs labelled 7 dpi gill (SRR15110223-SRR15110226)
+   have a liver expression profile (DECISIONS.md D-013;
+   `results/qc/GSE179972/tissue_identity.tsv`). Whether to tell the authors (Talbot et al.
+   2021) or the GEO curators is your call. Nothing has been sent. The evidence table and D-013
+   are written so that they can be shared as they are.
 
 ## 5. Practical notes
 

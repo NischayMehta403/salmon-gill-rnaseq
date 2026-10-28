@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
-# Sensitivity analyses (DECISIONS.md D-012), run after workflow/run_staged.sh has finished:
+# Sensitivity analyses (DECISIONS.md D-012, D-013), run after workflow/run_staged.sh has finished:
 #   1. Hallmark enrichment with ohnologues collapsed by their mean Wald statistic;
 #   2. PRJNA852873 without sample A25 (excluded by the authors as an outlier);
-#   3. E-MTAB-8276 seawater response on each sampling day separately.
+#   3. E-MTAB-8276 seawater response on each sampling day separately;
+#   4. GSE179972 with all 30 runs, including the four with a liver profile (D-013).
+# It also writes the tissue-identity check of every analysed dataset (D-013).
 # The depth check (6 M spots vs full depth) is run separately: python -m sgr.depth_check.
 #
 # Usage: workflow/run_sensitivity.sh [--local-config FILE]
@@ -15,9 +17,12 @@ DATASETS=(E-MTAB-8855 PRJNA1244153 GSE179972 GSE166760 PRJNA816922 E-MTAB-8276 P
 TARGETS=(results/de/PRJNA852873_noA25/de_summary.tsv
          results/enrichment/PRJNA852873_noA25/ortholog_mapping_by_contrast.tsv
          results/de/E-MTAB-8276_byday/de_summary.tsv
-         results/enrichment/E-MTAB-8276_byday/ortholog_mapping_by_contrast.tsv)
+         results/enrichment/E-MTAB-8276_byday/ortholog_mapping_by_contrast.tsv
+         results/de/GSE179972_all30/de_summary.tsv
+         results/enrichment/GSE179972_all30/ortholog_mapping_by_contrast.tsv)
 for aid in "${DATASETS[@]}"; do
-  TARGETS+=("results/enrichment_mean_collapse/$aid/ortholog_mapping_by_contrast.tsv")
+  TARGETS+=("results/enrichment_mean_collapse/$aid/ortholog_mapping_by_contrast.tsv"
+            "results/qc/$aid/tissue_identity.tsv")
 done
 "$SNAKEMAKE" "${TARGETS[@]}" -s workflow/Snakefile --cores 4 --rerun-incomplete --keep-going \
   --rerun-triggers mtime "${LOCAL[@]}"

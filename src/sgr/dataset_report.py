@@ -75,7 +75,7 @@ def build(dataset: str, spec: dict, results: Path, ann: pd.DataFrame, top_n: int
         flags = [c for c in q.columns if c.startswith("flag_")]
         flagged = q[q[flags].any(axis=1)] if flags else q.iloc[0:0]
         lines += ["", "## Read QC and quantification", "",
-                  f"- Samples: {len(q)}; library type (Salmon): "
+                  f"- Runs in the sample sheet (including any excluded from DE): {len(q)}; library type (Salmon): "
                   f"{', '.join(f'{k} ({v})' for k, v in q.salmon_library_type.value_counts().items())}",
                   f"- Reads after fastp per sample: median {q.reads_after_filter.median() / 1e6:.2f} M "
                   f"(range {q.reads_after_filter.min() / 1e6:.2f}–{q.reads_after_filter.max() / 1e6:.2f} M)",
@@ -83,10 +83,22 @@ def build(dataset: str, spec: dict, results: Path, ann: pd.DataFrame, top_n: int
                   f"(range {q.salmon_percent_mapped.min():.1f}–{q.salmon_percent_mapped.max():.1f}%)",
                   f"- Q30 after filtering: median {q.q30_after.median():.3f}; "
                   f"reads removed by fastp: median {100 * q.fraction_removed.median():.1f}%",
-                  f"- Flagged samples: {len(flagged)}"]
+                  f"- Runs flagged by read QC: {len(flagged)}"]
         if len(flagged):
             lines += ["", _md(flagged[["sample_id", "run", "salmon_percent_mapped", "q30_after", "fraction_removed",
                                        "salmon_library_type"] + flags])]
+    tf = results / "qc" / dataset / "tissue_identity.tsv"
+    if tf.exists():
+        t = pd.read_csv(tf, sep="\t")
+        excluded = set(spec.get("exclude_samples") or [])
+        bad = t[t.flag_tissue_identity].assign(excluded_from_de=lambda x: x.sample_id.isin(excluded))
+        lines += ["", "## Tissue identity (liver vs gill marker panels; D-013)", "",
+                  f"- Runs flagged: {len(bad)} of {len(t)}. Unflagged runs: liver panel median "
+                  f"{t.liver_panel_tpm[~t.flag_tissue_identity].median():.0f} TPM, gill panel median "
+                  f"{t.gill_panel_tpm[~t.flag_tissue_identity].median():.0f} TPM."]
+        if len(bad):
+            lines += ["", _md(bad[["sample_id", "run", "liver_panel_tpm", "gill_panel_tpm", "log2_liver_to_gill",
+                                   "excluded_from_de"]])]
     pf = results / "de" / dataset / "pca_vst_top2000.tsv"
     if pf.exists():
         pca = pd.read_csv(pf, sep="\t")

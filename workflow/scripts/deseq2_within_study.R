@@ -69,9 +69,13 @@ for (ct in spec$contrasts) {
   out <- data.table(gene_id = rownames(res), baseMean = res$baseMean,
                     log2FC_mle = res$log2FoldChange, lfcSE = res$lfcSE, stat = res$stat,
                     pvalue = res$pvalue, padj = res$padj, log2FC_apeglm = shr$log2FoldChange)
-  setorder(out, padj, pvalue)
-  fwrite(out, file.path(opt$outdir, paste0("de_", ct$name, ".tsv.gz")), sep = "\t")
+  setorder(out, padj, pvalue, na.last = TRUE)
   sig <- out[!is.na(padj) & padj < 0.05]
+  # Six significant digits halve the committed table size; the summary counts use `sig`,
+  # taken before rounding.
+  num <- setdiff(names(out), "gene_id")
+  fwrite(out[, (num) := lapply(.SD, signif, 6), .SDcols = num],
+         file.path(opt$outdir, paste0("de_", ct$name, ".tsv.gz")), sep = "\t")
   summary_rows[[ct$name]] <- data.table(
     contrast = ct$name, factor = ct$factor, numerator = ct$numerator, denominator = ct$denominator,
     n_numerator = sum(coldata[[ct$factor]] == ct$numerator),

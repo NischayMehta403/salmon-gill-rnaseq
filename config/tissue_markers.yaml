@@ -1,0 +1,37 @@
+# A priori marker panels for the tissue-identity check (python -m sgr.tissue_check;
+# DECISIONS.md D-013). Genes are matched by exact RefSeq product name in the project's
+# transcript-to-gene table, so receptors and "-like" paralogues are not swept in.
+#
+# liver: hepatocyte-specific plasma-protein genes and liver-basic fatty acid-binding protein
+#   (albumin, apolipoproteins A-I and A-II, fibrinogen chains, transferrin, hemopexin, fetuin).
+#   These are made in the liver and secreted, so blood in a gill sample does not carry their mRNA.
+# gill: ionocyte transporters that the gill expresses at high levels (Na+/K+-ATPase alpha-1,
+#   Rh ammonia transporters, CFTR, NKCC1).
+#
+# A run is flagged when the liver panel exceeds flag_liver_tpm (1% of transcripts) or exceeds
+# its own gill panel. A flag is evidence for review, not an automatic exclusion: a run leaves
+# an analysis only through a documented exclude_samples entry in its spec.
+flag_liver_tpm: 10000
+panels:
+  liver:
+    - serum albumin 1
+    - serum albumin 2
+    - apolipoprotein A-I
+    - apolipoprotein A-II
+    - fibrinogen alpha chain
+    - fibrinogen beta chain
+    - fibrinogen gamma chain
+    - transferrin-a
+    - hemopexin a
+    - hemopexin b
+    - alpha 2-HS glycoprotein a
+    - alpha 2-HS glycoprotein b
+    - fatty acid-binding protein 10-A, liver basic
+  gill:
+    - sodium/potassium-transporting ATPase subunit alpha-1
+    - ammonium transporter Rh type B
+    - ammonium transporter Rh type C
+    - ammonium transporter Rh type C 1
+    - cystic fibrosis transmembrane conductance regulator I
+    - cystic fibrosis transmembrane conductance regulator II
+    - solute carrier family 12 member 2

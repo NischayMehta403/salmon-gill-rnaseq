@@ -25,3 +25,6 @@ __pycache__/
 .pytest_cache/
 .Rhistory
 .RData
+
+# Gene-level TPM matrices: not used downstream and regenerable from work/salmon (D-014).
+results/de/*/gene_tpm.tsv.gz

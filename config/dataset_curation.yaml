@@ -229,9 +229,10 @@ PRJNA745995:
   stage: "smolt (78.8 ± 20.6 g) in artificial seawater"
   geography: {stock: "local freshwater hatchery, west coast of Ireland", site: "Marine and Freshwater Research Centre, GMIT, Galway, Ireland (RAS, artificial seawater 30 ppt, 12 °C); P. perurans from a west-coast Irish farm", country: Ireland, evidence: "PMC8526816 Methods"}
   region: "Ireland"
-  confounders: ["infection confounded with time in trial (no time-matched sequenced controls)", "SRA records lack time-point labels (recovered from Table S1)"]
+  confounders: ["infection confounded with time in trial (no time-matched sequenced controls)", "SRA records lack time-point labels (recovered from Table S1)", "four 7 dpi runs (SRR15110223-SRR15110226) have a liver expression profile (D-013)"]
   scores: {C01: 2, C02: 3, C03: 1, C04: 1, C06: 2, C08: 2, C09: 1, C10: 2, C11: 0}
   analysed: true
+  analysis_note: "four 7 dpi runs with a liver profile excluded (26 of 30 runs; D-013)"
 
 PRJNA761374:
   label: "PRJNA761374"

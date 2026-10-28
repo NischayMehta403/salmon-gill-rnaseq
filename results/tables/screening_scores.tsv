@@ -13,7 +13,7 @@ PRJNA552428	PRJNA552428	True	True	True	True	True	True	1	0	1	1	3	2	2	0	2	2	0	14	2
 PRJNA670709	PRJNA670709	True	True	True	True	True	True	1	0	2	2	2	1	2	0	2	1	0	13	24	C2_within_study_de		False	
 PRJNA701613	GSE166686	True	True	False	True	True	True	2	3	2	2	1	0	2	1	2	0	0	15	24	C3_qualitative	G3_bulk_short_read	False	
 PRJNA701915	GSE166760	True	True	True	True	True	True	2	3	2	1	2	1	2	2	2	2	0	19	24	C2_within_study_de		True	
-PRJNA745995	GSE179972	True	True	True	True	True	True	2	3	1	1	3	2	2	2	1	2	0	19	24	C2_within_study_de		True	
+PRJNA745995	GSE179972	True	True	True	True	True	True	2	3	1	1	3	2	2	2	1	2	0	19	24	C2_within_study_de		True	four 7 dpi runs with a liver profile excluded (26 of 30 runs; D-013)
 PRJNA761374	PRJNA761374	True	True	True	True	True	True	1	0	0	2	1	0	2	2	0	2	0	10	24	C3_qualitative		False	
 PRJEB47409	PRJEB47409	True	True	True	True	True	True	2	0	2	2	2	2	2	0	2	2	0	16	24	C2_within_study_de		False	
 PRJNA765183	PRJNA765183	True	True	True	False	True	True	1	0	0	1	0	0	2	0	0	2	0	6	24	C3_qualitative	G4_min_gill_samples	False	

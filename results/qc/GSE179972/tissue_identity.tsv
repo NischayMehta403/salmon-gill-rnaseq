@@ -1,0 +1,31 @@
+sample_id	run	liver_panel_tpm	gill_panel_tpm	log2_liver_to_gill	top_gene	top_gene_product	top_gene_tpm	flag_tissue_identity
+d00_F1	SRR15110210	36.2	1671.3	-5.49	rps29	ribosomal protein S29	17018.8	False
+d00_F2	SRR15110211	15.4	2409.2	-7.2	rps29	ribosomal protein S29	11879.1	False
+d00_F3	SRR15110212	15.1	3425.6	-7.73	rps29	ribosomal protein S29	10748.1	False
+d00_F4	SRR15110213	23.9	3022.3	-6.93	rps29	ribosomal protein S29	11167.6	False
+d00_F5	SRR15110214	26.9	2757.3	-6.63	rps29	ribosomal protein S29	12185.0	False
+d00_F6	SRR15110215	28.2	3575.9	-6.94	rps29	ribosomal protein S29	11945.2	False
+d04_F1	SRR15110216	22.8	3731.4	-7.29	rps29	ribosomal protein S29	10513.0	False
+d04_F2	SRR15110217	42.8	1745.7	-5.32	rps29	ribosomal protein S29	21212.6	False
+d04_F3	SRR15110218	0.9	3645.0	-10.89	rps29	ribosomal protein S29	11088.3	False
+d04_F4	SRR15110219	20.9	3411.3	-7.29	rps29	ribosomal protein S29	11260.0	False
+d04_F5	SRR15110220	216.7	3519.8	-4.02	LOC145867303	18S ribosomal RNA	16764.4	False
+d04_F6	SRR15110221	17.2	3731.5	-7.68	rps29	ribosomal protein S29	11311.7	False
+d07_F1	SRR15110222	2.1	3124.8	-9.98	rps29	ribosomal protein S29	12299.0	False
+d07_F2	SRR15110223	174802.5	29.9	12.47	LOC106605687	uncharacterized LOC106605687	49721.0	True
+d07_F3	SRR15110224	169309.5	26.5	12.59	LOC106605687	uncharacterized LOC106605687	44537.8	True
+d07_F4	SRR15110225	126453.4	15.2	12.93	LOC106605687	uncharacterized LOC106605687	82339.4	True
+d07_F5	SRR15110226	175983.3	17.3	13.23	LOC106605687	uncharacterized LOC106605687	78752.7	True
+d07_F6	SRR15110227	15.5	3620.5	-7.78	rps29	ribosomal protein S29	11200.6	False
+d14_F1	SRR15110228	1.4	2686.9	-10.11	rps29	ribosomal protein S29	11203.2	False
+d14_F2	SRR15110229	12.4	2840.0	-7.73	rps29	ribosomal protein S29	12373.4	False
+d14_F3	SRR15110230	2.3	2040.5	-9.27	rps29	ribosomal protein S29	15642.7	False
+d14_F4	SRR15110231	1.2	2487.0	-10.11	rps29	ribosomal protein S29	13514.0	False
+d14_F5	SRR15110232	31.0	2533.7	-6.31	rps29	ribosomal protein S29	12243.3	False
+d14_F6	SRR15110233	2.2	1882.1	-9.19	rps29	ribosomal protein S29	12574.6	False
+d16_F1	SRR15110234	45.9	2889.5	-5.95	rps29	ribosomal protein S29	14961.8	False
+d16_F2	SRR15110235	24.9	3042.3	-6.88	rps29	ribosomal protein S29	12931.3	False
+d16_F3	SRR15110236	19.9	1973.5	-6.56	rps29	ribosomal protein S29	13408.9	False
+d16_F4	SRR15110237	23.5	4554.9	-7.54	LOC106573482	uncharacterized LOC106573482	13685.9	False
+d16_F5	SRR15110238	15.3	3081.4	-7.57	rps29	ribosomal protein S29	15704.7	False
+d16_F6	SRR15110239	14.8	2030.6	-7.01	rps29	ribosomal protein S29	19573.9	False

@@ -170,3 +170,65 @@ Four checks were defined before the results were seen. Each tests one analysis c
 
 All four are run by `workflow/run_sensitivity.sh` plus the depth-check command, and are
 reported next to the main results without replacing them.
+
+### D-013 · Four GSE179972 runs with a liver profile are excluded; every dataset gets a tissue-identity check (2026-10-28) · Active
+- **Finding.** In the first within-study PCA of GSE179972, PC1 explained 82% of the variance
+  and separated four of the six 7 dpi fish (d07_F2-F5; SRR15110223-SRR15110226) from all
+  other 26 runs. In these four runs:
+  - canonical hepatocyte plasma-protein genes are among the most abundant transcripts:
+    serum albumin, apolipoproteins A-I and A-II, the fibrinogen chains, transferrin,
+    hemopexin, alpha-2-HS glycoprotein and liver-basic FABP. Together these make up 13-18%
+    of transcripts (126,000-176,000 TPM), against 1-217 TPM in the other runs;
+  - the gill ionocyte transporter panel (Na+/K+-ATPase alpha-1, Rh glycoproteins, CFTR,
+    NKCC1) is at 15-30 TPM, against 1,671-4,555 TPM in the other runs;
+  - the duplication rate is 0.19-0.22, against about 0.10.
+
+  These are liver transcriptomes, or overwhelmingly liver material, not gill
+  (`results/qc/GSE179972/tissue_identity.tsv`). The same four runs match by exact read count
+  the libraries that the paper's Table S1 labels 7 dpi F2-F5. The paper itself reports that
+  "four of the six AGD-affected samples at 7 dpi clustered together" on a PC1 explaining 70%
+  of the variance. It also reports a 7 dpi pattern with "most genes falling between a log2FC
+  of − 2 and + 15" (Talbot et al. 2021, PMC8526816, Results).
+- **Decision.**
+  1. The four runs are excluded from the main GSE179972 analysis
+     (`config/analyses/GSE179972.yaml`). The 7 dpi contrast then rests on two fish and is
+     reported as indicative only. The 4, 14 and 16 dpi contrasts are unaffected in design,
+     but their dispersion estimates no longer absorb the four liver profiles.
+  2. The all-30 analysis is kept as a sensitivity analysis
+     (`config/sensitivity/GSE179972_all30.yaml`), because it reproduces the sample
+     composition of the paper.
+  3. Every analysed dataset gets the same check (`src/sgr/tissue_check.py`,
+     `config/tissue_markers.yaml`, Snakemake rule `tissue_identity`). A flag is evidence for
+     review. A run leaves an analysis only through a documented `exclude_samples` entry.
+- **What is not claimed.** Public data cannot show where the swap or contamination arose:
+  sampling, RNA extraction, library preparation or submission. Nor can they show whether the
+  published 7 dpi gene lists came from exactly these files. The read-count match and the
+  paper's own PCA description make it likely. Raising it with the authors or with GEO is the
+  repository owner's decision (HANDOFF.md §4).
+- **How the panels were chosen.** The liver signal was first noticed among the genes that
+  differ most in these four runs. The panels were then written as textbook liver and gill
+  markers (`config/tissue_markers.yaml`), not tuned to these runs. The flag threshold (liver
+  panel above 1% of transcripts, or above the gill panel) separates the two groups by about
+  three orders of magnitude, so the GSE179972 result does not depend on the exact panel.
+  The other datasets are screened with the panel unchanged.
+
+### D-014 · What results are committed (2026-10-28) · Active
+- **Decision.**
+  - Everything under `results/` is committed except the gene-level TPM matrices
+    (`results/de/*/gene_tpm.tsv.gz`, 4-5 MB each). Nothing downstream reads them, and they
+    are regenerated from `work/salmon` in minutes.
+  - Per-contrast DE tables are written with six significant digits
+    (`workflow/scripts/deseq2_within_study.R`). This halves their size (1.8 to 0.9 MB for
+    30,000 genes). The DEG counts in `de_summary.tsv` are taken before rounding. fgsea reads
+    the rounded tables, so enrichment matches the committed DE tables exactly.
+  - DE tables are sorted by adjusted p-value with missing values last. Missing values are
+    genes removed by DESeq2's independent filtering or Cook's-distance outlier check.
+  - Gene count matrices (`gene_counts.tsv.gz`, about 1 MB each) are committed. They are the
+    input of the merged PCA.
+- **Why.** The DE tables, enrichment tables and counts are the project's main results and
+  are needed to check or reuse them without re-quantifying about 2 TB of reads. The TPM
+  matrices duplicate the quantification and are not needed for that.
+- **Consistency.** GSE179972 was first written before this change, so its DE and
+  enrichment are re-run once more before the final commit. A changed R script does not
+  trigger re-runs under `--rerun-triggers mtime` (`workflow/run_staged.sh`), so the outputs
+  are removed first.

@@ -45,3 +45,4 @@ analyses:
   # Sensitivity analyses (not part of the cross-study synthesis)
   - config/sensitivity/PRJNA852873_noA25.yaml
   - config/sensitivity/E-MTAB-8276_byday.yaml
+  - config/sensitivity/GSE179972_all30.yaml

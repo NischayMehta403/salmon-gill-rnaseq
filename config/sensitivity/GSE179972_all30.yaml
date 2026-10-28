@@ -1,0 +1,16 @@
+# Sensitivity analysis (DECISIONS.md D-013): GSE179972 with all 30 runs, including the four
+# 7 dpi runs with a liver expression profile (SRR15110223-SRR15110226). This is the sample
+# composition implied by the paper's Table S1 and shows how those runs affect every contrast
+# (they share one dispersion fit).
+id: GSE179972_all30
+bioproject: PRJNA745995
+sample_sheet: data/curated/sample_sheets/GSE179972.tsv
+design: "~ dpi"
+factors:
+  dpi: {levels: [d00, d04, d07, d14, d16]}
+contrasts:
+  - {name: d04_vs_d00, factor: dpi, numerator: d04, denominator: d00}
+  - {name: d07_vs_d00, factor: dpi, numerator: d07, denominator: d00}
+  - {name: d14_vs_d00, factor: dpi, numerator: d14, denominator: d00}
+  - {name: d16_vs_d00, factor: dpi, numerator: d16, denominator: d00}
+min_group_size: 6
