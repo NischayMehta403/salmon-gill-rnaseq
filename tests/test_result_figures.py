@@ -38,7 +38,7 @@ def _fake_results(root: Path) -> dict:
     (root / "synthesis").mkdir()
     pd.concat(fg).to_csv(root / "synthesis" / "hallmark_fgsea_all_contrasts.tsv", sep="\t", index=False)
     pd.DataFrame({"theme": ["t"], "contrast_a": ["D1:x_vs_y"], "contrast_b": ["D2:x_vs_y"], "pathways_compared": [20],
-                  "spearman_rho_nes": [0.1]}).to_csv(root / "synthesis" / "theme_pairs.tsv", sep="\t", index=False)
+                  "spearman_rho_nes": [0.1], "cross_study_pairs": [1], "cross_study_pairs_rho_ge": [1]}).to_csv(root / "synthesis" / "theme_pairs.tsv", sep="\t", index=False)
     pd.DataFrame({"pc": ["PC1", "PC2"], "percent_variance": [50.0, 20.0], "r2_study": [0.8, 0.3],
                   "r2_condition_within_study_added": [0.1, 0.3], "genes_shared": [1000, 1000], "genes_used": [500, 500]}
                  ).to_csv(root / "synthesis" / "merged_pca_variance_partition.tsv", sep="\t", index=False)

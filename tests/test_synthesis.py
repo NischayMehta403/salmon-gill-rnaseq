@@ -34,6 +34,18 @@ def test_theme_pairs_reports_missing_contrasts():
     assert "not available" in out.rationale.iloc[0]
 
 
+def test_benchmark_ranks_theme_pair_among_cross_study_pairs():
+    rng = np.random.default_rng(7)
+    base = rng.normal(size=20)
+    fg = pd.concat([_fgsea("A:x", base, [0.5] * 20), _fgsea("B:y", base + rng.normal(0, 0.1, 20), [0.5] * 20),
+                    _fgsea("A:z", rng.normal(size=20), [0.5] * 20), _fgsea("C:w", rng.normal(size=20), [0.5] * 20)])
+    conc = css.concordance(fg)
+    out = css.benchmark(css.theme_pairs(fg, [{"theme": "t", "a": "A:x", "b": "B:y"}]), conc)
+    r = out.iloc[0]
+    assert r.cross_study_pairs == 5  # 6 pairs, minus A:x vs A:z (same dataset)
+    assert r.cross_study_pairs_rho_ge == 1  # the near-identical pair ranks first
+
+
 def test_region_is_not_estimable_when_constant_within_study():
     s = pd.DataFrame({"dataset": ["d1"] * 3 + ["d2"] * 3 + ["d3"] * 3,
                       "region": ["Norway"] * 3 + ["Scotland"] * 3 + ["Norway"] * 3})

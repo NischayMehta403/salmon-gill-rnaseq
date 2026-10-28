@@ -143,6 +143,12 @@ Design notes:
     among pathways significant in both (padj < 0.05).
   - The comparison is descriptive. Theme pairs (`docs/screening_report.md` §4) are compared
     like for like, and agreement in direction is reported without a cross-study p-value.
+  - Hallmark gene sets share genes, so NES values are not independent across pathways and
+    the Spearman p-value is optimistic. Each theme pair's correlation is therefore also ranked
+    against every cross-study pair of contrasts (`cross_study_pairs_rho_ge` of
+    `cross_study_pairs` in `results/synthesis/theme_pairs.tsv`). A pair asking the same
+    biological question should correlate more strongly than unrelated pairs. If it does not,
+    the shared signal is a generic gill response rather than a theme-specific one.
 - **Variance partition (illustration).** Counts merged on shared genes are converted to
   log-CPM, and PCA is run on the 2,000 most variable genes. For each component the code
   reports the variance explained by study and the additional variance explained by the

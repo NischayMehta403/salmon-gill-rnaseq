@@ -54,9 +54,20 @@ Most important first:
 | GSE166686 ↔ PRJNA701613 (single-nucleus data) | qualitative reference only | GEO record |
 | Remaining [VERIFY] notes in `config/dataset_curation.yaml` (20 entries) | catalogue fields | as noted in each entry |
 
-To open those pages from a cloud session, the repository owner can add `*.ncbi.nlm.nih.gov`
-and `www.ebi.ac.uk` to the environment's allowed network domains (claude.ai environment
-settings → Network access).
+To open those pages from a cloud session, the repository owner can add these hosts to the
+environment's allowed network domains (claude.ai environment settings → Network access):
+
+- `*.ncbi.nlm.nih.gov`: GEO, BioProject, PMC, PubMed;
+- `www.ebi.ac.uk`: ENA and ArrayExpress/BioStudies;
+- `aura.abdn.ac.uk`: the University of Aberdeen copy of Lorgen-Ritchie et al. 2024;
+- `www.omicsdi.org`: dataset summaries for GEO and ArrayExpress records.
+
+On 2026-10-28 an attempt to read the Lorgen-Ritchie et al. 2024 methods (via `aura.abdn.ac.uk`
+and `openpolar.no`) and the GEO record GSE293344 (via NCBI and OmicsDI) failed. None of those
+hosts resolves from this session, so the PRJNA852873 and GSE293344 items above stay [VERIFY].
+Search-engine snippets recorded earlier confirm only the PRJNA852873 study design (parr reared in
+RAS or an open loch system, then moved to a common marine environment). They do not give a
+location or the accession.
 
 ## 4. Decisions that need the repository owner
 

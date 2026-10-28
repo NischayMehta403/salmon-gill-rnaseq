@@ -84,6 +84,22 @@ def theme_pairs(fg: pd.DataFrame, pairs: list[dict], alpha: float = 0.05) -> pd.
     return pd.DataFrame(rows)
 
 
+def benchmark(themes: pd.DataFrame, conc: pd.DataFrame) -> pd.DataFrame:
+    """Rank each theme pair's NES correlation among all cross-study pairs of contrasts.
+    Hallmark gene sets share genes, so pathway NES values are not independent and the
+    Spearman p-value is optimistic. The rank against the observed cross-study pairs is the
+    descriptive reference: a pair that asks the same question should correlate more than
+    unrelated pairs."""
+    themes = themes.copy()
+    if "spearman_rho_nes" not in themes or conc.empty:
+        return themes
+    cross = conc.loc[~conc.same_dataset.astype(bool), "spearman_rho_nes"].dropna()
+    themes["cross_study_pairs"] = len(cross)
+    themes["cross_study_pairs_rho_ge"] = [int((cross >= r - 1e-12).sum()) if pd.notna(r) else pd.NA
+                                          for r in themes.spearman_rho_nes]
+    return themes
+
+
 def _span(values: pd.Series) -> str:
     v = sorted({int(float(x)) for x in values.dropna()})
     return "" if not v else str(v[0]) if len(v) == 1 else f"{v[0]}-{v[-1]}"
@@ -197,8 +213,9 @@ def main(argv=None) -> int:
         fg.to_csv(args.outdir / "hallmark_fgsea_all_contrasts.tsv", sep="\t", index=False)
         fg.pivot_table(index="pathway", columns="contrast_id", values="NES").to_csv(
             args.outdir / "hallmark_nes_matrix.tsv", sep="\t")
-        concordance(fg, alpha).to_csv(args.outdir / "hallmark_contrast_concordance.tsv", sep="\t", index=False)
-        theme_pairs(fg, synth.get("theme_pairs", []), alpha).to_csv(
+        conc = concordance(fg, alpha)
+        conc.to_csv(args.outdir / "hallmark_contrast_concordance.tsv", sep="\t", index=False)
+        benchmark(theme_pairs(fg, synth.get("theme_pairs", []), alpha), conc).to_csv(
             args.outdir / "theme_pairs.tsv", sep="\t", index=False)
 
     blocks = set(synth.get("blocking_factors", []))

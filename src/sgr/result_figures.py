@@ -289,7 +289,9 @@ def theme_pair_panels(results: Path, synth: dict, out: Path) -> None:
                         xytext=(4, 3), textcoords="offset points")
         ax.set_xlabel(f"NES, {a.replace(':', ' ').replace('_vs_', ' vs ')}", fontsize=7.5)
         ax.set_ylabel(f"NES, {b.replace(':', ' ').replace('_vs_', ' vs ')}", fontsize=7.5)
-        ax.set_title(f"{r.theme}\nSpearman rho = {r.spearman_rho_nes:.2f} ({int(r.pathways_compared)} pathways)",
+        rank = (f"\nrank {int(r.cross_study_pairs_rho_ge)} of {int(r.cross_study_pairs)} cross-study pairs"
+                if "cross_study_pairs" in r and pd.notna(r.cross_study_pairs_rho_ge) else "")
+        ax.set_title(f"{r.theme}\nSpearman rho = {r.spearman_rho_nes:.2f} ({int(r.pathways_compared)} pathways){rank}",
                      loc="left", fontsize=8.5)
         ax.grid(True)
         ax.set_axisbelow(True)
