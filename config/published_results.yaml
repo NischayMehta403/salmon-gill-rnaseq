@@ -4,7 +4,7 @@
 # Differences are expected: reference assembly (ICSASG_v2 vs RefSeq here), quantifier,
 # depth (first 6 M spots here), counting unit (transcripts vs genes) and model.
 
-E-MTAB-8855:
+E-MTAB-8855: &krol2020
   source: "Król et al. 2020, PMC7316992"
   method: "edgeR v3.22.5; NB generalized log-linear model with PGD group and site as fixed effects; n = 43 (one site-C library removed as an outlier); 35,996 genes after CPM filter"
   threshold: {padj: 0.01, abs_log2fc: 1}
@@ -29,3 +29,7 @@ GSE179972: &talbot2021
 # The same targets for the sensitivity analysis with all 30 runs (D-013). The main GSE179972
 # analysis excludes the four 7 dpi runs with a liver profile, so its 7 dpi contrast has n = 2.
 GSE179972_all30: *talbot2021
+
+# The same targets for the sensitivity analysis without S44 (D-016), which matches the
+# paper's n = 43 if S44 is the site C library the authors removed [VERIFY].
+E-MTAB-8855_noS44: *krol2020

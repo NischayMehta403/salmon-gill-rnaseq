@@ -46,3 +46,4 @@ analyses:
   - config/sensitivity/PRJNA852873_noA25.yaml
   - config/sensitivity/E-MTAB-8276_byday.yaml
   - config/sensitivity/GSE179972_all30.yaml
+  - config/sensitivity/E-MTAB-8855_noS44.yaml

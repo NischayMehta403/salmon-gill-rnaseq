@@ -259,3 +259,19 @@ reported next to the main results without replacing them.
   dataset. For a 3'-end library, `--noLengthCorrection` would be more appropriate. At the
   gene level this affects only reads shared between genes. Re-quantifying PRJNA816922 that
   way is listed as a possible refinement (HANDOFF.md).
+
+### D-016 · E-MTAB-8855: S44 is kept; a sensitivity analysis drops it (2026-10-28) · Active
+- **Observation.** In the within-study PCA of E-MTAB-8855, S44 (site C, PGD3) lies far from
+  every other sample: PC2 = -48, against -21 to +12 for the other 43. Compared with the other
+  site C fish, it has higher hemoglobin, cathelicidin, S100 and angiogenin transcripts, and
+  lower dermatopontin and mucin-5B-like transcripts. It also lacks several on/off loci of
+  the kind seen in E-MTAB-8276. Its gill marker panel is the lowest of the dataset (775 TPM,
+  against a median of 2,632), but it is not flagged by the tissue check (liver panel 4 TPM).
+- **Context.** Król et al. 2020 removed "one RNA-seq outlier" from site C (n = 43; site C
+  13), without naming it. This project's sheet has 14 site C samples, so exactly one site C
+  sample is extra. S44 is the obvious candidate, but the paper does not confirm it [VERIFY].
+- **Decision.** As for A25 in PRJNA852873 (D-012), the main analysis keeps all samples. The
+  only exclusion rule fixed before the results is the tissue-identity check. A sensitivity
+  analysis without S44 (`config/sensitivity/E-MTAB-8855_noS44.yaml`) matches the paper's
+  composition and is also used for the replication check. It was defined after the PCA was
+  seen, and is reported as such.

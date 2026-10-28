@@ -1,0 +1,20 @@
+# Sensitivity analysis (DECISIONS.md D-016, defined after the results were seen): E-MTAB-8855
+# without sample S44. Król et al. 2020 removed one site C library as an outlier (n = 43; site C
+# 13) without naming it. S44 (site C, PGD3) is the most extreme sample in this project's PCA
+# (PC2 -48, against -21 to +12 for the other 43 samples), so this analysis matches the paper's
+# sample composition, assuming S44 is the library they removed [VERIFY]. Same sheet and
+# design as config/analyses/E-MTAB-8855.yaml.
+id: E-MTAB-8855_noS44
+bioproject: PRJEB37113
+sample_sheet: data/curated/sample_sheets/E-MTAB-8855.tsv
+exclude_samples: [S44]
+design: "~ pgd + site"
+factors:
+  site: {levels: [A, B, C]}
+  pgd: {levels: [PGD1, PGD3]}
+contrasts:
+  - {name: siteB_vs_siteA, factor: site, numerator: B, denominator: A}
+  - {name: siteC_vs_siteA, factor: site, numerator: C, denominator: A}
+  - {name: siteC_vs_siteB, factor: site, numerator: C, denominator: B}
+  - {name: PGD3_vs_PGD1, factor: pgd, numerator: PGD3, denominator: PGD1}
+min_group_size: 10
