@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Post-processing after workflow/run_staged.sh (and optionally run_sensitivity.sh):
-# orthology table copy, cross-study synthesis, replication checks, depth check, per-dataset
-# reports and results figures. Every step reads committed results or work/ outputs only.
+# orthology table copy, cross-study synthesis, replication checks, dataset summary, depth
+# check, per-dataset reports and results figures. Every step reads committed results or work/ outputs only.
 #
 # Usage: PY=/path/to/envs/sgr-py/bin/python workflow/collect_results.sh
 set -euo pipefail
@@ -14,6 +14,7 @@ if [[ -f work/reference/orthology/salmon_to_human.tsv ]]; then
 fi
 "$PY" workflow/scripts/cross_study_synthesis.py
 "$PY" -m sgr.replication
+"$PY" -m sgr.dataset_summary
 # Depth check (D-012): needs the full-depth benchmark in work/bench (see DECISIONS.md D-008).
 if [[ -f work/bench/salmon_SRR15110210/quant.sf && -f work/salmon/SRR15110210/quant.sf ]]; then
   "$PY" -m sgr.depth_check --full work/bench/salmon_SRR15110210 --subset 6M_spots=work/salmon/SRR15110210 \

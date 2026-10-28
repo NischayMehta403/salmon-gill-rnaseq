@@ -141,3 +141,19 @@ def test_theme_markers_reports_both_contrasts(tmp_path):
                             products)
     assert list(out.contrast) == ["A:x", "B:x"] and set(out.gene_id) == {"g1"}
     assert css.theme_markers(tmp_path, [{"theme": "t", "a": "A:x", "b": "B:x"}], products).empty
+
+
+def test_dataset_summary_counts_exclusions_and_flags(tmp_path):
+    from sgr import dataset_summary
+    sheet = tmp_path / "s.tsv"
+    pd.DataFrame({"sample_id": ["a", "b", "c"], "run": ["r1", "r2", "r3"], "layout": "PAIRED"}).to_csv(
+        sheet, sep="\t", index=False)
+    (tmp_path / "qc" / "D").mkdir(parents=True)
+    pd.DataFrame({"sample_id": ["a", "b", "c"], "flag_tissue_identity": [False, True, False],
+                  "rrna_read_share": [0.01, 0.02, 0.03], "gill_panel_tpm": [3000, 20, 2800]}).to_csv(
+        tmp_path / "qc" / "D" / "tissue_identity.tsv", sep="\t", index=False)
+    spec = {"id": "D", "bioproject": "P", "sample_sheet": str(sheet), "design": "~ g", "exclude_samples": ["b"]}
+    row = dataset_summary.summarise(spec, {"P": {"region": "R", "scores": {"C02": 3}}}, tmp_path,
+                                    pd.DataFrame(columns=["dataset"]))
+    assert (row["runs"], row["analysed"], row["excluded"], row["runs_flagged_tissue"]) == (3, 2, "b", 1)
+    assert row["geo_evidence_C02"] == 3 and row["median_rrna_read_share"] == 0.02
