@@ -1,0 +1,25 @@
+sample_id	run	liver_panel_tpm	gill_panel_tpm	log2_liver_to_gill	top_gene	top_gene_product	top_gene_tpm	flag_tissue_identity	rrna_read_share
+A25	SRR19862367	3.2	3227.2	-9.58	rps29	ribosomal protein S29	15011.5	False	0.0133
+A26	SRR19862366	1.3	3231.0	-10.46	rps29	ribosomal protein S29	14240.5	False	0.0088
+A27	SRR19862355	2.3	2592.3	-9.61	rps29	ribosomal protein S29	19829.0	False	0.0477
+A28	SRR19862350	9.9	2302.4	-7.73	rps29	ribosomal protein S29	19276.2	False	0.008
+A29	SRR19862349	2.9	3191.8	-9.68	rps29	ribosomal protein S29	17952.9	False	0.0088
+A30	SRR19862348	1.3	2176.6	-9.87	rps29	ribosomal protein S29	18998.9	False	0.0105
+A31	SRR19862347	7.4	3166.9	-8.56	rps29	ribosomal protein S29	17629.0	False	0.0146
+A32	SRR19862346	3.2	4173.4	-9.95	LOC123732866	28S ribosomal RNA	14091.6	False	0.047
+A33	SRR19862345	3.3	2939.9	-9.42	rps29	ribosomal protein S29	20834.8	False	0.0223
+A34	SRR19862344	2.5	3017.8	-9.77	rps29	ribosomal protein S29	18911.7	False	0.0064
+A35	SRR19862365	2.1	2826.3	-9.83	rps29	ribosomal protein S29	18464.7	False	0.0156
+A36	SRR19862364	1.0	3130.7	-10.6	rps29	ribosomal protein S29	18104.6	False	0.0087
+A37	SRR19862363	3.5	3081.7	-9.43	rps29	ribosomal protein S29	14354.6	False	0.0148
+A38	SRR19862362	1.3	3252.9	-10.45	rps29	ribosomal protein S29	12993.8	False	0.0081
+A39	SRR19862361	14.6	3473.0	-7.8	rps29	ribosomal protein S29	18989.7	False	0.0106
+A40	SRR19862360	10.8	2356.0	-7.64	rps29	ribosomal protein S29	18986.6	False	0.0062
+A41	SRR19862359	4.0	3189.9	-9.32	rps29	ribosomal protein S29	22663.8	False	0.0147
+A42	SRR19862358	14.9	2713.4	-7.42	rps29	ribosomal protein S29	20234.3	False	0.0047
+A43	SRR19862357	1.4	3128.3	-10.35	rps29	ribosomal protein S29	18886.4	False	0.0061
+A44	SRR19862356	2.4	3363.7	-9.97	rps29	ribosomal protein S29	19986.4	False	0.0068
+A45	SRR19862354	1.7	3446.3	-10.31	rps29	ribosomal protein S29	17910.7	False	0.0064
+A46	SRR19862353	295.8	3218.7	-3.44	rps29	ribosomal protein S29	17455.4	False	0.0073
+A47	SRR19862352	3.4	2247.2	-8.99	LOC106607375	hemoglobin subunit alpha-4	25533.3	False	0.0112
+A48	SRR19862351	1.7	2590.3	-9.89	rps29	ribosomal protein S29	20198.5	False	0.0053

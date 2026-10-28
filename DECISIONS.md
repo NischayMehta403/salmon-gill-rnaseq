@@ -275,3 +275,17 @@ reported next to the main results without replacing them.
   analysis without S44 (`config/sensitivity/E-MTAB-8855_noS44.yaml`) matches the paper's
   composition and is also used for the replication check. It was defined after the PCA was
   seen, and is reported as such.
+
+### D-017 · PRJNA852873: sex is unbalanced; a sensitivity analysis adjusts for it (2026-10-28) · Active
+- **Observation.** By the SRA sex field, all six RAS controls are male. Each of the other three
+  groups has three males and three females. Sex explains 39% of the variance of PC3 in the
+  within-study PCA. Contrasts with RAS_control as the reference therefore mix group with sex.
+  These are poly I:C in RAS fish, and the rearing contrast between loch and RAS controls.
+- **Decision.** The main analysis keeps the authors' design (`~ tank + group`). A sensitivity
+  analysis adds sex (`~ tank + sex + group`, `config/sensitivity/PRJNA852873_sex.yaml`). Sex is
+  estimable because three groups contain both sexes. The analysis was defined after the PCA
+  was seen and is reported as such.
+- **A25.** In the PCA, A25 (RAS poly I:C) lies between the controls and the other stimulated
+  fish (PC1 = -12.7, against -40 to -17 for controls and +20 to +46 for stimulated fish). This
+  is consistent with the authors excluding it as an outlier. The pre-specified analysis
+  without A25 (D-012) is run as planned.

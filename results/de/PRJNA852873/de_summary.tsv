@@ -1,0 +1,5 @@
+contrast	factor	numerator	denominator	n_numerator	n_denominator	genes_tested	padj_lt_0.05	up	down	padj_lt_0.05_abs_lfc_gt_1
+RAS_polyIC_vs_RAS_control	group	RAS_polyIC	RAS_control	6	6	31672	3476	2461	1015	1541
+LOCH_polyIC_vs_LOCH_control	group	LOCH_polyIC	LOCH_control	6	6	31672	3988	2560	1428	1728
+LOCH_control_vs_RAS_control	group	LOCH_control	RAS_control	6	6	31672	1607	1171	436	478
+LOCH_polyIC_vs_RAS_polyIC	group	LOCH_polyIC	RAS_polyIC	6	6	31057	3029	1708	1321	743

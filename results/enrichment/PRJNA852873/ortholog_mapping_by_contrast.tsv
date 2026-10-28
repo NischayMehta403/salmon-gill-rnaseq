@@ -1,0 +1,5 @@
+contrast	salmon_genes_tested	salmon_genes_mapped	human_genes_ranked
+LOCH_control_vs_RAS_control	31672	24496	11396
+LOCH_polyIC_vs_LOCH_control	31672	24496	11396
+LOCH_polyIC_vs_RAS_polyIC	31672	24496	11396
+RAS_polyIC_vs_RAS_control	31672	24496	11396

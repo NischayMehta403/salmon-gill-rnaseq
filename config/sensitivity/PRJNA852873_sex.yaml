@@ -1,0 +1,20 @@
+# Sensitivity analysis (DECISIONS.md D-017, defined after the results were seen): PRJNA852873
+# with sex as a covariate. All six RAS controls are male, while every other group has three
+# males and three females (SRA sex field), and sex explains 39% of PC3. Contrasts that use
+# RAS_control as the reference are therefore partly confounded with sex. Sex is estimable
+# because the other three groups contain both sexes. Same sheet as
+# config/analyses/PRJNA852873.yaml.
+id: PRJNA852873_sex
+bioproject: PRJNA852873
+sample_sheet: data/curated/sample_sheets/PRJNA852873.tsv
+design: "~ tank + sex + group"
+factors:
+  tank: {levels: [T14, T15, T16]}
+  sex: {levels: [female, male]}
+  group: {levels: [RAS_control, RAS_polyIC, LOCH_control, LOCH_polyIC]}
+contrasts:
+  - {name: RAS_polyIC_vs_RAS_control, factor: group, numerator: RAS_polyIC, denominator: RAS_control}
+  - {name: LOCH_polyIC_vs_LOCH_control, factor: group, numerator: LOCH_polyIC, denominator: LOCH_control}
+  - {name: LOCH_control_vs_RAS_control, factor: group, numerator: LOCH_control, denominator: RAS_control}
+  - {name: LOCH_polyIC_vs_RAS_polyIC, factor: group, numerator: LOCH_polyIC, denominator: RAS_polyIC}
+min_group_size: 6
