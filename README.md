@@ -1,7 +1,155 @@
 # Atlantic salmon gill RNA-seq: cross-region feasibility study
 
-> Work in progress. See `PROJECT_PLAN.md`, `TASKS.md` and `DECISIONS.md`.
-> AI-assisted (Claude Code), see DECISIONS.md D-007.
+> AI-assisted project (Claude Code), see `DECISIONS.md` D-007. Items that still need a human
+> check are marked **[VERIFY]**. Nothing here has been peer reviewed.
 
-A reproducible project assessing whether public *Salmo salar* gill RNA-seq datasets can support
-within-study analysis and controlled cross-region comparison.
+**Question.** Can public *Salmo salar* gill RNA-seq data from different aquaculture regions be
+compared? If so, how? This repository holds everything needed to repeat the answer:
+- an inventory of every public gill RNA-seq dataset in the NCBI SRA snapshot of 2026-10-27;
+- a transparent screening rubric;
+- a tested pipeline that reprocesses selected datasets from raw reads;
+- within-study differential expression;
+- a cross-study comparison that does not mistake study effects for geography.
+
+**Status:** see `TASKS.md`. The main results are summarised in
+`docs/feasibility_report.md` (written when the analyses finish).
+
+## Where to start
+
+| You want to… | Read |
+|---|---|
+| Know what data exist and which are usable | `docs/screening_report.md`, `data/curated/dataset_catalogue.tsv` |
+| See the background literature | `docs/literature_review.md` (references checked in `docs/references_verification.tsv`) |
+| Understand the methods and their limits | `docs/methods_and_limitations.md` |
+| Know where every file came from | `docs/data_access_and_provenance.md` |
+| Plan compute for a re-run or an extension | `docs/compute_requirements.md` |
+| Follow the reasoning behind each choice | `DECISIONS.md` |
+| Pick up the work | `HANDOFF.md`, `TASKS.md` |
+
+## Repository layout
+
+```
+config/             rubric, curation, pipeline config, one analysis spec per dataset,
+                    synthesis plan, published targets
+data/
+  metadata/         SRA snapshot extract (S. salar), literature evidence snippets
+  curated/          inventory, catalogue, inclusion/exclusion log, sample sheets, sample maps
+  reference/        reference provenance: transcript manifest, transcript-to-gene table
+  external/         team files from the shared Drive (logs)
+docs/               reports (see above)
+envs/               conda environment specs and exact lock files
+src/sgr/            Python package: discovery, screening, reference, QC, figures, checks
+workflow/           Snakefile, run_staged.sh, R and shell scripts for each step
+tests/              unit tests and a synthetic end-to-end pipeline test
+results/            committed small outputs: tables, QC, DE, enrichment, synthesis, figures
+work/               large regenerable files (git-ignored): reads, index, Salmon output
+```
+
+## Reproducing the analysis
+
+All commands are run from this directory (`research/salmon-gill-rnaseq`) on Linux x86-64.
+You need [micromamba](https://mamba.readthedocs.io/) or conda, and internet access to
+conda-forge/bioconda and to the public AWS buckets (`sra-pub-run-odp`,
+`sra-pub-metadata-us-east-1`, `ncbi-blast-databases`, `pmc-oa-opendata`).
+
+### 1. Create the four environments from the exact lock files
+
+```bash
+for e in sgr-py sgr-bio sgr-r sgr-gs; do micromamba create -y -n $e -f envs/lock/$e.linux-64.explicit.txt; done
+```
+
+```bash
+micromamba run -n sgr-py pip install lmdb==3.0.0
+```
+
+The version-pinned specs in `envs/*.yml` are a fallback if the exact builds become
+unavailable.
+
+### 2. Tell the workflow where the tools are
+
+Write a small `work/local_config.yaml`. The `work/` directory is git-ignored. Each entry
+should point at the `bin` directory of the matching environment:
+
+```yaml
+bin:
+  py: /path/to/envs/sgr-py/bin
+  bio: /path/to/envs/sgr-bio/bin
+  r: /path/to/envs/sgr-r/bin
+  gs: /path/to/envs/sgr-gs/bin
+```
+
+### 3. Run the tests
+
+```bash
+SGR_BIO_BIN=/path/to/envs/sgr-bio/bin SGR_R_BIN=/path/to/envs/sgr-r/bin PATH=/path/to/envs/sgr-bio/bin:$PATH PYTHONPATH=src micromamba run -n sgr-py python -m pytest -q
+```
+
+The end-to-end test (`tests/test_pipeline_e2e.py`) runs the real quantification, DESeq2 and
+fgsea code on simulated reads, and checks that planted differential expression is recovered.
+It is skipped when `SGR_BIO_BIN` and `SGR_R_BIN` do not point at the tools.
+
+### 4. Rebuild discovery and screening (minutes)
+
+```bash
+PYTHONPATH=src micromamba run -n sgr-py python -m sgr.sra_cloud_metadata --organism "Salmo salar" --out-parquet data/metadata/sra_snapshot/salmo_salar_sra_runs.parquet --out-manifest data/metadata/sra_snapshot/salmo_salar_sra_runs.manifest.json
+```
+
+```bash
+PYTHONPATH=src micromamba run -n sgr-py python -m sgr.inventory --sra-parquet data/metadata/sra_snapshot/salmo_salar_sra_runs.parquet --out-dir data/curated/inventory
+```
+
+```bash
+PYTHONPATH=src micromamba run -n sgr-py python -m sgr.screening --projects data/curated/inventory/gill_candidate_projects.tsv --curation config/dataset_curation.yaml --rubric config/screening_rubric.yaml --catalogue data/curated/dataset_catalogue.tsv --scores results/tables/screening_scores.tsv --log data/curated/inclusion_exclusion_log.tsv --shortlist results/tables/shortlist.tsv
+```
+
+```bash
+PYTHONPATH=src micromamba run -n sgr-py python -m sgr.figures
+```
+
+A new SRA scan picks up the latest snapshot. To reproduce this project exactly, keep the
+committed parquet extract (md5 in `docs/data_access_and_provenance.md`) and skip the first
+command.
+
+### 5. Run the pipeline (hours; see `docs/compute_requirements.md`)
+
+```bash
+SNAKEMAKE=/path/to/envs/sgr-bio/bin/snakemake workflow/run_staged.sh --local-config work/local_config.yaml GSE179972 PRJNA816922 E-MTAB-8276 E-MTAB-8855 PRJNA1244153 PRJNA852873 GSE166760
+```
+
+Each dataset is run in turn: reference (first time only), download, fastp, Salmon,
+tximport, DESeq2, orthology, then fgsea. The script is safe to re-run, because finished
+steps are skipped. Outputs go to `results/qc/`, `results/de/` and `results/enrichment/`.
+
+### 6. Cross-study synthesis, checks and figures
+
+```bash
+micromamba run -n sgr-py python workflow/scripts/cross_study_synthesis.py
+```
+
+```bash
+PYTHONPATH=src micromamba run -n sgr-py python -m sgr.replication
+```
+
+```bash
+PYTHONPATH=src micromamba run -n sgr-py python -m sgr.result_figures
+```
+
+## Ground rules this project follows
+
+- **Region is not estimable across studies.** Every dataset comes from a single region, so
+  region is aliased with study (`results/synthesis/region_study_aliasing.json`). No batch
+  correction is applied across studies. Cross-region comparisons are descriptive and
+  pathway-level, and are limited to pairs fixed in advance (D-011).
+- **Geography needs evidence.** An author's institution or a sequencing centre is never taken
+  as the origin of the fish (rubric criterion C02).
+- **Labels come from a stated source.** Every design label comes from a repository attribute
+  or a published table, and unattributable runs are excluded with a reason.
+- **What is not committed.** No raw reads, credentials or large intermediates are committed.
+  Small provenance files are (D-009).
+
+## Licence and citation
+
+- **Code.** The repository has no licence file. Choosing one is a decision for the repository
+  owner, and should be made before the code is shared for reuse.
+- **Data.** These are public SRA/ENA/GEO records. Cite the original studies listed in
+  `docs/literature_review.md` and `data/curated/dataset_catalogue.tsv`.

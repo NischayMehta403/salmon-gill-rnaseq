@@ -207,3 +207,26 @@ rule fgsea:
         "{RSCRIPT} workflow/scripts/fgsea_enrichment.R --de-dir {RES}/de/{wildcards.aid}"
         " --orthologs {input.orth} --gmt-dir {REF}/genesets --outdir {RES}/enrichment/{wildcards.aid}"
         " > {log} 2>&1"
+
+
+# ----------------------------------------------------------------------------- sensitivity
+
+# Ohnologues collapsed by their mean Wald statistic instead of the largest |stat| (D-012).
+# Hallmark only, the collection used by the cross-study synthesis.
+rule hallmark_only:
+    input: rules.genesets.output.hallmark
+    output: f"{REF}/genesets_hallmark/msigdb_v7.5.1_hallmark.gmt"
+    shell: "cp {input} {output}"
+
+
+rule fgsea_mean_collapse:
+    input:
+        de=f"{RES}/de/{{aid}}/de_summary.tsv",
+        orth=rules.orthology.output.table,
+        gmt=rules.hallmark_only.output,
+    output: f"{RES}/enrichment_mean_collapse/{{aid}}/ortholog_mapping_by_contrast.tsv"
+    log: f"{WORK}/logs/fgsea_mean/{{aid}}.log"
+    shell:
+        "{RSCRIPT} workflow/scripts/fgsea_enrichment.R --de-dir {RES}/de/{wildcards.aid}"
+        " --orthologs {input.orth} --gmt-dir {REF}/genesets_hallmark --collapse mean"
+        " --outdir {RES}/enrichment_mean_collapse/{wildcards.aid} > {log} 2>&1"

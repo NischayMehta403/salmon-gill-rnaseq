@@ -147,3 +147,26 @@ banner, and items that still need human checking are marked **[VERIFY]**.
 - **Scope:** results are descriptive (Spearman rho of Hallmark NES; sign agreement among
   pathways significant in both). They are not a test of a regional effect, which is not
   estimable (`region_study_aliasing.json`).
+
+### D-012 · Sensitivity analyses (2026-10-28) · Active
+Four checks were defined before the results were seen. Each tests one analysis choice:
+1. **Depth.** `src/sgr/depth_check.py` compares the pipeline's 6 M-spot quantification of
+   SRR15110210 (and the 2 M-pair benchmark subset) with the same run at full depth. It
+   reports gene detection at ≥ 10 reads and log-CPM correlation, overall and by expression
+   quartile. Output: `results/qc/subsampling_sensitivity/`.
+2. **Outlier handling in PRJNA852873.** The authors excluded sample A25. The main analysis
+   keeps all 24 samples, because the outlier call was made with a different pipeline. The
+   sensitivity analysis repeats it without A25 (`config/sensitivity/PRJNA852873_noA25.yaml`).
+3. **Ohnologue collapse.** Hallmark fgsea is repeated with salmon genes collapsed to human
+   genes by their mean Wald statistic instead of the largest |stat|
+   (`results/enrichment_mean_collapse/`).
+
+4. **Day-specific seawater response in E-MTAB-8276.** Iversen et al. 2021 (PMC8049429) report
+   that FW/SW separation in SP->LL fish is strongest on day 68 and weak on days 89 and 110.
+   The primary contrast (`SW_vs_FW`, additive over days) is therefore repeated per day
+   (`config/sensitivity/E-MTAB-8276_byday.yaml`). Days are days of the experiment: fish were
+   returned to LL on day 60 (PMC7141700), so days 68, 89 and 110 are 1, 4 and 8 weeks after
+   re-entry (PMC8049429).
+
+All four are run by `workflow/run_sensitivity.sh` plus the depth-check command, and are
+reported next to the main results without replacing them.

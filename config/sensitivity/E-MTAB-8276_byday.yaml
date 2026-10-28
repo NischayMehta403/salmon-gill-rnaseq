@@ -1,0 +1,14 @@
+# Sensitivity analysis (D-012): the 24 h seawater response of E-MTAB-8276 SP->LL fish on
+# each sampling day separately, because the authors report that it changes with time since
+# re-entry to continuous light (PMC8049429). Same samples as config/analyses/E-MTAB-8276.yaml.
+id: E-MTAB-8276_byday
+bioproject: PRJEB34224
+sample_sheet: data/curated/sample_sheets/E-MTAB-8276.tsv
+design: "~ group"
+factors:
+  group: {levels: [FW_d068, SW_d068, FW_d089, SW_d089, FW_d110, SW_d110]}
+contrasts:
+  - {name: SW_vs_FW_d068, factor: group, numerator: SW_d068, denominator: FW_d068}
+  - {name: SW_vs_FW_d089, factor: group, numerator: SW_d089, denominator: FW_d089}
+  - {name: SW_vs_FW_d110, factor: group, numerator: SW_d110, denominator: FW_d110}
+min_group_size: 5

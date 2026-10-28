@@ -167,10 +167,11 @@ Design notes:
     et al. 2021 (GSE179972), where the papers report comparable contrasts.
   - Differences are expected: reference assembly, depth (6 M spots), quantifier and model all
     differ. Large discrepancies are investigated, not tuned away.
-- **Sensitivity analyses.**
-  - Depth: 6 M spots vs full depth for one run.
+- **Sensitivity analyses** (D-012).
+  - Depth: 2 M and 6 M spots vs full depth for one run.
   - PRJNA852873 without the outlier sample A25, which the authors excluded.
   - Mean-collapse instead of max-|stat| in enrichment.
+  - E-MTAB-8276 seawater response on each sampling day separately.
 
 ## 10. Limitations
 

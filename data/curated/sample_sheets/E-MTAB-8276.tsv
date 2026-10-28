@@ -1,36 +1,36 @@
-sample_id	run	biosample	layout	read_length	spots	mbytes	photoperiod	salinity	day	label_source
-T4_SPLL_FW1	ERR3503630	SAMEA5930017	SINGLE	101.0	8875474	353.0	SPLL	FW	d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T4_SPLL_FW2	ERR3503631	SAMEA5930018	SINGLE	101.0	8889928	352.0	SPLL	FW	d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T4_SPLL_FW3	ERR3503632	SAMEA5930019	SINGLE	101.0	8878522	351.0	SPLL	FW	d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T4_SPLL_FW4	ERR3503633	SAMEA5930020	SINGLE	101.0	8387599	334.0	SPLL	FW	d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T4_SPLL_FW5	ERR3503634	SAMEA5930021	SINGLE	101.0	9212737	364.0	SPLL	FW	d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T4_SPLL_SW1	ERR3503647	SAMEA5930034	SINGLE	101.0	9710775	394.0	SPLL	SW	d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T4_SPLL_SW2	ERR3503648	SAMEA5930035	SINGLE	101.0	8877612	355.0	SPLL	SW	d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T4_SPLL_SW3	ERR3503649	SAMEA5930036	SINGLE	101.0	9003431	365.0	SPLL	SW	d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T4_SPLL_SW4	ERR3503650	SAMEA5930037	SINGLE	101.0	8867423	363.0	SPLL	SW	d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T4_SPLL_SW5	ERR3503651	SAMEA5930038	SINGLE	101.0	10474004	427.0	SPLL	SW	d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T4_SPLL_SW6	ERR3503652	SAMEA5930039	SINGLE	101.0	9422466	387.0	SPLL	SW	d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T5_SPLL_FW1	ERR3503665	SAMEA5930052	SINGLE	101.0	7420518	310.0	SPLL	FW	d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T5_SPLL_FW2	ERR3503666	SAMEA5930053	SINGLE	101.0	8037298	337.0	SPLL	FW	d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T5_SPLL_FW3	ERR3503667	SAMEA5930054	SINGLE	101.0	15454955	655.0	SPLL	FW	d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T5_SPLL_FW4	ERR3503668	SAMEA5930055	SINGLE	101.0	12173524	509.0	SPLL	FW	d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T5_SPLL_FW5	ERR3503669	SAMEA5930056	SINGLE	101.0	11001266	463.0	SPLL	FW	d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T5_SPLL_FW6	ERR3503670	SAMEA5930057	SINGLE	101.0	10527534	446.0	SPLL	FW	d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T5_SPLL_SW1	ERR3503683	SAMEA5930070	SINGLE	101.0	5940602	291.0	SPLL	SW	d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T5_SPLL_SW2	ERR3503684	SAMEA5930071	SINGLE	101.0	9164613	449.0	SPLL	SW	d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T5_SPLL_SW3	ERR3503685	SAMEA5930072	SINGLE	101.0	5475813	271.0	SPLL	SW	d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T5_SPLL_SW4	ERR3503686	SAMEA5930073	SINGLE	101.0	7820753	384.0	SPLL	SW	d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T5_SPLL_SW5	ERR3503687	SAMEA5930074	SINGLE	101.0	7469577	370.0	SPLL	SW	d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T5_SPLL_SW6	ERR3503688	SAMEA5930075	SINGLE	101.0	8630427	423.0	SPLL	SW	d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T6_SPLL_FW1	ERR3503701	SAMEA5930088	SINGLE	101.0	13203312	546.0	SPLL	FW	d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T6_SPLL_FW2	ERR3503702	SAMEA5930089	SINGLE	101.0	14029912	589.0	SPLL	FW	d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T6_SPLL_FW3	ERR3503703	SAMEA5930090	SINGLE	101.0	13335434	559.0	SPLL	FW	d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T6_SPLL_FW4	ERR3503704	SAMEA5930091	SINGLE	101.0	14386983	600.0	SPLL	FW	d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T6_SPLL_FW5	ERR3503705	SAMEA5930092	SINGLE	101.0	11589396	475.0	SPLL	FW	d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T6_SPLL_FW6	ERR3503706	SAMEA5930093	SINGLE	101.0	11839958	488.0	SPLL	FW	d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T6_SPLL_SW1	ERR3503719	SAMEA5930106	SINGLE	101.0	11886411	501.0	SPLL	SW	d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T6_SPLL_SW2	ERR3503720	SAMEA5930107	SINGLE	101.0	9522979	399.0	SPLL	SW	d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T6_SPLL_SW3	ERR3503721	SAMEA5930108	SINGLE	101.0	7122410	288.0	SPLL	SW	d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T6_SPLL_SW4	ERR3503722	SAMEA5930109	SINGLE	101.0	8715296	365.0	SPLL	SW	d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T6_SPLL_SW5	ERR3503723	SAMEA5930110	SINGLE	101.0	10714876	442.0	SPLL	SW	d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
-T6_SPLL_SW6	ERR3503724	SAMEA5930111	SINGLE	101.0	13687343	564.0	SPLL	SW	d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
+sample_id	run	biosample	layout	read_length	spots	mbytes	photoperiod	salinity	day	group	label_source
+T4_SPLL_FW1	ERR3503630	SAMEA5930017	SINGLE	101.0	8875474	353.0	SPLL	FW	d068	FW_d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T4_SPLL_FW2	ERR3503631	SAMEA5930018	SINGLE	101.0	8889928	352.0	SPLL	FW	d068	FW_d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T4_SPLL_FW3	ERR3503632	SAMEA5930019	SINGLE	101.0	8878522	351.0	SPLL	FW	d068	FW_d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T4_SPLL_FW4	ERR3503633	SAMEA5930020	SINGLE	101.0	8387599	334.0	SPLL	FW	d068	FW_d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T4_SPLL_FW5	ERR3503634	SAMEA5930021	SINGLE	101.0	9212737	364.0	SPLL	FW	d068	FW_d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T4_SPLL_SW1	ERR3503647	SAMEA5930034	SINGLE	101.0	9710775	394.0	SPLL	SW	d068	SW_d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T4_SPLL_SW2	ERR3503648	SAMEA5930035	SINGLE	101.0	8877612	355.0	SPLL	SW	d068	SW_d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T4_SPLL_SW3	ERR3503649	SAMEA5930036	SINGLE	101.0	9003431	365.0	SPLL	SW	d068	SW_d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T4_SPLL_SW4	ERR3503650	SAMEA5930037	SINGLE	101.0	8867423	363.0	SPLL	SW	d068	SW_d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T4_SPLL_SW5	ERR3503651	SAMEA5930038	SINGLE	101.0	10474004	427.0	SPLL	SW	d068	SW_d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T4_SPLL_SW6	ERR3503652	SAMEA5930039	SINGLE	101.0	9422466	387.0	SPLL	SW	d068	SW_d068	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T5_SPLL_FW1	ERR3503665	SAMEA5930052	SINGLE	101.0	7420518	310.0	SPLL	FW	d089	FW_d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T5_SPLL_FW2	ERR3503666	SAMEA5930053	SINGLE	101.0	8037298	337.0	SPLL	FW	d089	FW_d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T5_SPLL_FW3	ERR3503667	SAMEA5930054	SINGLE	101.0	15454955	655.0	SPLL	FW	d089	FW_d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T5_SPLL_FW4	ERR3503668	SAMEA5930055	SINGLE	101.0	12173524	509.0	SPLL	FW	d089	FW_d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T5_SPLL_FW5	ERR3503669	SAMEA5930056	SINGLE	101.0	11001266	463.0	SPLL	FW	d089	FW_d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T5_SPLL_FW6	ERR3503670	SAMEA5930057	SINGLE	101.0	10527534	446.0	SPLL	FW	d089	FW_d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T5_SPLL_SW1	ERR3503683	SAMEA5930070	SINGLE	101.0	5940602	291.0	SPLL	SW	d089	SW_d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T5_SPLL_SW2	ERR3503684	SAMEA5930071	SINGLE	101.0	9164613	449.0	SPLL	SW	d089	SW_d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T5_SPLL_SW3	ERR3503685	SAMEA5930072	SINGLE	101.0	5475813	271.0	SPLL	SW	d089	SW_d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T5_SPLL_SW4	ERR3503686	SAMEA5930073	SINGLE	101.0	7820753	384.0	SPLL	SW	d089	SW_d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T5_SPLL_SW5	ERR3503687	SAMEA5930074	SINGLE	101.0	7469577	370.0	SPLL	SW	d089	SW_d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T5_SPLL_SW6	ERR3503688	SAMEA5930075	SINGLE	101.0	8630427	423.0	SPLL	SW	d089	SW_d089	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T6_SPLL_FW1	ERR3503701	SAMEA5930088	SINGLE	101.0	13203312	546.0	SPLL	FW	d110	FW_d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T6_SPLL_FW2	ERR3503702	SAMEA5930089	SINGLE	101.0	14029912	589.0	SPLL	FW	d110	FW_d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T6_SPLL_FW3	ERR3503703	SAMEA5930090	SINGLE	101.0	13335434	559.0	SPLL	FW	d110	FW_d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T6_SPLL_FW4	ERR3503704	SAMEA5930091	SINGLE	101.0	14386983	600.0	SPLL	FW	d110	FW_d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T6_SPLL_FW5	ERR3503705	SAMEA5930092	SINGLE	101.0	11589396	475.0	SPLL	FW	d110	FW_d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T6_SPLL_FW6	ERR3503706	SAMEA5930093	SINGLE	101.0	11839958	488.0	SPLL	FW	d110	FW_d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T6_SPLL_SW1	ERR3503719	SAMEA5930106	SINGLE	101.0	11886411	501.0	SPLL	SW	d110	SW_d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T6_SPLL_SW2	ERR3503720	SAMEA5930107	SINGLE	101.0	9522979	399.0	SPLL	SW	d110	SW_d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T6_SPLL_SW3	ERR3503721	SAMEA5930108	SINGLE	101.0	7122410	288.0	SPLL	SW	d110	SW_d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T6_SPLL_SW4	ERR3503722	SAMEA5930109	SINGLE	101.0	8715296	365.0	SPLL	SW	d110	SW_d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T6_SPLL_SW5	ERR3503723	SAMEA5930110	SINGLE	101.0	10714876	442.0	SPLL	SW	d110	SW_d110	ENA experimental-factor attributes growth_condition, environmental_stress, time
+T6_SPLL_SW6	ERR3503724	SAMEA5930111	SINGLE	101.0	13687343	564.0	SPLL	SW	d110	SW_d110	ENA experimental-factor attributes growth_condition, environmental_stress, time

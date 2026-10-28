@@ -1,0 +1,88 @@
+# Handoff
+
+> For whoever continues this project, whether a person or a new AI session. Last updated:
+> 2026-10-28. Read this with `TASKS.md` (what is done) and `DECISIONS.md` (why).
+
+## 1. Where things stand
+
+- **Done and committed.**
+  - Discovery: 38 gill BioProjects in the SRA snapshot.
+  - Screening: rubric, catalogue, log, shortlist and figures 1–4.
+  - Literature review: 28 of 32 references verified.
+  - Reference provenance.
+  - A tested workflow (42 unit tests plus a synthetic end-to-end test).
+  - Reports: screening, methods and limitations, compute, provenance.
+- **Running when this file was written.** Quantification and within-study DE of 7 datasets
+  (188 samples) in the cloud session. The queue is `work/queue_next.sh`; logs are in
+  `work/logs/run_staged*.log`.
+- **Still to do.** See `TASKS.md` §6–7:
+  - replication checks (`python -m sgr.replication`);
+  - sensitivity analyses (`workflow/run_sensitivity.sh`, `python -m sgr.depth_check`);
+  - cross-study synthesis and figures 5–10;
+  - the feasibility report (`docs/feasibility_report.md`);
+  - final QA.
+
+## 2. If the cloud session was lost
+
+`work/` holds reads, the Salmon index and per-run quantifications, and it is **not committed**.
+After a container reset it is gone. To rebuild:
+
+1. Create the environments and `work/local_config.yaml` (README §Reproducing, steps 1–2).
+2. Run `workflow/run_staged.sh` (README step 5). It rebuilds the reference from the pinned
+   BLAST snapshot, which takes about 15 min including the index. It then re-quantifies every
+   run: about 8 h on 4 cores at 6 M spots (`docs/compute_requirements.md`).
+3. **If the BLAST snapshot `2026-10-22-01-05-01` has been retired:**
+   - Pick a newer snapshot in `config/config.yaml`.
+   - Compare its extraction manifest with `data/reference/Salmo_salar_refseq_rna.manifest.tsv.gz`.
+     Accessions and sequence MD5s show exactly what changed.
+   - Record the change in `DECISIONS.md`.
+
+Committed results under `results/` stay valid. A re-run should reproduce them up to
+floating-point noise, except where the reference changes.
+
+## 3. Open verification items ([VERIFY])
+
+These need access this session did not have: NCBI and EBI web pages, or paywalled papers.
+Most important first:
+
+| Item | Where it matters | How to check |
+|---|---|---|
+| PRJNA852873 region ("Scotland" from team notes only) | rearing-environment dataset; region label in all figures | Methods of Lorgen-Ritchie et al. 2024 (Fish Shellfish Immunol 150:109653) |
+| GSE293344 ↔ PRJNA1244153 link; Aysén Region site; publication status | Chile is represented only by this dataset | GEO record GSE293344 |
+| PRJNA816922 publication (Monette & Velotta 2022?) and duration of seawater exposure | USA half of the seawater theme pair | Dryad doi:10.5061/dryad.c2fqz61b3 and the paper |
+| Sample labels recovered from SRA attributes or by read-count matching | all analysed datasets | GEO series matrices and the ArrayExpress SDRF (E-MTAB-8855, E-MTAB-8276) |
+| GSE166686 ↔ PRJNA701613 (single-nucleus data) | qualitative reference only | GEO record |
+| Remaining [VERIFY] notes in `config/dataset_curation.yaml` (20 entries) | catalogue fields | as noted in each entry |
+
+To open those pages from a cloud session, the repository owner can add `*.ncbi.nlm.nih.gov`
+and `www.ebi.ac.uk` to the environment's allowed network domains (claude.ai environment
+settings → Network access).
+
+## 4. Decisions that need the repository owner
+
+1. **Licence.** The repository has none. Choose one before sharing the code for reuse.
+2. **Pull request.** The work is on branch `claude/ecstatic-keller-90rc1m`. No pull request has
+   been opened and nothing has been merged into the default branch.
+3. **Scientific judgement.**
+   - Should PRJNA852873 stay labelled "Scotland" until verified? It is currently marked
+     [VERIFY] and kept out of any regional statement.
+   - Should the eligible datasets that were not reprocessed be added? Costs are in
+     `docs/compute_requirements.md` §6.
+4. **Publication.** No manuscript has been submitted and no external commitment has been
+   made. `docs/feasibility_report.md` is a draft for internal review.
+
+## 5. Practical notes
+
+- **Running one dataset.**
+  `workflow/run_staged.sh --local-config work/local_config.yaml <DATASET_ID>`. Dataset IDs
+  are the `id:` fields in `config/analyses/` and `config/sensitivity/`.
+- **Re-run triggers.** Use `--rerun-triggers mtime`, so that editing a rule's code does not
+  re-quantify 188 samples. To force a re-run, delete the output.
+- **Disk.** Each running quantify job holds one SRA archive (≤ 5 GB) plus about 5 GB of
+  temporary FASTQ. Two jobs run at once. Larger runs are streamed (`stream_threshold_mb`).
+- **Adding a dataset.**
+  1. Add a sample-sheet builder in `src/sgr/samplesheets.py` that reads labels only from a
+     stated source.
+  2. Add an analysis spec in `config/analyses/`.
+  3. Register it in `config/config.yaml`.
+  4. Add the dataset to `config/synthesis.yaml` if it enters the synthesis.

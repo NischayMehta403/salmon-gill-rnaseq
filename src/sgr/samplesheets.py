@@ -152,6 +152,7 @@ def emtab8276(inv: pd.DataFrame, **_) -> tuple[pd.DataFrame, pd.DataFrame]:
         raise ValueError("E-MTAB-8276: library names disagree with the experimental-factor attributes")
     if (pd.Series(days).groupby(parts[0].values).nunique() > 1).any():
         raise ValueError("E-MTAB-8276: a sampling point (T1-T6) maps to more than one day")
+    s["group"] = s.salinity + "_" + s.day
     s["label_source"] = "ENA experimental-factor attributes growth_condition, environmental_stress, time"
     keep = (s.photoperiod == "SPLL").to_numpy()
     excluded = pd.DataFrame({"run": s.run[~keep],

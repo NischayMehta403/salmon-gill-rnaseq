@@ -1,0 +1,18 @@
+# Sensitivity analysis (D-012): PRJNA852873 without sample A25 (RAS poly I:C), which
+# Lorgen-Ritchie et al. 2024 excluded as an outlier. Same sample sheet and design as
+# config/analyses/PRJNA852873.yaml. Kept outside config/analyses/ so that the
+# cross-study synthesis does not count PRJNA852873 twice.
+id: PRJNA852873_noA25
+bioproject: PRJNA852873
+sample_sheet: data/curated/sample_sheets/PRJNA852873.tsv
+exclude_samples: [A25]
+design: "~ tank + group"
+factors:
+  tank: {levels: [T14, T15, T16]}
+  group: {levels: [RAS_control, RAS_polyIC, LOCH_control, LOCH_polyIC]}
+contrasts:
+  - {name: RAS_polyIC_vs_RAS_control, factor: group, numerator: RAS_polyIC, denominator: RAS_control}
+  - {name: LOCH_polyIC_vs_LOCH_control, factor: group, numerator: LOCH_polyIC, denominator: LOCH_control}
+  - {name: LOCH_control_vs_RAS_control, factor: group, numerator: LOCH_control, denominator: RAS_control}
+  - {name: LOCH_polyIC_vs_RAS_polyIC, factor: group, numerator: LOCH_polyIC, denominator: RAS_polyIC}
+min_group_size: 5

@@ -1,11 +1,15 @@
 # Iversen et al. 2020 (PMC7141700) and 2021 (PMC8049429): AquaGen commercial strain reared at
 # the Tromsø Aquaculture Research Station (Kårvik), Norway. Only the short-day-then-continuous-
-# light (SP->LL) arm is analysed: the standard smolt-inducing photoperiod, at ENA time points
-# 68, 89 and 110 (days [VERIFY]), in fresh water or after a 24 h seawater challenge (5-6 fish per
-# cell; D-010). SW vs FW here is an *acute* 24 h response. The duration of seawater exposure
-# in PRJNA816922 (USA) is not recorded in its BioSample attributes [VERIFY], so the two
-# seawater contrasts are related but may not be equivalent.
-# Single-end 101 bp, ~9.6 M reads per sample.
+# light (SP->LL) arm is analysed (D-010): the standard smolt-inducing photoperiod. Fish were
+# returned to LL on day 60 and sampled on days 68, 89 and 110 of the experiment, 1, 4 and
+# 8 weeks after re-entering LL (PMC8049429). At each point there are 5-6 fish in fresh water
+# and 6 after an acute 24 h seawater challenge.
+# The authors report that FW/SW separation in SP->LL fish is strongest on day 68 and much
+# weaker on days 89 and 110. SW_vs_FW below is therefore an average over the three days;
+# per-day contrasts are in config/sensitivity/E-MTAB-8276_byday.yaml.
+# The duration of seawater exposure in PRJNA816922 (USA) is not recorded in its BioSample
+# attributes [VERIFY], so the two seawater contrasts are related but may not be equivalent.
+# Single-end 101 bp, ~9.2 M reads per sample.
 id: E-MTAB-8276
 bioproject: PRJEB34224
 sample_sheet: data/curated/sample_sheets/E-MTAB-8276.tsv
