@@ -1,0 +1,194 @@
+# Comparative feasibility analysis of public Atlantic salmon gill RNA-seq datasets across aquaculture regions
+
+*Draft for internal review, 2026-10-28. AI-assisted (Claude Code; DECISIONS.md D-007). Not peer
+reviewed, not submitted.*
+
+<!-- RESULTS-PENDING: sections marked "pending" are completed from results/ when the
+     analyses finish. Every number must come from a committed table. -->
+
+## Abstract
+
+*(pending)*
+
+## 1. Introduction
+
+The gill is the salmon's main interface with its environment and a leading cause of loss in
+marine farming, through amoebic gill disease (AGD), proliferative and complex gill disease,
+and the osmotic challenge of seawater transfer. Gill transcriptomes have been published from
+most producing regions. That raises a tempting question: do gill responses differ between
+aquaculture regions?
+
+Public RNA-seq data could, in principle, answer it without new sampling. But region is a
+property of a study, not of a fish. Each region is usually represented by different
+laboratories, stocks, life stages, disease models and sequencing protocols, so a naive
+cross-study comparison mistakes study effects for geography (Leek et al. 2010; Nygaard et
+al. 2016). This report asks what the public data can and cannot support. The literature is
+reviewed in `docs/literature_review.md`.
+
+**Objectives.**
+1. Inventory every public *S. salar* gill RNA-seq dataset, together with the evidence for
+   where its fish came from.
+2. Screen the datasets for within-study and cross-study use with a transparent rubric.
+3. Reprocess a regionally diverse subset uniformly from raw reads, and test whether the
+   reprocessed data reproduce the published findings.
+4. Establish formally whether a regional effect is estimable. Where it is not, compare
+   like-for-like contrasts across regions descriptively, at the pathway level.
+5. Recommend what new data would make a regional comparison possible.
+
+## 2. Methods (summary)
+
+Full methods are in `docs/methods_and_limitations.md`. Provenance is in
+`docs/data_access_and_provenance.md`.
+
+- **Discovery.** Every *S. salar* run in the NCBI SRA metadata snapshot of 2026-10-27 was
+  scanned (45.0 million runs). A sample counted as gill only when a tissue-describing field
+  said so.
+- **Screening.**
+  - Six pass/fail gates and eleven scored criteria.
+  - A geographic-evidence scale that never uses the submitter's institution or the
+    sequencing centre.
+  - Ordered rules that assign each dataset a comparability class (`config/screening_rubric.yaml`).
+- **Reprocessing.**
+  - Seven datasets (188 samples, six regions) went through one Snakemake workflow: first
+    6 M spots per run, fastp, then Salmon against 96,661 RefSeq *S. salar* transcripts.
+  - Genes were summarised with tximport, and DESeq2 tested each study's own design (apeglm
+    shrinkage, BH adjustment).
+  - Enrichment used fgsea on MSigDB Hallmark, GO:BP and Reactome via DIAMOND human
+    orthologues.
+- **Replication.** DEG counts were recomputed at the authors' thresholds and compared with
+  Król et al. 2020 and Talbot et al. 2021.
+- **Cross-study.** A sample-level rank check tested whether region is estimable given study.
+  Hallmark NES values were compared for three cross-region theme pairs fixed in advance
+  (D-011). A merged PCA measured how much variance study and condition explain.
+- **Sensitivity.** Four analyses: depth, outlier exclusion, ohnologue collapse and
+  day-specific contrasts (D-012).
+
+## 3. Results
+
+### 3.1 The public record
+
+The snapshot held 28,299 *S. salar* runs, 16,487 of them RNA-seq. Gill tissue was recorded
+for **4,942 runs in 38 BioProjects** (4,487 gill BioSamples; Figure 1). Most data by volume
+come from two population-scale panels, PRJEB47441 (2,805 libraries) and PRJEB66191 (703).
+Neither records design factors.
+
+Geographic evidence is sparse (Figure 3):
+- **9 of 38** projects state a site, stock or country in primary text, or name a facility or
+  stock in the record.
+- **8** carry only a repository country field.
+- **21** carry no usable geographic evidence.
+
+Seven regions can be named with some evidence: Norway, Scotland, Ireland, Canada, Australia
+(Tasmanian stock), the USA and Chile (second-hand only).
+
+### 3.2 Screening
+
+No project failed the species, gill or data-availability gates (`docs/screening_report.md`):
+
+| Class | Datasets | Gill samples |
+|---|---|---|
+| C1 within-study location / environment contrast | 5 | see catalogue |
+| C2 within-study DE | 17 | see catalogue |
+| C3 qualitative only | 16 | – |
+
+The 22 eligible datasets hold 860 gill BioSamples. Only one has a within-study contrast
+between **named** locations: E-MTAB-8855, three Scottish farms. Even there, site is bundled
+with freshwater hatchery, sampling date and water temperature (Król et al. 2020). The other
+four C1 datasets contrast:
+- rearing systems (PRJNA852873, RAS vs loch);
+- anonymised sites (PRJEB122990);
+- unnamed fish sources (PRJNA517818);
+- farmed vs wild fish (PRJNA1252754).
+
+### 3.3 Uniform reprocessing and QC
+
+*(pending: `results/qc/*/qc_summary.tsv`, Figure 5)*
+
+### 3.4 Within-study results and replication of published findings
+
+*(pending: `results/de/*/de_summary.tsv`, `results/tables/replication_checks.tsv`,
+Figures 6–7)*
+
+### 3.5 Is a regional effect estimable?
+
+Every reprocessed dataset comes from a single region. On the 188-sample design matrix,
+adding region indicators to study indicators leaves the rank unchanged (7 and 7), so **no
+regional effect can be separated from study** (`results/synthesis/region_study_aliasing.json`).
+This is a property of the public record, not of the analysis. It also holds across all 22
+eligible datasets: none is documented as sampling more than one region.
+
+*(pending: merged PCA variance partition, Figure 10)*
+
+### 3.6 Like-for-like comparisons across regions (descriptive)
+
+*(pending: `results/synthesis/theme_pairs.tsv`, `hallmark_contrast_concordance.tsv`,
+Figures 8–9)*
+
+### 3.7 Sensitivity analyses
+
+*(pending: `results/qc/subsampling_sensitivity/`, PRJNA852873 without A25, mean-collapse,
+E-MTAB-8276 by day)*
+
+## 4. Discussion
+
+*(pending: interpretation of 3.3–3.7)*
+
+### 4.1 What would make a regional comparison possible
+
+The public data cannot answer "do gill responses differ between regions?" because no
+design varies region while holding the rest constant. A study that could answer it would
+need:
+
+1. **Several sites per region, sampled within one study** (site nested in region). A region
+   effect must be tested against site-to-site variation, not fish-to-fish variation.
+   Otherwise the fish are pseudo-replicates of their site.
+2. **A common stock or a common-garden design.** Siblings from one egg batch, distributed to
+   sites in each region (as E-MTAB-8855 did within Scotland), separate the environment from
+   genetics. Reciprocal transplants separate the two further.
+3. **Matched timing and life stage.** Sample at the same days since seawater transfer and in
+   the same season, or record temperature and salinity so they can be modelled. In
+   E-MTAB-8855, site was confounded with a 5.7–13.9 °C range of water temperatures.
+4. **One protocol and randomised processing.** Use the same gill sample type (for example the
+   second left arch, mid-filament). Extract RNA, prepare libraries and sequence in batches
+   that are balanced across sites, so batch is not aliased with region.
+5. **Machine-readable metadata at submission**, in the SRA/ENA sample attributes. Record:
+   `geo_loc_name` with site, rearing system, stock and its origin, life stage, days since
+   transfer, water temperature and salinity, disease score, and sampling date. Of the 38
+   projects found here, 21 had no usable geographic information at all.
+
+### 4.2 What the existing data can still support
+
+*(pending)*
+
+## 5. Limitations
+
+See `docs/methods_and_limitations.md` §10. The main ones:
+- Region is aliased with study.
+- Geographic evidence is weak.
+- Contrasts are only partly matched.
+- Reads were capped at 6 M spots.
+- The reference has no genome decoys.
+- Orthology-based enrichment misses teleost-specific genes.
+- GEO, ENA and ArrayExpress records could not be verified from this environment
+  ([VERIFY] items in `HANDOFF.md`).
+
+## 6. Conclusions
+
+*(pending)*
+
+## Data, code and AI-use statement
+
+- **Data.** All data are public (SRA/ENA/GEO). Accessions are listed in
+  `data/curated/dataset_catalogue.tsv`.
+- **Code and record.** Code, configuration, environment locks and the full decision record
+  are in this repository (branch `claude/ecstatic-keller-90rc1m`).
+- **AI use.** The analysis, curation and writing were done by an AI assistant (Claude Code)
+  working autonomously. Every curated judgement is recorded with its evidence. Items that
+  still need a human check are marked [VERIFY].
+
+## References
+
+The verified references are listed in `docs/literature_review.md` (✓ = DOI matched to the
+PMC record). Those cited here: Król et al. 2020; Talbot et al. 2021; Botwright et al. 2021;
+Iversen et al. 2020, 2021; Leek et al. 2010; Nygaard et al. 2016; Love et al. 2014 (DESeq2);
+Patro et al. 2017 (Salmon); Korotkevich et al. (fgsea) †; Lorgen-Ritchie et al. 2024 †.

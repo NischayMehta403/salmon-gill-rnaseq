@@ -53,3 +53,24 @@ def test_replication_counts_at_published_thresholds(tmp_path):
     r = replication.compare(pub, tmp_path).iloc[0]
     assert (r.ours_degs, r.ours_up, r.ours_down, r.ours_genes_tested) == (2, 1, 1, 4)
     assert r.ratio_ours_to_published == 0.5
+
+
+def test_factor_r2_identifies_the_factor_behind_pc1():
+    from sgr import dataset_report
+    # tank is balanced across groups (2 x and 2 y fish per tank), so it explains none of PC1
+    pca = pd.DataFrame({"sample_id": list("abcdefgh"), "PC1": [1.0] * 4 + [-1.0] * 4,
+                        "PC2": [0.5, -0.5, 0.2, -0.2, 0.1, -0.1, 0.3, -0.3], "PC3": [0.0] * 7 + [1.0],
+                        "group": list("xxxxyyyy"), "tank": list("stststst"), "run": list("12345678")})
+    r2 = dataset_report.factor_r2(pca).set_index(["factor", "pc"]).r2
+    assert r2[("group", "PC1")] == 1.0 and r2[("tank", "PC1")] == 0.0
+    assert "run" not in set(r2.index.get_level_values(0))
+
+
+def test_depth_check_reports_perfect_agreement_for_scaled_counts():
+    from sgr import depth_check
+    rng = np.random.default_rng(3)
+    full = pd.Series(rng.integers(0, 5000, 400).astype(float), index=[f"g{i}" for i in range(400)])
+    r = depth_check.compare(full, full / 4, min_reads=10)
+    assert r["pearson_logcpm"] > 0.999
+    assert r["genes_ge10_subset"] <= r["genes_ge10_full"]
+    assert 0 <= r["share_of_ge10_genes_lost"] < 0.05
