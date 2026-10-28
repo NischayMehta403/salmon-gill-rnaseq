@@ -1,0 +1,28 @@
+{
+ "pmcid": "PMC7106639",
+ "in_pmc_open_access": true,
+ "pmc_version": "PMC7106639.1",
+ "doi": "10.1186/s12864-020-6694-x",
+ "pmid": 32228433,
+ "title": "Characterising the mechanisms underlying genetic resistance to amoebic gill disease in Atlantic salmon using RNA sequencing",
+ "citation": "BMC Genomics. 2020 Mar 30;21:271. doi: 10.1186/s12864-020-6694-x",
+ "license": "CC BY",
+ "text_md5_url": "s3://pmc-oa-opendata/PMC7106639.1/PMC7106639.1.txt?md5=1c8d3355755ee8378f5630f4a081618d",
+ "accessions_in_text": [
+  "GCF_000233375.1",
+  "PRJNA552604"
+ ],
+ "accession_snippets": [
+  "ere pseudoaligned to transcripts (determine, for each read, which transcript it is compatible with) in the Atlantic salmon genome (ICSASG_v2; Genbank accession GCF_000233375.1 [20]). Exploratory analyses based on distance measures revealed two head kidney samples as outliers and they were removed (Additional file 1). Therefore, the f",
+  "paired-end reads at the facilities of Edinburgh Genomics (UK). Raw reads were deposited in NCBI’s Sequence Read Archive (SRA) under BioProject accession number PRJNA552604. Read mapping Bioinformatic analyses were performed as previously described [45]. Briefly, the quality of the sequencing output was assessed using FastQC v.0",
+  "filtering were retained. STAR v.2.6.1a [47] was used to map the filtered reads to the most recent Atlantic salmon genome assembly (ICSASG_v2; Genbank accession GCF_000233375.1 [20]). Kallisto v0.44.0 [48] and the latest Atlantic salmon genome annotation (NCBI Salmo salar Annotation Release 100) were used to quantify transcript expres",
+  "d materials The RNA sequencing dataset generated during the current study is available in NCBI’s Sequence Read Archive (SRA) under BioProject accession number PRJNA552604. The phenotypes of all sequenced samples are included in this published article (Additional file 3). Ethics approval and consent to participate The challenge"
+ ],
+ "term_snippets": {
+  "Norway|Tromsø|Scotland|Canada|Newfoundland|Chile|Ireland|Tasmania": [
+   "ealth [2, 3]. This disease adversely affects the gill, and can result in respiratory distress, and ultimately mortality if left untreated. Initially limited to Tasmania, AGD is currently causing major economic and fish welfare burden to Norwegian, Scottish and Australian salmon aquaculture [4]. The causative agent of this dise",
+   "o infections [7], using a 4 m3 seawater tank in the experimental facilities of University of Stirling’s Marine Environmental Research Laboratory, Machrihanish (Scotland, UK). The fish were kept under a 16-h light and 8-h dark photoperiod, starting at 05:00; the fish were fed Biomar organic salmon feed, automatic every 20 min t"
+  ]
+ },
+ "retrieved_utc": "2026-10-28T11:21:50Z"
+}

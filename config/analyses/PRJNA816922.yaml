@@ -1,0 +1,14 @@
+# Probably Monette & Velotta 2022 [VERIFY: link found only via a search summary] (stock: USDA National Cold Water Marine Aquaculture Center, Maine,
+# USA, per BioSample birth_location). Smolts in freshwater or seawater, with or without an
+# acute handling stressor. Single-end 101 bp, ~4 M reads per sample.
+id: PRJNA816922
+bioproject: PRJNA816922
+sample_sheet: data/curated/sample_sheets/PRJNA816922.tsv
+design: "~ group"
+factors:
+  group: {levels: [FW_control, FW_stress, SW_control, SW_stress]}
+contrasts:
+  - {name: SW_control_vs_FW_control, factor: group, numerator: SW_control, denominator: FW_control}
+  - {name: FW_stress_vs_FW_control, factor: group, numerator: FW_stress, denominator: FW_control}
+  - {name: SW_stress_vs_SW_control, factor: group, numerator: SW_stress, denominator: SW_control}
+min_group_size: 7

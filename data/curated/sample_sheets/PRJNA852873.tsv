@@ -1,0 +1,25 @@
+sample_id	run	biosample	layout	read_length	spots	mbytes	rearing	stim	group	tank	sex	label_source
+A25	SRR19862367	SAMN29354299	PAIRED	300.0	32276165	2920.0	RAS	polyIC	RAS_polyIC	T14	male	BioSample attributes treatment, tank; SRA sex
+A26	SRR19862366	SAMN29354300	PAIRED	300.0	22422986	2042.0	RAS	polyIC	RAS_polyIC	T14	female	BioSample attributes treatment, tank; SRA sex
+A27	SRR19862355	SAMN29354301	PAIRED	300.0	24304849	2212.0	RAS	polyIC	RAS_polyIC	T15	male	BioSample attributes treatment, tank; SRA sex
+A28	SRR19862350	SAMN29354302	PAIRED	300.0	27225086	2480.0	RAS	polyIC	RAS_polyIC	T15	male	BioSample attributes treatment, tank; SRA sex
+A29	SRR19862349	SAMN29354303	PAIRED	300.0	29475300	2671.0	RAS	polyIC	RAS_polyIC	T16	female	BioSample attributes treatment, tank; SRA sex
+A30	SRR19862348	SAMN29354304	PAIRED	300.0	24265631	2216.0	RAS	polyIC	RAS_polyIC	T16	female	BioSample attributes treatment, tank; SRA sex
+A31	SRR19862347	SAMN29354305	PAIRED	300.0	29753212	2704.0	RAS	control	RAS_control	T14	male	BioSample attributes treatment, tank; SRA sex
+A32	SRR19862346	SAMN29354306	PAIRED	300.0	28093098	2569.0	RAS	control	RAS_control	T14	male	BioSample attributes treatment, tank; SRA sex
+A33	SRR19862345	SAMN29354307	PAIRED	300.0	24729929	2237.0	RAS	control	RAS_control	T15	male	BioSample attributes treatment, tank; SRA sex
+A34	SRR19862344	SAMN29354308	PAIRED	300.0	30305264	2755.0	RAS	control	RAS_control	T15	male	BioSample attributes treatment, tank; SRA sex
+A35	SRR19862365	SAMN29354309	PAIRED	300.0	25912807	2370.0	RAS	control	RAS_control	T16	male	BioSample attributes treatment, tank; SRA sex
+A36	SRR19862364	SAMN29354310	PAIRED	300.0	29339874	2685.0	RAS	control	RAS_control	T16	male	BioSample attributes treatment, tank; SRA sex
+A37	SRR19862363	SAMN29354311	PAIRED	300.0	29185525	2654.0	LOCH	polyIC	LOCH_polyIC	T14	female	BioSample attributes treatment, tank; SRA sex
+A38	SRR19862362	SAMN29354312	PAIRED	300.0	22647151	2056.0	LOCH	polyIC	LOCH_polyIC	T14	male	BioSample attributes treatment, tank; SRA sex
+A39	SRR19862361	SAMN29354313	PAIRED	300.0	30400230	2804.0	LOCH	polyIC	LOCH_polyIC	T15	female	BioSample attributes treatment, tank; SRA sex
+A40	SRR19862360	SAMN29354314	PAIRED	300.0	29379759	2687.0	LOCH	polyIC	LOCH_polyIC	T15	female	BioSample attributes treatment, tank; SRA sex
+A41	SRR19862359	SAMN29354315	PAIRED	300.0	22948416	2085.0	LOCH	polyIC	LOCH_polyIC	T16	male	BioSample attributes treatment, tank; SRA sex
+A42	SRR19862358	SAMN29354316	PAIRED	300.0	23033799	2089.0	LOCH	polyIC	LOCH_polyIC	T16	male	BioSample attributes treatment, tank; SRA sex
+A43	SRR19862357	SAMN29354317	PAIRED	300.0	26025007	2409.0	LOCH	control	LOCH_control	T14	male	BioSample attributes treatment, tank; SRA sex
+A44	SRR19862356	SAMN29354318	PAIRED	300.0	24821059	2266.0	LOCH	control	LOCH_control	T14	male	BioSample attributes treatment, tank; SRA sex
+A45	SRR19862354	SAMN29354319	PAIRED	300.0	27724536	2584.0	LOCH	control	LOCH_control	T15	female	BioSample attributes treatment, tank; SRA sex
+A46	SRR19862353	SAMN29354320	PAIRED	300.0	26387744	2437.0	LOCH	control	LOCH_control	T15	female	BioSample attributes treatment, tank; SRA sex
+A47	SRR19862352	SAMN29354321	PAIRED	300.0	29640428	2669.0	LOCH	control	LOCH_control	T16	male	BioSample attributes treatment, tank; SRA sex
+A48	SRR19862351	SAMN29354322	PAIRED	300.0	21355583	1959.0	LOCH	control	LOCH_control	T16	female	BioSample attributes treatment, tank; SRA sex

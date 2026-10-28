@@ -1,0 +1,15 @@
+# Botwright et al. 2021 (PMC8202022): Tasmanian commercial-hatchery stock, AGD challenge
+# at Bribie Island Research Centre (Queensland). Gill biopsies: naive (F1-F4), distal to
+# lesion (F5-F8) and lesion (F5, F6, F8; same fish as distal). The unpaired model is the
+# main analysis; lesion libraries are dual host-parasite RNA-seq (lower host fraction).
+id: GSE166760
+bioproject: PRJNA701915
+sample_sheet: data/curated/sample_sheets/GSE166760.tsv
+design: "~ group"
+factors:
+  group: {levels: [naive, distal, lesion]}
+contrasts:
+  - {name: distal_vs_naive, factor: group, numerator: distal, denominator: naive}
+  - {name: lesion_vs_naive, factor: group, numerator: lesion, denominator: naive}
+  - {name: lesion_vs_distal, factor: group, numerator: lesion, denominator: distal}
+min_group_size: 3

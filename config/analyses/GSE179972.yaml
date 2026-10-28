@@ -1,0 +1,16 @@
+# Talbot et al. 2021 (PMC8526816): west-coast Irish hatchery smolts challenged with
+# P. perurans at GMIT (Galway) in RAS with artificial seawater. Only 0 dpi controls were
+# sequenced, so each dpi-vs-0 contrast confounds infection with time in the trial.
+# Published reference: 4838 DEGs at 4 dpi (1853 up, 2985 down).
+id: GSE179972
+bioproject: PRJNA745995
+sample_sheet: data/curated/sample_sheets/GSE179972.tsv
+design: "~ dpi"
+factors:
+  dpi: {levels: [d00, d04, d07, d14, d16]}
+contrasts:
+  - {name: d04_vs_d00, factor: dpi, numerator: d04, denominator: d00}
+  - {name: d07_vs_d00, factor: dpi, numerator: d07, denominator: d00}
+  - {name: d14_vs_d00, factor: dpi, numerator: d14, denominator: d00}
+  - {name: d16_vs_d00, factor: dpi, numerator: d16, denominator: d00}
+min_group_size: 6

@@ -1,0 +1,209 @@
+# Atlantic salmon gill RNA-seq feasibility workflow.
+#
+# Run from the project root (research/salmon-gill-rnaseq):
+#   snakemake -s workflow/Snakefile --cores 4 --resources network=2
+# Large intermediates go to work/ (git-ignored); small outputs go to results/.
+import yaml
+import pandas as pd
+
+configfile: "config/config.yaml"
+
+WORK, RES = config["work_dir"], config["results_dir"]
+REF = f"{WORK}/reference"
+K = config["reference"]["salmon_k"]
+
+
+def _bin(env):
+    b = config.get("bin", {}).get(env, "")
+    return f"{b}/" if b else ""
+
+
+PY = "PYTHONPATH=src " + _bin("py") + "python"
+RSCRIPT = _bin("r") + "Rscript"
+GS_RSCRIPT = _bin("gs") + "Rscript"
+BIO = _bin("bio")
+
+ANALYSES = {}
+for _p in config["analyses"]:
+    _s = yaml.safe_load(open(_p))
+    _s["_path"] = _p
+    ANALYSES[_s["id"]] = _s
+
+
+def sheet(aid):
+    return pd.read_csv(ANALYSES[aid]["sample_sheet"], sep="\t", dtype=str)
+
+
+RUN_INFO = {}
+for _aid in ANALYSES:
+    for _, _r in sheet(_aid).iterrows():
+        RUN_INFO[_r.run] = {"layout": _r.layout, "mbytes": float(_r.mbytes)}
+
+
+def streamed(run):
+    return RUN_INFO[run]["mbytes"] > config["stream_threshold_mb"]
+
+
+def runs(aid):
+    return list(sheet(aid).run)
+
+
+rule all:
+    input:
+        expand(f"{RES}/de/{{aid}}/de_summary.tsv", aid=ANALYSES),
+        expand(f"{RES}/enrichment/{{aid}}/ortholog_mapping_by_contrast.tsv", aid=ANALYSES),
+        expand(f"{RES}/qc/{{aid}}/qc_summary.tsv", aid=ANALYSES),
+
+
+# ----------------------------------------------------------------------------- reference
+
+rule reference_transcriptome:
+    output:
+        fasta=f"{REF}/Salmo_salar_refseq_rna.fa",
+        manifest=f"{REF}/Salmo_salar_refseq_rna.manifest.tsv",
+        json=f"{REF}/Salmo_salar_refseq_rna.extraction.json",
+    params:
+        snap=config["reference"]["blastdb_snapshot"],
+        taxid=config["reference"]["taxid"],
+    log: f"{WORK}/logs/reference_transcriptome.log"
+    shell:
+        "{PY} -m sgr.blastdb --db refseq_rna --taxid {params.taxid} --snapshot {params.snap}"
+        " --out-fasta {output.fasta} --out-manifest {output.manifest} --out-json {output.json}"
+        " --cache-dir {REF}/nin_cache > {log} 2>&1"
+
+
+rule human_select_transcripts:
+    output:
+        fasta=f"{REF}/human_refseq_select/human_select_rna.fa",
+        manifest=f"{REF}/human_refseq_select/human_select_rna.manifest.tsv",
+        json=f"{REF}/human_refseq_select/human_select_rna.extraction.json",
+    params:
+        snap=config["reference"]["blastdb_snapshot"],
+        taxid=config["reference"]["human_taxid"],
+    log: f"{WORK}/logs/human_select_transcripts.log"
+    shell:
+        "{PY} -m sgr.blastdb --db refseq_select_rna --taxid {params.taxid} --snapshot {params.snap}"
+        " --out-fasta {output.fasta} --out-manifest {output.manifest} --out-json {output.json}"
+        " > {log} 2>&1"
+
+
+rule tx2gene:
+    input: "{prefix}.manifest.tsv"
+    output: "{prefix}.tx2gene.tsv"
+    shell: "{PY} -m sgr.reference tx2gene --manifest {input} --out {output}"
+
+
+rule gene_proteins:
+    input:
+        fasta="{prefix}.fa",
+        tx2gene="{prefix}.tx2gene.tsv",
+    output: "{prefix}.gene_proteins.faa"
+    shell: "{PY} -m sgr.reference proteins --fasta {input.fasta} --tx2gene {input.tx2gene} --out {output}"
+
+
+rule salmon_index:
+    input: rules.reference_transcriptome.output.fasta
+    output: directory(f"{REF}/salmon_index_k{K}")
+    threads: config["threads"]
+    log: f"{WORK}/logs/salmon_index.log"
+    shell: "{BIO}salmon index -t {input} -i {output} -k {K} -p {threads} > {log} 2>&1"
+
+
+rule orthology:
+    input:
+        salmon=f"{REF}/Salmo_salar_refseq_rna.gene_proteins.faa",
+        human=f"{REF}/human_refseq_select/human_select_rna.gene_proteins.faa",
+    output:
+        table=f"{REF}/orthology/salmon_to_human.tsv",
+        summary=f"{RES}/tables/orthology_summary.json",
+    threads: config["threads"]
+    log: f"{WORK}/logs/orthology.log"
+    shell:
+        "{PY} -m sgr.orthology --salmon-proteins {input.salmon} --human-proteins {input.human}"
+        " --workdir {REF}/orthology --out {output.table} --summary {output.summary}"
+        " --diamond {BIO}diamond --threads {threads} > {log} 2>&1"
+
+
+rule genesets:
+    output:
+        hallmark=f"{REF}/genesets/msigdb_v7.5.1_hallmark.gmt",
+        gobp=f"{REF}/genesets/msigdb_v7.5.1_go_bp.gmt",
+        reactome=f"{REF}/genesets/msigdb_v7.5.1_reactome.gmt",
+    log: f"{WORK}/logs/genesets.log"
+    shell: "{GS_RSCRIPT} workflow/scripts/export_genesets.R {REF}/genesets > {log} 2>&1"
+
+
+# ----------------------------------------------------------------------------- per run
+
+# Download and quantification share one job so that at most one .sra archive per running
+# job is on disk (downloads are ~10x faster than quantification and would otherwise pile up).
+# Run two 2-thread jobs at a time so one job's download overlaps the other's compute.
+rule quantify:
+    input:
+        index=rules.salmon_index.output,
+    output:
+        quant=f"{WORK}/salmon/{{run}}/quant.sf",
+        fastp=f"{WORK}/qc/fastp/{{run}}.fastp.json",
+    params:
+        stream=lambda wc: int(streamed(wc.run)),
+        url=lambda wc: f"https://sra-pub-run-odp.s3.amazonaws.com/sra/{wc.run}/{wc.run}",
+        sra=lambda wc: f"{WORK}/sra/{wc.run}.sra",
+        layout=lambda wc: RUN_INFO[wc.run]["layout"],
+    threads: 2
+    retries: 2
+    log: f"{WORK}/logs/quantify/{{run}}.log"
+    shell:
+        """
+        set -euo pipefail
+        if [ {params.stream} -eq 1 ]; then SRC={params.url}; else
+          {PY} -m sgr.fetch {wildcards.run} --out {params.sra} \
+            --connections {config[download_connections]} > {log}.fetch 2>&1
+          SRC={params.sra}
+        fi
+        bash workflow/scripts/quantify_run.sh --input "$SRC" --layout {params.layout} \
+          --max-spots {config[reads][max_spots]} --index {input.index} \
+          --out {WORK}/salmon/{wildcards.run} --fastp-json {output.fastp} \
+          --fastp-html {WORK}/qc/fastp/{wildcards.run}.fastp.html --threads {threads} \
+          --tmp {WORK}/tmp/{wildcards.run} --bin '{BIO}' --salmon-extra '{config[salmon_extra]}' \
+          > {log} 2>&1
+        rm -f {params.sra}
+        """
+
+
+# ----------------------------------------------------------------------------- per analysis
+
+rule qc_summary:
+    input:
+        quant=lambda wc: expand(f"{WORK}/salmon/{{run}}/quant.sf", run=runs(wc.aid)),
+        fastp=lambda wc: expand(f"{WORK}/qc/fastp/{{run}}.fastp.json", run=runs(wc.aid)),
+    output: f"{RES}/qc/{{aid}}/qc_summary.tsv"
+    params: sheet=lambda wc: ANALYSES[wc.aid]["sample_sheet"]
+    shell:
+        "{PY} -m sgr.qc --sample-sheet {params.sheet} --salmon-root {WORK}/salmon"
+        " --fastp-root {WORK}/qc/fastp --out {output}"
+
+
+rule deseq2:
+    input:
+        quant=lambda wc: expand(f"{WORK}/salmon/{{run}}/quant.sf", run=runs(wc.aid)),
+        tx2gene=f"{REF}/Salmo_salar_refseq_rna.tx2gene.tsv",
+        spec=lambda wc: ANALYSES[wc.aid]["_path"],
+    output: f"{RES}/de/{{aid}}/de_summary.tsv"
+    log: f"{WORK}/logs/deseq2/{{aid}}.log"
+    shell:
+        "{RSCRIPT} workflow/scripts/deseq2_within_study.R --spec {input.spec}"
+        " --quant-dir {WORK}/salmon --tx2gene {input.tx2gene} --outdir {RES}/de/{wildcards.aid}"
+        " > {log} 2>&1"
+
+
+rule fgsea:
+    input:
+        de=f"{RES}/de/{{aid}}/de_summary.tsv",
+        orth=rules.orthology.output.table,
+        gmt=rules.genesets.output,
+    output: f"{RES}/enrichment/{{aid}}/ortholog_mapping_by_contrast.tsv"
+    log: f"{WORK}/logs/fgsea/{{aid}}.log"
+    shell:
+        "{RSCRIPT} workflow/scripts/fgsea_enrichment.R --de-dir {RES}/de/{wildcards.aid}"
+        " --orthologs {input.orth} --gmt-dir {REF}/genesets --outdir {RES}/enrichment/{wildcards.aid}"
+        " > {log} 2>&1"

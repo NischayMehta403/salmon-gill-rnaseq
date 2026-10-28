@@ -1,0 +1,53 @@
+{
+ "pmcid": "PMC7316992",
+ "in_pmc_open_access": true,
+ "pmc_version": "PMC7316992.1",
+ "doi": "10.3389/fgene.2020.00610",
+ "pmid": 32636874,
+ "title": "Integration of Transcriptome, Gross Morphology and Histopathology in the Gill of Sea Farmed Atlantic Salmon (Salmo salar): Lessons From Multi-Site Sampling",
+ "citation": "Front Genet. 2020 Jun 19;11:610. doi: 10.3389/fgene.2020.00610",
+ "license": "CC BY",
+ "text_md5_url": "s3://pmc-oa-opendata/PMC7316992.1/PMC7316992.1.txt?md5=374cc12fb34f6a06d86ea28db42bbf5e",
+ "accessions_in_text": [
+  "E-MTAB-8855",
+  "GCF_000233375.1"
+ ],
+ "accession_snippets": [
+  "version Software v2.19.1 (Illumina, San Diego, CA, United States). All raw sequences have been deposited in the ArrayExpress repository1 under accession number E-MTAB-8855. Read Mapping To assess the quality of the sequencing data, reads were analyzed with FastQC v0.11.8 (Andrews, 2010). Sequencing adaptors and sequences shorte",
+  "r than 20 bp were removed using Flexbar v3.4.0 (Dodt et al., 2012). Filtered reads were then mapped to the Atlantic salmon reference genome ICSASG_v2 (GenBank: GCF_000233375.1, Lien et al., 2016) using HISAT2 v2.1.0. (Kim et al., 2015) with the stranded library preparation parameter. Overall, alignment rates ranged from 93.2 to 95.7%",
+  ". Data Availability Statement The RNA-seq data have been deposited in the ArrayExpress repository (http://www.ebi.ac.uk/arrayexpress/) under accession number E-MTAB-8855. The R and Python scripts are available on request to AD and SS, respectively. Ethics Statement Ethical review and approval was not required for the animal s"
+ ],
+ "term_snippets": {
+  "Tasmania|Australia|Ireland|Scotland|Shetland|Mull|Norway|Chile|Canada": [
+   "f Biological Sciences, Institute of Biological and Environmental Sciences, University of Aberdeen , Aberdeen , United Kingdom 2 Fish Health and Welfare, Marine Scotland Science , Aberdeen , United Kingdom 3 Centre for Genome-Enabled Biology and Medicine, University of Aberdeen , Aberdeen , United Kingdom 4 BioMar AS , Trondhei",
+   "ence , Aberdeen , United Kingdom 3 Centre for Genome-Enabled Biology and Medicine, University of Aberdeen , Aberdeen , United Kingdom 4 BioMar AS , Trondheim , Norway 5 Scottish Sea Farms , Stirling , United Kingdom Edited by: Dong Xia, Royal Veterinary College (RVC), United Kingdom Reviewed by: Aleksei Krasnov, Nofima, Nor",
+   "way 5 Scottish Sea Farms , Stirling , United Kingdom Edited by: Dong Xia, Royal Veterinary College (RVC), United Kingdom Reviewed by: Aleksei Krasnov, Nofima, Norway; Mark D. Fast, University of Prince Edward Island, Canada *Correspondence: Alex Douglas, a.douglas@abdn.ac.ukSamuel A. M. Martin, sam.martin@abdn.ac.ukThis ar",
+   "d by: Dong Xia, Royal Veterinary College (RVC), United Kingdom Reviewed by: Aleksei Krasnov, Nofima, Norway; Mark D. Fast, University of Prince Edward Island, Canada *Correspondence: Alex Douglas, a.douglas@abdn.ac.ukSamuel A. M. Martin, sam.martin@abdn.ac.ukThis article was submitted to Systems Biology, a section of the j",
+   "ore the underlying molecular events that are associated with the progression of PGD, we sampled Atlantic salmon from three different marine production sites in Scotland and examined the gill tissue at three different levels of organization: gross morphology with the use of PGD scores (macroscopic examination), whole transcript",
+   "s of multifactorial gill inflammation, the terms PGD, PGI and CGD are often used interchangeably, with the first two historically referring to salmon farmed in Scotland (PGD) and Norway (PGI), while the last one highlighting the growing complexity of gill diseases and encompassing the syndromes referred to as PGD and PGI (Roza",
+   "gill inflammation, the terms PGD, PGI and CGD are often used interchangeably, with the first two historically referring to salmon farmed in Scotland (PGD) and Norway (PGI), while the last one highlighting the growing complexity of gill diseases and encompassing the syndromes referred to as PGD and PGI (Rozas-Serri, 2019). T",
+   "ironment. To identify the common gene expression patterns associated with gill inflammation, we examined Atlantic salmon from three marine production sites in Scotland. The sites and time of sampling were chosen to ensure (1) differences in fish cohort (hatchery origin, on-site treatments and overall health status), (2) diver"
+  ],
+  "site [ABC]\\b|three (marine )?sites": [
+   "ble 4 and Supplementary Table 1). In contrast, gill transcriptomes were clearly separated by site, with no overlap in 95% confidence intervals for 20 fish from site A, 10 fish from site B and 13 fish from site C (Figure 3B). The site-specific differences in the gill transcriptomes are reflected in the number of DEGs identifi",
+   "ry Table 1). In contrast, gill transcriptomes were clearly separated by site, with no overlap in 95% confidence intervals for 20 fish from site A, 10 fish from site B and 13 fish from site C (Figure 3B). The site-specific differences in the gill transcriptomes are reflected in the number of DEGs identified between the sites:",
+   ", gill transcriptomes were clearly separated by site, with no overlap in 95% confidence intervals for 20 fish from site A, 10 fish from site B and 13 fish from site C (Figure 3B). The site-specific differences in the gill transcriptomes are reflected in the number of DEGs identified between the sites: 1360 for A vs C, 708 fo",
+   "PGD score 3, as indicated by their overlapping 95% confidence intervals (Figure 4A). In contrast, gill histopathology differed between sites, with 1) fish from site C being clearly separated from other fish and 2) fish from site A overlapping with fish from site B (Figure 4B). The position of the site-associated clusters alo",
+   "tervals (Figure 4A). In contrast, gill histopathology differed between sites, with 1) fish from site C being clearly separated from other fish and 2) fish from site A overlapping with fish from site B (Figure 4B). The position of the site-associated clusters along the NMDS1 axis indicates that fish from site C (with lower sc",
+   "gill histopathology differed between sites, with 1) fish from site C being clearly separated from other fish and 2) fish from site A overlapping with fish from site B (Figure 4B). The position of the site-associated clusters along the NMDS1 axis indicates that fish from site C (with lower scores) show relatively low level of",
+   "d 2) fish from site A overlapping with fish from site B (Figure 4B). The position of the site-associated clusters along the NMDS1 axis indicates that fish from site C (with lower scores) show relatively low level of gill histopathology, while fish from sites A and B (with higher scores) have gill tissue with relatively moder",
+   "cellular anomalies (CA) and Neoparamoeba-like protist parasites (pp), as evidenced by the vectors paralleled to the NMDS1 axis in Figure 4B. Overall, fish from site A and independently from site B developed significantly higher grade inflammation than fish from site C, thus facilitating the search for the molecular bases of"
+  ],
+  "n ?= ?\\d+|\\b\\d+ fish\\b": [
+   "Martin Samuel A. M. 1 * 1 School of Biological Sciences, Institute of Biological and Environmental Sciences, University of Aberdeen , Aberdeen , United Kingdom 2 Fish Health and Welfare, Marine Scotland Science , Aberdeen , United Kingdom 3 Centre for Genome-Enabled Biology and Medicine, University of Aberdeen , Aberdeen , U",
+   "arches (27 with PGD score 1 and 18 with PGD score 3) were subjected to total RNA extraction, but the final RNA-seq sample size dropped to 43 gill arches (from 43 fish), due to losses at the both pre- and post-sequencing stage (Table 2). TABLE 2 Results of gross gill scoring for proliferative gill disease (PGD), performed on",
+   "Number of fish grouped by their highest PGD score2 Site Median PGD score1 Score 0 Score 1 Score 2 Score 3 Score 4 Score 5 A (Isle of Mull) 1 (range 1–3.5, n = 31) - 10 10 10 1 - B (Shetland) 1 (range 1–2, n = 20) - 83 9 3 - - C (Shetland) 1 (range 0–3, n = 25) - 9 10 54 1 - The gill arches (one from each fish) subjec",
+   "e2 Site Median PGD score1 Score 0 Score 1 Score 2 Score 3 Score 4 Score 5 A (Isle of Mull) 1 (range 1–3.5, n = 31) - 10 10 10 1 - B (Shetland) 1 (range 1–2, n = 20) - 83 9 3 - - C (Shetland) 1 (range 0–3, n = 25) - 9 10 54 1 - The gill arches (one from each fish) subjected to transcriptome and histopathological examinat",
+   "2 Score 3 Score 4 Score 5 A (Isle of Mull) 1 (range 1–3.5, n = 31) - 10 10 10 1 - B (Shetland) 1 (range 1–2, n = 20) - 83 9 3 - - C (Shetland) 1 (range 0–3, n = 25) - 9 10 54 1 - The gill arches (one from each fish) subjected to transcriptome and histopathological examination (PGD scores 1 and 3) are presented in bold. 1",
+   "gill arches) per site (calculated for n fish), with range referring to fish with minimal and maximal median PGD scores at each site; 2- denotes no fish; 3Final n = 7, because one total RNA sample was degraded; 4Final n = 4, because one RNA-seq sample was identified as an outlier and removed from analysis. RNA Extraction T",
+   "referring to fish with minimal and maximal median PGD scores at each site; 2- denotes no fish; 3Final n = 7, because one total RNA sample was degraded; 4Final n = 4, because one RNA-seq sample was identified as an outlier and removed from analysis. RNA Extraction Total RNA extraction was performed on individual gill tran",
+   "lara, CA, United States). The three individual RNA samples that originated from the same gill were then pooled to generate a single RNA sample per gill tissue (n = 45 RNA pools in total), with an equimolar contribution of RNA from dorsal, medial and ventral regions of the gill to each pool. All but one pooled gill RNA sample"
+  ]
+ },
+ "retrieved_utc": "2026-10-28T11:13:37Z"
+}

@@ -1,0 +1,17 @@
+# Lorgen-Ritchie et al. 2024 (FSI 150:109653): post-smolts reared in freshwater RAS or an
+# open freshwater loch, sampled 24 h after poly I:C or control injection, two weeks after
+# seawater transfer. Tanks are balanced (2 fish per group per tank) and enter as a block.
+# The authors excluded A25 (RAS poly I:C) as an outlier; see the sensitivity analysis.
+id: PRJNA852873
+bioproject: PRJNA852873
+sample_sheet: data/curated/sample_sheets/PRJNA852873.tsv
+design: "~ tank + group"
+factors:
+  tank: {levels: [T14, T15, T16]}
+  group: {levels: [RAS_control, RAS_polyIC, LOCH_control, LOCH_polyIC]}
+contrasts:
+  - {name: RAS_polyIC_vs_RAS_control, factor: group, numerator: RAS_polyIC, denominator: RAS_control}
+  - {name: LOCH_polyIC_vs_LOCH_control, factor: group, numerator: LOCH_polyIC, denominator: LOCH_control}
+  - {name: LOCH_control_vs_RAS_control, factor: group, numerator: LOCH_control, denominator: RAS_control}
+  - {name: LOCH_polyIC_vs_RAS_polyIC, factor: group, numerator: LOCH_polyIC, denominator: RAS_polyIC}
+min_group_size: 6

@@ -1,0 +1,33 @@
+{
+ "pmcid": "PMC7600774",
+ "in_pmc_open_access": true,
+ "pmc_version": "PMC7600774.1",
+ "doi": "10.3390/pathogens9100807",
+ "pmid": 33007914,
+ "title": "Transcriptome Response of Atlantic Salmon (Salmo salar) to a New Piscine Orthomyxovirus",
+ "citation": "Pathogens. 2020 Sep 30;9(10):807. doi: 10.3390/pathogens9100807",
+ "license": "CC BY",
+ "text_md5_url": "s3://pmc-oa-opendata/PMC7600774.1/PMC7600774.1.txt?md5=5028fad2f1444acd368aaa7757617452",
+ "accessions_in_text": [
+  "GCF_000233375.1",
+  "PRJNA659597"
+ ],
+ "accession_snippets": [
+  "statistics. Then, STAR (v.2.5.3a) was used to map paired-end reads to the most recent assembly of the Atlantic salmon genome (ICSASG_v2; GenBank Accession No. GCF_000233375.1) [41]. Mapping parameters included a maximum of 2 mismatched nucleotides and 20 multiple alignments per read; if exceeded, the read was considered unmapped. Un",
+  "nterest. Data Availability RNA-seq data has been submitted to the NCBI’s Sequence Read Archive and will be released at the time of publication. BioProject ID PRJNA659597 metadata is available at: https://dataview.ncbi.nlm.nih.gov/object/PRJNA659597?reviewer=sodlnl2a3r4rbqrufmb21c1s8a Figure 1 Micrographs of moribund Atlantic s",
+  "ence Read Archive and will be released at the time of publication. BioProject ID PRJNA659597 metadata is available at: https://dataview.ncbi.nlm.nih.gov/object/PRJNA659597?reviewer=sodlnl2a3r4rbqrufmb21c1s8a Figure 1 Micrographs of moribund Atlantic salmon (Salmo salar) infected with Pilchard orthomyxovirus (POMV): (a) Immunohis"
+ ],
+ "term_snippets": {
+  "Chile|Concepci|Tasmania|Geelong|Victoria|Australia|PSU|salinity": [
+   "/orcid.org/0000-0002-0649-7033 Alexandre Pamela 2 Rigby Megan 1 Taylor Richard S. 1 Chong Roger 2 Wynne James W. 1 * 1 CSIRO Agriculture and Food, Hobart 7004, Australia; Megan.Rigby@csiro.au (M.R.); Richard.Taylor@csiro.au (R.S.T.) 2 CSIRO Agriculture and Food, Brisbane 2601, Australia; Pamela.Alexandre@csiro.au (P.A.); Roger.",
+   "CSIRO Agriculture and Food, Hobart 7004, Australia; Megan.Rigby@csiro.au (M.R.); Richard.Taylor@csiro.au (R.S.T.) 2 CSIRO Agriculture and Food, Brisbane 2601, Australia; Pamela.Alexandre@csiro.au (P.A.); Roger.Chong@csiro.au (R.C.) * Correspondence: Francisca.samsingpedrals@csiro.au (F.S.); james.wynne@csiro.au (J.W.W.) Electr",
+   "y, Pilchard orthomyxovirus (POMV) ============================== Pilchard orthomyxovirus (POMV) is an emerging pathogen of concern to the salmon industry in Australia. To explore the molecular events that underpin POMV infection, we challenged Atlantic salmon (Salmo salar) post-smolts in seawater via cohabitation. Tissue sam",
+   "sponse of Atlantic salmon to the infection with POMV. 1. Introduction Pilchard orthomyxovirus (POMV) is a virus of concern to the Atlantic salmon industry in Tasmania, Australia [1]. The virus was first isolated in 1998 as an incidental discovery from wild pilchards (Sardinops sagax) collected from the waters off the coast o",
+   "Atlantic salmon to the infection with POMV. 1. Introduction Pilchard orthomyxovirus (POMV) is a virus of concern to the Atlantic salmon industry in Tasmania, Australia [1]. The virus was first isolated in 1998 as an incidental discovery from wild pilchards (Sardinops sagax) collected from the waters off the coast of South Aus",
+   "lia [1]. The virus was first isolated in 1998 as an incidental discovery from wild pilchards (Sardinops sagax) collected from the waters off the coast of South Australia [1]. Later in 2006, a similar orthomyxo-like virus was isolated from farmed Atlantic salmon in Tasmania during routine surveillance. No further orthomyxo-like",
+   "agax) collected from the waters off the coast of South Australia [1]. Later in 2006, a similar orthomyxo-like virus was isolated from farmed Atlantic salmon in Tasmania during routine surveillance. No further orthomyxo-like viruses were isolated from farmed Atlantic salmon until 2012, when a serious outbreak causing the mortal",
+   "ses were isolated from farmed Atlantic salmon until 2012, when a serious outbreak causing the mortality of more than 500,000 fish was detected in south-eastern Tasmania. The orthomyxoviruses isolated from pilchards and farmed Atlantic salmon were confirmed to be the same virus [1]. POMV belongs to the Orthomyxoviridae family,"
+  ]
+ },
+ "retrieved_utc": "2026-10-28T11:43:08Z"
+}

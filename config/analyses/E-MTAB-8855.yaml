@@ -1,0 +1,19 @@
+# Krol et al. 2020 (PMC7316992): Scottish Sea Farms marine sites A (Isle of Mull), B and C
+# (Shetland); strain Fanad, single egg batch. Site is confounded with freshwater hatchery
+# (Couldoran / Pettigo-Damph / Knock-Frisa), sampling date (19 Oct 2017 / 24 Nov 2017 /
+# 22 Mar 2018) and water temperature (13.4 / 13.9 / 5.7 C), so a site contrast estimates a
+# composite farm effect, not geography alone. Published reference: 1360 (A vs C),
+# 708 (B vs C), 240 (A vs B) and 0 (PGD3 vs PGD1) DEGs (edgeR GLMM, n = 43).
+id: E-MTAB-8855
+bioproject: PRJEB37113
+sample_sheet: data/curated/sample_sheets/E-MTAB-8855.tsv
+design: "~ pgd + site"
+factors:
+  site: {levels: [A, B, C]}
+  pgd: {levels: [PGD1, PGD3]}
+contrasts:
+  - {name: siteB_vs_siteA, factor: site, numerator: B, denominator: A}
+  - {name: siteC_vs_siteA, factor: site, numerator: C, denominator: A}
+  - {name: siteC_vs_siteB, factor: site, numerator: C, denominator: B}
+  - {name: PGD3_vs_PGD1, factor: pgd, numerator: PGD3, denominator: PGD1}
+min_group_size: 10

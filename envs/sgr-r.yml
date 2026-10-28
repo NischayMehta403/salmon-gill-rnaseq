@@ -17,5 +17,6 @@ dependencies:
   - r-yaml
   - r-optparse
   - r-data.table
+  - r-r.utils
   - r-jsonlite
   - r-testthat

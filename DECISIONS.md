@@ -83,3 +83,22 @@ This repository was produced by an AI assistant (Claude Code) working autonomous
 proposal and review (Proposal Summary, Round 1) ask that AI use be disclosed and that AI not
 replace primary data verification. Every generated document therefore carries a disclosure
 banner, and items that still need human checking are marked **[VERIFY]**.
+
+### D-008 · Read depth and Salmon mode (2026-10-28) · Active
+- **Benchmark** (run SRR15110210, GSE179972 d00_F1; 4 cores; `work/bench`, summarised in
+  `results/qc/benchmark_salmon_modes.tsv`):
+  - At full depth (23.7 M pairs, gzip intermediates), fastp took 529 s and Salmon took 845 s
+    (selective alignment with `--gcBias --seqBias`). Mapping was 90.4% and library type IU.
+  - On a 2 M-pair subset, against the full-depth gene counts (32,828 genes with at least
+    10 reads), log-CPM Pearson r was 0.9713 with bias models, 0.9714 without and 0.9596
+    for `--sketch`. Salmon took 191 s, 48 s and 15 s respectively.
+- **Decision:** quantify the **first 6 M spots** of each run, using Salmon selective
+  alignment **without** bias models and with **uncompressed** temporary FASTQ.
+- **Why:** bias models gave no gene-level gain at four times the cost. Selective alignment
+  separates salmonid ohnologues better than sketch mode. 6 M pairs keeps the ~150 planned
+  samples within about 8 h on 4 cores.
+- **Cost:** about 25% of the reads of a typical run are used, so power for low-count genes
+  is lower than in the original papers. Taking the first N spots is unbiased with respect to
+  transcript identity for FASTQ-submitted runs, but it can carry flowcell-tile effects on
+  quality. The depth sensitivity is checked by comparing 6 M with full depth for SRR15110210.
+  Runs larger than 5 GB are streamed from S3 (`fastq-dump -X`) instead of being downloaded.

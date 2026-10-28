@@ -1,0 +1,30 @@
+{
+ "pmcid": "PMC8049429",
+ "in_pmc_open_access": true,
+ "pmc_version": "PMC8049429.1",
+ "doi": "10.1093/g3journal/jkab072",
+ "pmid": 33710311,
+ "title": "Photoperiod-dependent developmental reprogramming of the transcriptional response to seawater entry in Atlantic salmon (Salmo salar)",
+ "citation": "G3 (Bethesda). 2021 Mar 12;11(4):jkab072. doi: 10.1093/g3journal/jkab072",
+ "license": "CC BY",
+ "text_md5_url": "s3://pmc-oa-opendata/PMC8049429.1/PMC8049429.1.txt?md5=5f011dbebe763e05d155b26a138c5251",
+ "accessions_in_text": [
+  "E-MTAB-8276"
+ ],
+ "accession_snippets": [
+  "d within the manuscript or its supporting information, and the full transcriptomics dataset is accessible in the ArrayExpress depository, with accession number E-MTAB-8276. Supplementary material available at https://doi.org/10.25387/g3.12017100. Acknowledgments We would like to extend our thanks the skilled employees at TARS,"
+ ],
+ "term_snippets": {
+  "Norway|Tromsø|Scotland|Canada|Newfoundland|Chile|Ireland|Tasmania": [
+   "amuel A M 3 Sandve Simen Rød 4 https://orcid.org/0000-0003-4884-8409 Hazlerigg David 1 1 Department of Arctic and Marine Biology, UiT -The Arctic University of Norway , Tromsø NO-9037, Norway 2 Department of Animal and Aquaculture Sciences, Norwegian University of Life Sciences , Ås NO-1432, Norway 3 School of Biological Sci",
+   "3 Sandve Simen Rød 4 https://orcid.org/0000-0003-4884-8409 Hazlerigg David 1 1 Department of Arctic and Marine Biology, UiT -The Arctic University of Norway , Tromsø NO-9037, Norway 2 Department of Animal and Aquaculture Sciences, Norwegian University of Life Sciences , Ås NO-1432, Norway 3 School of Biological Sciences, Un",
+   "Rød 4 https://orcid.org/0000-0003-4884-8409 Hazlerigg David 1 1 Department of Arctic and Marine Biology, UiT -The Arctic University of Norway , Tromsø NO-9037, Norway 2 Department of Animal and Aquaculture Sciences, Norwegian University of Life Sciences , Ås NO-1432, Norway 3 School of Biological Sciences, University of Aber",
+   "-The Arctic University of Norway , Tromsø NO-9037, Norway 2 Department of Animal and Aquaculture Sciences, Norwegian University of Life Sciences , Ås NO-1432, Norway 3 School of Biological Sciences, University of Aberdeen , Aberdeen AB24 2TZ, UK 4 Centre for Integrative Genetics, Department of Animal and Aquaculture Science",
+   "n , Aberdeen AB24 2TZ, UK 4 Centre for Integrative Genetics, Department of Animal and Aquaculture Sciences, Norwegian University of Life Sciences , Ås NO-1432, Norway Houston R D Editor Corresponding author: david.hazlerigg@uit.no Publication date: 2021 Apr Electronic publication date: 2021 Mar 12 Volume: 11 Issue: 4 Electro",
+   "/creativecommons.org/licenses/by/4.0/ Keywords: smoltification, smolting, osmoregulation, gills, Atlantic salmon, photoperiod, NFAT5, glucocorticoid Funding: Norway for funding 241016 Page count: 9 ============================== Abstract The developmental transition of juvenile salmon from a freshwater resident morph (",
+   "e group on day 68, P < 0.001. Briefly, juvenile Atlantic salmon (n = 225) of the Aquagene commercial strain were raised at the Aquaculture research station in Tromsø (69.867 N, 18.935E), a bespoke salmonid research facility drawing a natural freshwater supply from the Kårvikelva river (mean/Sd water parameters: pH 6.92/0.12",
+   "hat had been exposed to the 24 hours SWCs, blood was drained from the caudal vein into 2 ml lithium heparinized vacutainers (BD vacutainers®, Puls Norge, Moss, Norway), and held on ice. Blood samples were centrifuged at 6,000 × g for 10 minutes, and the plasma fraction collected. The plasma was kept frozen at −80°C until ana"
+  ]
+ },
+ "retrieved_utc": "2026-10-28T11:21:49Z"
+}

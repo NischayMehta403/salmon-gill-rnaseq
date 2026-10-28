@@ -1,0 +1,44 @@
+{
+ "pmcid": "PMC8526816",
+ "in_pmc_open_access": true,
+ "pmc_version": "PMC8526816.1",
+ "doi": "10.1038/s41598-021-99996-1",
+ "pmid": 34667245,
+ "title": "Investigation of the transcriptomic response in Atlantic salmon (Salmo salar) gill exposed to Paramoeba perurans during early onset of disease",
+ "citation": "Sci Rep. 2021 Oct 19;11:20682. doi: 10.1038/s41598-021-99996-1",
+ "license": "CC BY",
+ "text_md5_url": "s3://pmc-oa-opendata/PMC8526816.1/PMC8526816.1.txt?md5=bc9b896c68eb11ea0a0d85552d8da771",
+ "accessions_in_text": [
+  "GCF_000233375.1",
+  "GSE179972"
+ ],
+ "accession_snippets": [
+  ". Mapping RNA-seq reads to reference genome Information related to the number of reads and alignments to the Salmo salar reference genome ICSASG_v2 (GenBank: GCF_000233375.1)23 for the 6 fish from each of the 5 sampling time points (0, 4, 7, 14 and 16 dpi) is presented in Supplementary Table S1 online. The sequencing depth ranged f",
+  "ise the DEGs at individual time points (Fig. 2). Read mapping to the Atlantic salmon (Salmo salar) reference genome The Salmo salar genome ICSASG_v2 (GenBank:GCF_000233375.1)23 was used to map the reads (Supplementary Table S1 online). Mapping was implemented using HiSat2 (version 2.1.0)56 using default parameters and paired-end mo",
+  "ing this study are included in the results section, the Supplementary material section online and openly available from the NCBI Geo Database, Accession Number GSE179972. Competing interests The authors declare no competing interests. Publisher's note Springer Nature remains neutral with regard to jurisdictional claims in p"
+ ],
+ "term_snippets": {
+  "Tasmania|Australia|Ireland|Scotland|Shetland|Mull|Norway|Chile|Canada": [
+   "udent Louis 1 O’Connor Ian 1 Mirimin Luca 1 Carlsson Jens 2 MacCarthy Eugene 1 1 grid.418104.8 0000 0001 0414 8879 Galway Mayo Institute of Technology, Galway, Ireland 2 grid.7886.1 0000 0001 0768 2743 University College Dublin, Dublin 4, Ireland Electronic publication date: 2021 Oct 19 Publication date: 2021 Volume: 11 Elect",
+   "1 grid.418104.8 0000 0001 0414 8879 Galway Mayo Institute of Technology, Galway, Ireland 2 grid.7886.1 0000 0001 0768 2743 University College Dublin, Dublin 4, Ireland Electronic publication date: 2021 Oct 19 Publication date: 2021 Volume: 11 Electronic Location ID: 20682 Received 2021 Jan 6; Accepted 2021 Sep 23 Copyright: ©",
+   "4.0/ Keywords: Molecular biology, Transcriptomics, Infection Funding: http://dx.doi.org/10.13039/501100001584 Department of Agriculture, Food and the Marine, Ireland Grant award No. 15 S 745 Grant award No. 15 S 745 Grant award No. 15 S 745 Grant award No. 15 S 745 Grant award No. 15 S 745 Grant award No. 15 S 745 Grant awa",
+   "eba perurans. Among the parasitic conditions affecting gill health, AGD is the most significant in terms of prevalence and economic impact2. First described in Tasmania in 19851, AGD is now present in most Atlantic salmon producing countries2 and affects fish during the marine grow out cycle of production at sea temperatures r",
+   "biological replicates for RNA-seq29. Fish husbandry Atlantic salmon smolts (78.8 ± 20.6 g) were sourced from a local freshwater hatchery on the west coast of Ireland and transported to the Marine and Freshwater Research Center, at the Galway Mayo Institute of Technology. Fish are were distributed into 8 circular black 1 m−3",
+   "and culture Paramoeba perurans trophozoites were collected by gill swabbing from AGD infected Atlantic salmon on a commercial salmon farm on the west coast of Ireland. Amoebae were cultured on marine yeast agar plates (MYA; 0.01% malt, 0.01% yeast, 2% Bacto Agar), 16 °C overlaid with 7 ml sterile sea water51, and sub-culture",
+   "dictional claims in published maps and institutional affiliations. References 1. Munday BL Diseases of Salmonids: Proceedings of the Workshop on Diseases of Australian fish and shellfish 1986 Department of Agriculture and Rural Affairs 2. Oldham T Rodger H Nowak BF Incidence and distribution of amoebic gill disease (AGD)—An",
+   "c salmon farm utilising a real-time PCR assay for the detection of Neoparamoeba perurans Aquac. Environ. Interact. 2015 7 239 251 10.3354/aei00150 6. Taylor RS Muller WJ Cook MT Kube PD Elliott NG Gill observations in Atlantic salmon (Salmo salar, L.) during repeated amoebic gill disease (AGD) field exposure and survival c"
+  ],
+  "site [ABC]\\b|three (marine )?sites": [],
+  "n ?= ?\\d+|\\b\\d+ fish\\b": [
+   "mptoms of AGD were determined by macroscopic examination of the intact gills in euthanised fish and were scored according to Taylor et al.6. Prior to sampling, 3 fish were taken from each duplicate control and AGD-affected tanks, and all 6 fish placed in an anaesthetic bath. Naïve control fish (6) and experimental fish (6) w",
+   "n euthanised fish and were scored according to Taylor et al.6. Prior to sampling, 3 fish were taken from each duplicate control and AGD-affected tanks, and all 6 fish placed in an anaesthetic bath. Naïve control fish (6) and experimental fish (6) were sampled at each time point (0, 4, 7, 14 and 16 dpi) and all fish were gill",
+   "d at each time point (0, 4, 7, 14 and 16 dpi) and all fish were gill scored. No lesions were evident on the gills in AGD-affected groups at 4 and 7 dpi, with 3/6 fish at gill score 1 at 14 dpi. At 16 dpi, all six fish had a gill score of between 1 and 2. Detection of P. perurans DNA Gill tissue from six naïve control, and",
+   "ed. The qPCR was negative for the naïve control fish at all five sampling time points. The Ct values in the AGD-affected fish at 4 dpi were 34.6 ± 0.47, n = 5 (1 fish had a negative result with no P. perurans DNA detected), at 7 dpi was Ct 31.8 ± 2.7, n = 6, at 14 dpi the Ct was 28.8 + 1.5, and at 16 dpi the Ct was 29.4 + 1.",
+   "reference genome Information related to the number of reads and alignments to the Salmo salar reference genome ICSASG_v2 (GenBank: GCF_000233375.1)23 for the 6 fish from each of the 5 sampling time points (0, 4, 7, 14 and 16 dpi) is presented in Supplementary Table S1 online. The sequencing depth ranged from 21.7 to 35.4 M",
+   "onships between all samples, as well as samples by time point (Supplementary Fig. S1 online). The similarity between samples from thirty-six RNA-seq libraries (6 fish × 6 groups, including 2 groups from T0) was analysed. Only one of the control libraries (T0_GCRL) was used in the pairwise comparisons. The variation in the PC",
+   "olled, so this finding was not unexpected and highlights the importance of using individual instead of pooled samples for fish studies, and having a minimum of 6 fish per group for RNA-seq AGD studies29. For this study, the same gill (gill 2) was taken from each fish with no pre-selection for the presence or absence of mucoi",
+   "immune evasion strategy. Methods Study design This early stage AGD study was designed to compare the transcriptomic profile from individual gill tissue from 6 fish at 4 time points (4, 7, 14 and 16 dpi) to 6 uninfected control fish (0 dpi). As the 0 dpi time point was critical, it was decided to include two groups of 6 co"
+  ]
+ },
+ "retrieved_utc": "2026-10-28T11:13:37Z"
+}

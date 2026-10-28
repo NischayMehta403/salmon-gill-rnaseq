@@ -1,0 +1,12 @@
+run	paper_library	group	fish	paired_end_reads_M	match_rule	source
+SRR13711418	C_GILL_F1	naive	F1	84.79	read pairs equal at 0.01 M	PMC8202022 Supplementary Table 1
+SRR13711419	C_GILL_F2	naive	F2	83.39	read pairs equal at 0.01 M	PMC8202022 Supplementary Table 1
+SRR13711420	C_GILL_F3	naive	F3	87.46	read pairs equal at 0.01 M	PMC8202022 Supplementary Table 1
+SRR13711421	C_GILL_F4	naive	F4	84.78	read pairs equal at 0.01 M	PMC8202022 Supplementary Table 1
+SRR13711422	INF_D_GILL_F5	distal	F5	74.66	read pairs equal at 0.01 M	PMC8202022 Supplementary Table 1
+SRR13711423	INF_D_GILL_F6	distal	F6	88.96	read pairs equal at 0.01 M	PMC8202022 Supplementary Table 1
+SRR13711424	INF_D_GILL_F7	distal	F7	73.7	read pairs equal at 0.01 M	PMC8202022 Supplementary Table 1
+SRR13711425	INF_D_GILL_F8	distal	F8	82.76	read pairs equal at 0.01 M	PMC8202022 Supplementary Table 1
+SRR13711426	INF_LES_F5	lesion	F5	415.45	read pairs equal at 0.01 M	PMC8202022 Supplementary Table 1
+SRR13711427	INF_LES_F6	lesion	F6	306.78	read pairs equal at 0.01 M	PMC8202022 Supplementary Table 1
+SRR13711395	INF_LES_F8	lesion	F8	364.05	read pairs equal at 0.01 M	PMC8202022 Supplementary Table 1

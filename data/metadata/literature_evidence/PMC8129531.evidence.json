@@ -1,0 +1,32 @@
+{
+ "pmcid": "PMC8129531",
+ "in_pmc_open_access": true,
+ "pmc_version": "PMC8129531.1",
+ "doi": "10.3389/fimmu.2021.669889",
+ "pmid": 34017342,
+ "title": "Immunologic Profiling of the Atlantic Salmon Gill by Single Nuclei Transcriptomics",
+ "citation": "Front Immunol. 2021 May 4;12:669889. doi: 10.3389/fimmu.2021.669889",
+ "license": "CC BY",
+ "text_md5_url": "s3://pmc-oa-opendata/PMC8129531.1/PMC8129531.1.txt?md5=4f463864b1769de7c5a605d914349f51",
+ "accessions_in_text": [
+  "GSE166686",
+  "PRJEB34224"
+ ],
+ "accession_snippets": [
+  "heatmap. An exact test was performed to identify differential expressed genes between T3 and T4. RNAseq data is available from the European nucleotide archive (PRJEB34224). Single Nuclei RNAseq Analysis Our choice of single nuclei RNAseq (snRNAseq) rather than single cell RNAseq (scRNAseq) allowed us to use frozen samples. The",
+  "form an integrated analysis using all snRNAseq data (37), further details in results and discussion. Raw and processed data is available from GEO data archive (GSE166686). Gene Ontology Analysis Human orthologs to Atlantic salmon genes were identified by generating protein sequence homology based orthogroups using the Orthofi"
+ ],
+ "term_snippets": {
+  "Norway|Tromsø|Scotland|Canada|Newfoundland|Chile|Ireland|Tasmania": [
+   "on Andrew S. I. 6 Hazlerigg David G. 1 1 Arctic seasonal timekeeping initiative (ASTI), Department of Arctic and Marine Biology, UiT – The Arctic University of Norway , Tromsø , Norway 2 Unit of Animal Genomics, GIGA Institute, University of Liège , Liège , Belgium 3 Department of Pathology and Immunology, Faculty of Medicin",
+   "S. I. 6 Hazlerigg David G. 1 1 Arctic seasonal timekeeping initiative (ASTI), Department of Arctic and Marine Biology, UiT – The Arctic University of Norway , Tromsø , Norway 2 Unit of Animal Genomics, GIGA Institute, University of Liège , Liège , Belgium 3 Department of Pathology and Immunology, Faculty of Medicine, Univer",
+   "Hazlerigg David G. 1 1 Arctic seasonal timekeeping initiative (ASTI), Department of Arctic and Marine Biology, UiT – The Arctic University of Norway , Tromsø , Norway 2 Unit of Animal Genomics, GIGA Institute, University of Liège , Liège , Belgium 3 Department of Pathology and Immunology, Faculty of Medicine, University of G",
+   "Genetics (CIGENE), Department of Animal and Aquacultural Sciences (IHA), Faculty of Life Sciences (BIOVIT), Norwegian University of Life Sciences (NMBU) , Ås , Norway 5 Institute of Biological and Environmental Sciences, University of Aberdeen , Aberdeen , United Kingdom 6 Division of Diabetes, Endocrinology & Gastroenterolo",
+   "and Research, Netherlands Reviewed by: Pierre Boudinot, Institut National de la Recherche Agronomique (INRA), France; Javier Santander, Memorial University of Newfoundland, Canada; Chris K. C. Wong, Hong Kong Baptist University, Hong Kong *Correspondence: Alexander C. West, alexander.west@uit.noThis article was submitted to Comp",
+   "Netherlands Reviewed by: Pierre Boudinot, Institut National de la Recherche Agronomique (INRA), France; Javier Santander, Memorial University of Newfoundland, Canada; Chris K. C. Wong, Hong Kong Baptist University, Hong Kong *Correspondence: Alexander C. West, alexander.west@uit.noThis article was submitted to Comparative",
+   "face) at ambient temperature (~10°C). Juvenile salmon were housed in 500 L circular tanks and fed continuously with pelleted salmon feed (Skretting, Stavanger, Norway). At seven months of age parr (mean weight 49.5g) were sampled for T1 (experiment start). Two days later remaining parr were equally distributed between two 10",
+   "ndexes. Single-end 100bp sequencing of sample libraries was carried out on an Illumina HiSeq 2500 at the Norwegian Sequencing Center (University of Oslo, Oslo, Norway). Cutadapt (30) was used to remove sequencing adapters, trim low quality bases, and remove short sequencing reads using the parameters -q 20 -O 8—minimum-lengt"
+  ]
+ },
+ "retrieved_utc": "2026-10-28T11:21:50Z"
+}

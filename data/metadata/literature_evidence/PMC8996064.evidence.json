@@ -1,0 +1,30 @@
+{
+ "pmcid": "PMC8996064",
+ "in_pmc_open_access": true,
+ "pmc_version": "PMC8996064.1",
+ "doi": "10.3389/fimmu.2022.806484",
+ "pmid": 35418993,
+ "title": "Gill and Liver Transcript Expression Changes Associated With Gill Damage in Atlantic Salmon (Salmo salar)",
+ "citation": "Front Immunol. 2022 Mar 28;13:806484. doi: 10.3389/fimmu.2022.806484",
+ "license": "CC BY",
+ "text_md5_url": "s3://pmc-oa-opendata/PMC8996064.1/PMC8996064.1.txt?md5=c28a14f40e2c51d06417085dd48e2fa5",
+ "accessions_in_text": [
+  "GSE186728"
+ ],
+ "accession_snippets": [
+  "study can be found in online repositories. The names of the repository/repositories and accession number(s) can be found at: https://www.ncbi.nlm.nih.gov/geo/, GSE186728. Ethics Statement The animal study was reviewed and approved by internal and external committee following the Canadian Council on Animal Care. Author Contri"
+ ],
+ "term_snippets": {
+  "Norway|Tromsø|Scotland|Canada|Newfoundland|Chile|Ireland|Tasmania": [
+   "Umasuthan Navaneethaiyer 1 † Milligan Barry 2 † Taylor Richard G. 3 Balder Rachel 3 Rise Matthew L. 1 * 1 Department of Ocean Sciences, Memorial University of Newfoundland , St. John’s, NL , Canada 2 Cermaq Canada , Campbell River, BC , Canada 3 Cargill Animal Nutrition and Health , Elk River, MN , United States Edited by: Hiroak",
+   "lligan Barry 2 † Taylor Richard G. 3 Balder Rachel 3 Rise Matthew L. 1 * 1 Department of Ocean Sciences, Memorial University of Newfoundland , St. John’s, NL , Canada 2 Cermaq Canada , Campbell River, BC , Canada 3 Cargill Animal Nutrition and Health , Elk River, MN , United States Edited by: Hiroaki Suetake, Fukui Prefectur",
+   "Taylor Richard G. 3 Balder Rachel 3 Rise Matthew L. 1 * 1 Department of Ocean Sciences, Memorial University of Newfoundland , St. John’s, NL , Canada 2 Cermaq Canada , Campbell River, BC , Canada 3 Cargill Animal Nutrition and Health , Elk River, MN , United States Edited by: Hiroaki Suetake, Fukui Prefectural University, J",
+   "chel 3 Rise Matthew L. 1 * 1 Department of Ocean Sciences, Memorial University of Newfoundland , St. John’s, NL , Canada 2 Cermaq Canada , Campbell River, BC , Canada 3 Cargill Animal Nutrition and Health , Elk River, MN , United States Edited by: Hiroaki Suetake, Fukui Prefectural University, Japan Reviewed by: Jaime Eugen",
+   "lth , Elk River, MN , United States Edited by: Hiroaki Suetake, Fukui Prefectural University, Japan Reviewed by: Jaime Eugenio Figueroa, Austral University of Chile, Chile; Carlo C. Lazado, Norwegian Institute of Food, Fisheries and Aquaculture Research (Nofima), Norway *Correspondence: Mohamed Emam, melsayedemam@mun.ca;",
+   "lk River, MN , United States Edited by: Hiroaki Suetake, Fukui Prefectural University, Japan Reviewed by: Jaime Eugenio Figueroa, Austral University of Chile, Chile; Carlo C. Lazado, Norwegian Institute of Food, Fisheries and Aquaculture Research (Nofima), Norway *Correspondence: Mohamed Emam, melsayedemam@mun.ca; Matthew",
+   "ewed by: Jaime Eugenio Figueroa, Austral University of Chile, Chile; Carlo C. Lazado, Norwegian Institute of Food, Fisheries and Aquaculture Research (Nofima), Norway *Correspondence: Mohamed Emam, melsayedemam@mun.ca; Matthew L. Rise, mrise@mun.ca This article was submitted to Comparative Immunology, a section of the journ",
+   "This article was submitted to Comparative Immunology, a section of the journal Frontiers in Immunology †Present address: Navaneethaiyer Umasuthan, AquaBounty Canada, Inc., Souris, PEI, Canada; Barry Milligan, Manager Animal Care Services, Vancouver Island University, Nanaimo, BC, Canada Electronic publication date: 2022 M"
+  ]
+ },
+ "retrieved_utc": "2026-10-28T11:21:51Z"
+}

@@ -1,0 +1,41 @@
+{
+ "pmcid": "PMC8202022",
+ "in_pmc_open_access": true,
+ "pmc_version": "PMC8202022.1",
+ "doi": "10.3389/fimmu.2021.672700",
+ "pmid": 34135900,
+ "title": "Host-Parasite Interaction of Atlantic salmon (Salmo salar) and the Ectoparasite Neoparamoeba perurans in Amoebic Gill Disease",
+ "citation": "Front Immunol. 2021 May 31;12:672700. doi: 10.3389/fimmu.2021.672700",
+ "license": "CC BY",
+ "text_md5_url": "s3://pmc-oa-opendata/PMC8202022.1/PMC8202022.1.txt?md5=66e469c21c95b673d9071123ad8fe146",
+ "accessions_in_text": [
+  "GSE166760"
+ ],
+ "accession_snippets": [
+  "ment The original contributions presented in the study are publicly available. This data can be found here: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE166760. Ethics Statement The animal study was reviewed and approved by Commonwealth Scientific and Industrial Research Organisation Queensland Animal Ethics Committ"
+ ],
+ "term_snippets": {
+  "Tasmania|Australia|Ireland|Scotland|Shetland|Mull|Norway|Chile|Canada": [
+   "ht Natasha A. 1 * Mohamed Amin R. 1 † Slinger Joel 2 Lima Paula C. 1 Wynne James W. 3 1 Livestock and Aquaculture, CSIRO Agriculture and Food , St Lucia, QLD , Australia 2 Livestock and Aquaculture, CSIRO Agriculture and Food , Woorim, QLD , Australia 3 Livestock and Aquaculture, CSIRO Agriculture and Food , Hobart, TAS , Austr",
+   ". 3 1 Livestock and Aquaculture, CSIRO Agriculture and Food , St Lucia, QLD , Australia 2 Livestock and Aquaculture, CSIRO Agriculture and Food , Woorim, QLD , Australia 3 Livestock and Aquaculture, CSIRO Agriculture and Food , Hobart, TAS , Australia Edited by: Samuel A. M. Martin, University of Aberdeen, United Kingdom Revie",
+   "ralia 2 Livestock and Aquaculture, CSIRO Agriculture and Food , Woorim, QLD , Australia 3 Livestock and Aquaculture, CSIRO Agriculture and Food , Hobart, TAS , Australia Edited by: Samuel A. M. Martin, University of Aberdeen, United Kingdom Reviewed by: Diego Robledo, University of Edinburgh, United Kingdom; Maria K. Dahle, No",
+   "versity of Aberdeen, United Kingdom Reviewed by: Diego Robledo, University of Edinburgh, United Kingdom; Maria K. Dahle, Norwegian Veterinary Institute (NVI), Norway *Correspondence: Natasha A. Botwright, Natasha.Botwright@csiro.au †Present address: Amin R. Mohamed, Zoology Department, Faculty of Science, Benha University,",
+   "c gill disease (AGD) remains a serious parasitic infection of farmed salmonids globally (1) and has been estimated to increase the cost of production by 20% in Tasmania (2–4). The disease is caused by the marine protozoan parasite Neoparamoeba perurans, which, upon attachment to the mucosal surface of the gill, causes a highly",
+   "lection All animal procedures were approved by the CSIRO Queensland Animal Ethics Committee (project 2017-35, 2018‐09 and 2017-36) under the guidelines of the Australian Code for the Care and Use of Animals for Scientific Purposes (31). Seawater was sourced via offshore spear pumps, filtered (~40 µm), ozonated (100 g O3/h) and",
+   "1). Seawater was sourced via offshore spear pumps, filtered (~40 µm), ozonated (100 g O3/h) and ultraviolet treated (80 mJ/cm2) before entering the laboratory. Tasmanian Atlantic salmon were originally imported from the River Philip, Canada in the 1960’s. The all-female Atlantic salmon fry for this project were transported fro",
+   "ated (100 g O3/h) and ultraviolet treated (80 mJ/cm2) before entering the laboratory. Tasmanian Atlantic salmon were originally imported from the River Philip, Canada in the 1960’s. The all-female Atlantic salmon fry for this project were transported from a commercial Tasmanian hatchery to the Bribie Island Research Centre,"
+  ],
+  "site [ABC]\\b|three (marine )?sites": [],
+  "n ?= ?\\d+|\\b\\d+ fish\\b": [
+   "al diet (Nutra, Skretting P/L, Cambridge, Australia). At seven days a subset of 50 animals were transferred to a 1000 L tank to remain naïve to AGD. The other 507 fish in the cohort were subject to an AGD challenge trial (32, 33) by exposure to wild-type gill associated trophozoites of N. perurans. Wild-type (as opposed to la",
+   "s were resuspended in a final volume of 10 mL of sterile seawater. The total amoeba in 1 L of seawater was enumerated by averaging repeated trophozoite counts (n = 10) on a hemocytometer (33). To induce AGD in experimental fish for this study, the water flow was stopped, and the water volume halved, before introducing a volu",
+   "g rate of 90%. NCBI taxonomy together with a blastx search against the non-redundant NCBI database was then used to classify the longest isoform for each gene (n = 56,657) into categories. A total of 35,306 contigs remained after classification, of which 77%, 2.4%, 0.6% and 20% of contigs contributed to host, N. perurans (an",
+   "to host-parasite interaction. This is a common issue encountered when working with non-model organisms. The low coverage of N. perurans and endosymbiont genes (n = 833) suggests that the 10% of N. perurans data recovered from the gill lesion was insufficient for a complete transcriptome to be assembled. Therefore, a second de",
+   "by shape and size depending on the number of connections. In the AGD disease state, the genes with the most connections (networks) were identified in the gill (n = 978; 53%) with networks from the head kidney (n = 406; 22%) and spleen (n=450; 25%) contributing equally to the overall host response to AGD. The top four genes ba",
+   "ctions. In the AGD disease state, the genes with the most connections (networks) were identified in the gill (n = 978; 53%) with networks from the head kidney (n = 406; 22%) and spleen (n=450; 25%) contributing equally to the overall host response to AGD. The top four genes based on the number of connections in the gene netwo",
+   "state, the genes with the most connections (networks) were identified in the gill (n = 978; 53%) with networks from the head kidney (n = 406; 22%) and spleen (n=450; 25%) contributing equally to the overall host response to AGD. The top four genes based on the number of connections in the gene network in AGD-affected fish",
+   "equally to the overall host response to AGD. The top four genes based on the number of connections in the gene network in AGD-affected fish were from the gill (n = 3) and head kidney (n = 1) and included aurora kinase B-like, zinc finger protein OZF-like, zinc finger protein 70-like and protein NDNF-like, respectively. Key"
+  ]
+ },
+ "retrieved_utc": "2026-10-28T11:13:36Z"
+}

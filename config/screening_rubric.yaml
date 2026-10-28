@@ -1,0 +1,110 @@
+# Dataset screening rubric (version 1.0, 2026-10-28).
+# Implemented in src/sgr/screening.py and tested in tests/test_screening.py.
+# Gates are pass/fail. Scored criteria give integer points; the total is reported alongside
+# its components and is never used on its own to include a dataset. Inclusion decisions
+# follow the comparability-class rules at the end of this file.
+
+version: "1.0"
+
+gates:
+  G1_species:
+    description: All runs are Salmo salar according to the SRA record.
+  G2_gill:
+    description: At least one sample whose tissue-type field records gill or a gill-derived sample.
+  G3_bulk_short_read:
+    description: Bulk short-read RNA-seq. Single-nucleus/single-cell and long-read (PacBio/ONT)
+      data fail this gate for quantitative pooling; they are kept as qualitative references.
+  G4_min_gill_samples:
+    description: At least 6 gill BioSamples, enough for two groups of n >= 3.
+    threshold: 6
+  G5_raw_reads_public:
+    description: Every gill run is public in SRA and mirrored on the AWS open-data bucket.
+  G6_sample_resolution:
+    description: Runs can be attributed to individual biological samples, i.e. one BioSample
+      per fish or per tissue sample, or a published table that maps runs to samples.
+
+criteria:
+  C01_sample_type_clarity:
+    description: How precisely the gill sample is described.
+    levels:
+      0: not stated
+      1: '"gill" only'
+      2: specific (whole arch, filament, biopsy, lesion, nuclei)
+  C02_geographic_clarity:
+    description: Strength of the geographic attribution of the fish and their environment.
+      A submitter's institution or sequencing centre is NOT evidence of origin.
+    levels:
+      0: none
+      1: country inferred only from a repository geo field (geo_loc_name)
+      2: country of rearing or sampling stated in the primary publication
+      3: named site(s) or region(s) stated in the primary publication or repository record
+  C03_condition_clarity:
+    description: Biological condition/treatment of every sample is recoverable.
+    levels:
+      0: not recoverable
+      1: partial
+      2: complete
+  C04_stage_clarity:
+    description: Developmental stage (parr, smolt, post-smolt, adult) is stated.
+    levels:
+      0: not stated
+      1: stated for the study as a whole
+      2: stated per sample
+  C05_sample_size:
+    description: Number of gill BioSamples.
+    levels:
+      0: "< 6"
+      1: 6-11
+      2: 12-23
+      3: ">= 24"
+  C06_replication:
+    description: Smallest biological-replicate group in the main design.
+    levels:
+      0: "< 3"
+      1: 3-4
+      2: ">= 5"
+  C07_sequencing_clarity:
+    description: Layout, read length and library selection are all recorded.
+    levels:
+      0: missing
+      1: partial
+      2: complete
+  C08_publication:
+    description: Publication linked to the dataset (evidence levels as in DECISIONS.md D-006).
+    levels:
+      0: none identified
+      1: identified, accession not confirmed in full text
+      2: accession confirmed in the publication's full text, or an exact sample-level match
+  C09_metadata_completeness:
+    description: Share of the design factors (condition, time, stage, site) recoverable per sample.
+    levels:
+      0: "< 50%"
+      1: 50-99%
+      2: 100%
+  C10_compatibility:
+    description: Technical compatibility with the other bulk gill datasets (poly(A)/cDNA,
+      Illumina, read length >= 50 bp).
+    levels:
+      0: incompatible
+      1: compatible with caveats (single-end, < 75 bp, or 3' tag)
+      2: compatible
+  C11_location_contrast:
+    description: The design contains a within-study contrast between locations, rearing
+      environments or fish origins (the closest available proxy for a regional effect).
+    levels:
+      0: none
+      1: contrast exists but is anonymised/unnamed, or is a rearing-system or farmed-vs-wild contrast
+      2: contrast between named geographic locations
+
+comparability_classes:
+  # Evaluated in this order; the first rule that applies decides the class.
+  X_excluded:
+    rule: G1 or G2 fails, or G5 fails (raw data unavailable).
+  C3_qualitative:
+    rule: G3, G4 or G6 fails, or C03 = 0 (conditions not recoverable). Usable only for
+      qualitative, pathway-level synthesis or as a reference.
+  C1_within_study_location:
+    rule: All gates pass, C03 >= 1 and C11 >= 1. A location/environment/origin effect can be
+      estimated within one study (still confounded with whatever co-varies with site).
+  C2_within_study_de:
+    rule: All gates pass and C03 >= 1. Suitable for within-study differential expression.

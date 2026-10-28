@@ -1,0 +1,42 @@
+# Pipeline configuration. Paths are relative to the project root
+# (research/salmon-gill-rnaseq), which is the Snakemake working directory.
+
+work_dir: work            # large, regenerable files (git-ignored)
+results_dir: results      # small, committed outputs
+
+# Optional bin directories of the four environments (envs/*.yml). Leave empty to use
+# tools on PATH, or run `snakemake --use-conda` to let Snakemake build the environments.
+bin:
+  py: ""
+  bio: ""
+  r: ""
+  gs: ""
+
+threads: 4
+download_connections: 8
+# Runs larger than this are streamed from the S3 mirror with fastq-dump instead of being
+# downloaded in full (disk-space guard for the cloud session; ~21 GB free).
+stream_threshold_mb: 5000
+
+reference:
+  # Route used in the cloud session: extract S. salar (taxid 8030) RefSeq transcripts from
+  # the NCBI BLAST open-data bucket (DECISIONS.md D-004). Pin the snapshot for reproducibility.
+  blastdb_snapshot: "2026-10-22-01-05-01"
+  taxid: 8030
+  human_taxid: 9606
+  salmon_k: 31
+
+reads:
+  # First N spots of each run are quantified (0 = all). See DECISIONS.md D-008 and the
+  # depth-sensitivity analysis in results/qc/subsampling_sensitivity/.
+  max_spots: 6000000
+
+salmon_extra: ""   # bias models off: no gene-level gain in the benchmark, 4x runtime (D-008)
+
+analyses:
+  - config/analyses/E-MTAB-8855.yaml
+  - config/analyses/GSE179972.yaml
+  - config/analyses/GSE166760.yaml
+  - config/analyses/PRJNA852873.yaml
+  - config/analyses/PRJNA816922.yaml
+  - config/analyses/PRJNA1244153.yaml

@@ -1,0 +1,12 @@
+sample_id	run	biosample	layout	read_length	spots	mbytes	paper_library	group	fish	label_source
+C_GILL_F1	SRR13711418	SAMN17917196	PAIRED	300.0	84789547	7894.0	C_GILL_F1	naive	F1	Botwright et al. 2021 Supplementary Table 1, read-count match
+C_GILL_F2	SRR13711419	SAMN17917195	PAIRED	300.0	83386632	7745.0	C_GILL_F2	naive	F2	Botwright et al. 2021 Supplementary Table 1, read-count match
+C_GILL_F3	SRR13711420	SAMN17917194	PAIRED	300.0	87461662	8245.0	C_GILL_F3	naive	F3	Botwright et al. 2021 Supplementary Table 1, read-count match
+C_GILL_F4	SRR13711421	SAMN17917193	PAIRED	300.0	84778552	7884.0	C_GILL_F4	naive	F4	Botwright et al. 2021 Supplementary Table 1, read-count match
+INF_D_GILL_F5	SRR13711422	SAMN17917192	PAIRED	300.0	74661989	6962.0	INF_D_GILL_F5	distal	F5	Botwright et al. 2021 Supplementary Table 1, read-count match
+INF_D_GILL_F6	SRR13711423	SAMN17917191	PAIRED	300.0	88955402	8208.0	INF_D_GILL_F6	distal	F6	Botwright et al. 2021 Supplementary Table 1, read-count match
+INF_D_GILL_F7	SRR13711424	SAMN17917190	PAIRED	300.0	73701517	6796.0	INF_D_GILL_F7	distal	F7	Botwright et al. 2021 Supplementary Table 1, read-count match
+INF_D_GILL_F8	SRR13711425	SAMN17917189	PAIRED	300.0	82761787	7754.0	INF_D_GILL_F8	distal	F8	Botwright et al. 2021 Supplementary Table 1, read-count match
+INF_LES_F5	SRR13711426	SAMN17917188	PAIRED	300.0	415453197	38906.0	INF_LES_F5	lesion	F5	Botwright et al. 2021 Supplementary Table 1, read-count match
+INF_LES_F6	SRR13711427	SAMN17917187	PAIRED	300.0	306776283	28554.0	INF_LES_F6	lesion	F6	Botwright et al. 2021 Supplementary Table 1, read-count match
+INF_LES_F8	SRR13711395	SAMN17917186	PAIRED	300.0	364050852	34127.0	INF_LES_F8	lesion	F8	Botwright et al. 2021 Supplementary Table 1, read-count match

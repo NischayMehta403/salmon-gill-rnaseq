@@ -1,0 +1,31 @@
+{
+ "pmcid": "PMC7141700",
+ "in_pmc_open_access": true,
+ "pmc_version": "PMC7141700.1",
+ "doi": "10.1371/journal.pone.0227496",
+ "pmid": 32267864,
+ "title": "RNA profiling identifies novel, photoperiod-history dependent markers associated with enhanced saltwater performance in juvenile Atlantic salmon",
+ "citation": "PLoS One. 2020 Apr 8;15(4):e0227496. doi: 10.1371/journal.pone.0227496",
+ "license": "CC BY",
+ "text_md5_url": "s3://pmc-oa-opendata/PMC7141700.1/PMC7141700.1.txt?md5=7f95e79b08ac4822bf47725cee029a01",
+ "accessions_in_text": [
+  "E-MTAB-8276"
+ ],
+ "accession_snippets": [
+  "hin the manuscript and its Supporting Information, further the full transcriptomics dataset is accessible in the ArrayExpress depository, with accession number E-MTAB-8276. Data Availability All relevant data can be found within the manuscript and its Supporting Information, further the full transcriptomics dataset is accessibl",
+  "hin the manuscript and its Supporting Information, further the full transcriptomics dataset is accessible in the ArrayExpress depository, with accession number E-MTAB-8276. ============================== Atlantic salmon migrate to sea following completion of a developmental process known as smolting, which establishes a seawat"
+ ],
+ "term_snippets": {
+  "Norway|Tromsø|Scotland|Canada|Newfoundland|Chile|Ireland|Tasmania": [
+   "isition Investigation Methodology Resources Supervision Writing – review & editing 1 * 1 Department of Arctic and Marine Biology, UiT -The Arctic University of Norway, Tromsø, Norway 2 Department of Animal and Aquaculture Sciences, Norwegian University of Life Sciences, Ås, Norway 3 Centre for Integrative Genetics, Departmen",
+   "Investigation Methodology Resources Supervision Writing – review & editing 1 * 1 Department of Arctic and Marine Biology, UiT -The Arctic University of Norway, Tromsø, Norway 2 Department of Animal and Aquaculture Sciences, Norwegian University of Life Sciences, Ås, Norway 3 Centre for Integrative Genetics, Department of Ani",
+   "ation Methodology Resources Supervision Writing – review & editing 1 * 1 Department of Arctic and Marine Biology, UiT -The Arctic University of Norway, Tromsø, Norway 2 Department of Animal and Aquaculture Sciences, Norwegian University of Life Sciences, Ås, Norway 3 Centre for Integrative Genetics, Department of Animal and",
+   "arine Biology, UiT -The Arctic University of Norway, Tromsø, Norway 2 Department of Animal and Aquaculture Sciences, Norwegian University of Life Sciences, Ås, Norway 3 Centre for Integrative Genetics, Department of Animal and Aquaculture Sciences, Norwegian University of Life Sciences, Ås, Norway Chen Tzong-Yueh Editor Nati",
+   "rsity of Life Sciences, Ås, Norway 3 Centre for Integrative Genetics, Department of Animal and Aquaculture Sciences, Norwegian University of Life Sciences, Ås, Norway Chen Tzong-Yueh Editor National Cheng Kung University, TAIWAN Competing Interests: The authors would like to declare that they are in the process of filing pat",
+   "EP application number 20162777.5. This does not alter our adherence to PLOS ONE policies on sharing data and materials. ¤ Current address: Horgvegen, Ranheim, Norway * E-mail: david.hazlerigg@uit.no Electronic publication date: 2020 Apr 8 Publication date: 2020 Volume: 15 Issue: 4 Electronic Location ID: e0227496 Received",
+   "SW growth performance. Materials and methods Animal welfare statement The experiments were conducted as part of the continuously ongoing smolt production at Tromsø Aquaculture Research Station, approved by the Norwegian Animal Research Authority (NARA) for hold of, and experiments on salmonids, fresh- and salt-water fish",
+   "zed animal husbandry, and no compromised welfare is expected. Fish Atlantic salmon (Salmo salar, Linnaeus, 1758, of the Aquagene commercial stain, Trondheim, Norway) were used for both experiments, and were raised from hatching in FW, on continuous light (LL, > 200 lux at water surface) at 10°C (Experiment 1) and 4°C (Expe"
+  ]
+ },
+ "retrieved_utc": "2026-10-28T11:21:49Z"
+}
