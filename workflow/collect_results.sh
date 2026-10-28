@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Post-processing after workflow/run_staged.sh (and optionally run_sensitivity.sh):
 # orthology table copy, cross-study synthesis, replication checks, dataset summary, depth
-# check, per-dataset reports and results figures. Every step reads committed results or work/ outputs only.
+# check, per-dataset reports and results figures. Every step reads committed results or
+# work/ outputs only.
 #
 # Usage: PY=/path/to/envs/sgr-py/bin/python workflow/collect_results.sh
 set -euo pipefail
