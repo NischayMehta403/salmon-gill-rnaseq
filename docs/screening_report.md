@@ -174,6 +174,16 @@ similar biological questions in different regions:
 These were left out only for compute reasons. Section 6 of `docs/compute_requirements.md`
 lists what they would cost.
 
+**Found after screening, during reprocessing.** Two properties of the selected datasets
+could not be seen from the metadata:
+- Four GSE179972 runs labelled 7 dpi gill have a liver expression profile. They are excluded,
+  so 184 of the 188 reprocessed samples are analysed (D-013).
+- PRJNA816922 is a 3'-end library and is counted without a length offset (D-015).
+
+Neither changes a screening class. Both checks (`src/sgr/tissue_check.py`,
+`src/sgr/position_bias.py`) are cheap, and should be run on any dataset before it is
+analysed.
+
 ## 5. Limitations of the screening
 
 - **Single snapshot.** Projects released after 2026-10-27, or not yet mirrored, are missed.
