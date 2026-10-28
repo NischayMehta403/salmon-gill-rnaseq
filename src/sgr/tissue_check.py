@@ -7,6 +7,9 @@ ionocyte transporters (gill). A run is flagged when the liver panel exceeds
 including runs an analysis spec excludes, so the evidence for an exclusion stays on record
 (DECISIONS.md D-013).
 
+The share of reads assigned to rRNA transcripts is reported too, but is not a flag. rRNA
+genes are dropped before DE, so a high share lowers the effective depth.
+
 Usage: python -m sgr.tissue_check --sample-sheet data/curated/sample_sheets/GSE179972.tsv
          --salmon-root work/salmon --out results/qc/GSE179972/tissue_identity.tsv
 """
@@ -46,15 +49,17 @@ def score(gene_tpm: pd.DataFrame, genes: dict[str, list[str]], flag_liver_tpm: f
     return d.round({"liver_panel_tpm": 1, "gill_panel_tpm": 1, "log2_liver_to_gill": 2, "top_gene_tpm": 1})
 
 
-def gene_tpm_from_salmon(salmon_root: Path, runs: list[str], t2g: pd.DataFrame) -> pd.DataFrame:
-    tx = t2g.set_index("transcript_id")["gene_id"]
-    cols = {}
+def gene_tpm_from_salmon(salmon_root: Path, runs: list[str], t2g: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series]:
+    """Gene-level TPM (genes x runs) and each run's share of reads assigned to rRNA."""
+    tx = t2g.set_index("transcript_id")
+    cols, rrna = {}, {}
     for r in runs:
-        q = pd.read_csv(salmon_root / r / "quant.sf", sep="\t", usecols=["Name", "TPM"]).set_index("Name").TPM
+        q = pd.read_csv(salmon_root / r / "quant.sf", sep="\t", usecols=["Name", "TPM", "NumReads"]).set_index("Name")
         if not q.index.isin(tx.index).all():
             raise ValueError(f"{r}: transcripts missing from tx2gene")
-        cols[r] = q.groupby(tx.reindex(q.index).values).sum()
-    return pd.DataFrame(cols).fillna(0)
+        cols[r] = q.TPM.groupby(tx.gene_id.reindex(q.index).values).sum()
+        rrna[r] = q.NumReads[tx.molecule.reindex(q.index).eq("rRNA").to_numpy()].sum() / q.NumReads.sum()
+    return pd.DataFrame(cols).fillna(0), pd.Series(rrna, name="rrna_read_share")
 
 
 def main(argv=None) -> int:
@@ -66,10 +71,11 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, required=True)
     args = ap.parse_args(argv)
     cfg = yaml.safe_load(open(args.markers))
-    t2g = pd.read_csv(args.tx2gene, sep="\t", usecols=["transcript_id", "gene_id", "product"])
+    t2g = pd.read_csv(args.tx2gene, sep="\t", usecols=["transcript_id", "gene_id", "product", "molecule"])
     sheet = pd.read_csv(args.sample_sheet, sep="\t", dtype=str)
-    tpm = gene_tpm_from_salmon(args.salmon_root, list(sheet.run), t2g)
+    tpm, rrna = gene_tpm_from_salmon(args.salmon_root, list(sheet.run), t2g)
     d = score(tpm, panel_genes(t2g, cfg["panels"]), float(cfg["flag_liver_tpm"]))
+    d["rrna_read_share"] = rrna.round(4)
     products = t2g.groupby("gene_id")["product"].first()
     d.insert(d.columns.get_loc("top_gene") + 1, "top_gene_product", products.reindex(d.top_gene).values)
     d = sheet[["sample_id", "run"]].merge(d, left_on="run", right_index=True, how="left")

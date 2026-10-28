@@ -105,17 +105,23 @@ def _span(values: pd.Series) -> str:
     return "" if not v else str(v[0]) if len(v) == 1 else f"{v[0]}-{v[-1]}"
 
 
+def analysed_sheet(spec: dict) -> pd.DataFrame:
+    """The sample sheet minus the samples the spec excludes."""
+    sheet = pd.read_csv(spec["sample_sheet"], sep="\t", dtype=str)
+    return sheet[~sheet.sample_id.isin(spec.get("exclude_samples") or [])]
+
+
 def design_table(curation: dict, analyses: dict) -> pd.DataFrame:
     rows = []
     for aid, spec in analyses.items():
         cur = curation[spec["bioproject"]]
         geo = cur.get("geography", {}) or {}
-        sheet = pd.read_csv(spec["sample_sheet"], sep="\t", dtype=str)
+        sheet = analysed_sheet(spec)
         rows.append({"dataset": aid, "bioproject": spec["bioproject"], "region": cur.get("region"),
                      "theme": cur.get("theme"), "stock": geo.get("stock"), "site": geo.get("site"),
                      "stage": cur.get("stage"), "layout": "; ".join(sorted(set(sheet.layout))),
                      "read_length_total_bp": _span(sheet.read_length), "n_samples": len(sheet),
-                     "design": spec["design"]})
+                     "n_excluded": len(spec.get("exclude_samples") or []), "design": spec["design"]})
     return pd.DataFrame(rows)
 
 
@@ -141,7 +147,7 @@ def aliasing(samples: pd.DataFrame) -> dict:
 def sample_regions(design: pd.DataFrame, analyses: dict) -> pd.DataFrame:
     rows = []
     for _, d in design.iterrows():
-        sheet = pd.read_csv(analyses[d.dataset]["sample_sheet"], sep="\t", dtype=str)
+        sheet = analysed_sheet(analyses[d.dataset])
         rows.append(pd.DataFrame({"dataset": d.dataset, "sample_id": sheet.sample_id, "region": d.region}))
     return pd.concat(rows, ignore_index=True)
 

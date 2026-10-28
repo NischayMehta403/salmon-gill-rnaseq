@@ -102,3 +102,11 @@ def test_tissue_check_flags_a_liver_profile_and_rejects_unknown_markers():
     import pytest
     with pytest.raises(ValueError, match="no gene with product"):
         tissue_check.panel_genes(t2g, {"liver": ["hemopexin a"], "gill": ["Na/K-ATPase"]})
+
+
+def test_analysed_sheet_drops_excluded_samples(tmp_path):
+    sheet = tmp_path / "s.tsv"
+    pd.DataFrame({"sample_id": ["a", "b", "c"], "run": ["r1", "r2", "r3"]}).to_csv(sheet, sep="\t", index=False)
+    spec = {"sample_sheet": str(sheet), "exclude_samples": ["b"]}
+    assert list(css.analysed_sheet(spec).sample_id) == ["a", "c"]
+    assert len(css.analysed_sheet({"sample_sheet": str(sheet)})) == 3

@@ -81,6 +81,8 @@ be attributed is written to `<dataset>.excluded.tsv` with its reason.
    (liver) and gill ionocyte transporters (gill). A run is flagged when the liver panel
    exceeds 1% of transcripts or exceeds the gill panel. A flagged run leaves an analysis only
    through a documented `exclude_samples` entry. Four GSE179972 runs were excluded this way.
+   The same table reports each run's share of reads assigned to rRNA transcripts, a measure
+   of library preparation that lowers effective depth (rRNA genes are dropped before DE).
 
 ## 6. Within-study differential expression (`workflow/scripts/deseq2_within_study.R`)
 
