@@ -1,0 +1,5 @@
+contrast	factor	numerator	denominator	n_numerator	n_denominator	genes_tested	padj_lt_0.05	up	down	padj_lt_0.05_abs_lfc_gt_1
+siteB_vs_siteA	site	B	A	10	20	32175	3557	1769	1788	186
+siteC_vs_siteA	site	C	A	13	20	32175	11836	5733	6103	876
+siteC_vs_siteB	site	C	B	13	10	32175	4956	2258	2698	467
+PGD3_vs_PGD1	pgd	PGD3	PGD1	17	26	32175	1	0	1	0

@@ -1,0 +1,4 @@
+contrast	salmon_genes_tested	salmon_genes_mapped	human_genes_ranked
+CGDdt_vs_CGDndt	27674	21851	10499
+CGDdt_vs_Control	27674	21851	10499
+CGDndt_vs_Control	27674	21851	10499
