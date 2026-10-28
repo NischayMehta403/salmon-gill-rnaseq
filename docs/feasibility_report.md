@@ -187,8 +187,24 @@ per group).**
 - **Library.** 34–65% of reads fall on rRNA, so about 4–5 M reads per run remain for genes.
   With three fish per group, absent effects are not evidence of no effect.
 
-**Scotland [VERIFY]: RAS vs loch (PRJNA852873); Australia: AGD lesions (GSE166760).**
-*(pending)*
+**Scotland [VERIFY]: freshwater RAS or open-loch rearing, then poly I:C two weeks after
+seawater transfer (PRJNA852873; 24 fish).**
+- **Poly I:C dominates.** Stimulation explains 85% of the variance of PC1. It gives 3,476 DEGs
+  in RAS-reared and 3,988 in loch-reared fish. Interferon-α/γ, TNF-α/NF-κB, IL-6/JAK/STAT3
+  and inflammatory-response pathways are up in both.
+- **Rearing history.** Rearing explains 78% of PC2. Unstimulated loch fish have higher
+  interferon-γ and interferon-α responses, IL-6/JAK/STAT3 signalling and complement than
+  unstimulated RAS fish (NES 2.4–3.2; 1,607 DEGs). This matches the paper's highlight that
+  loch-reared fish have higher steady-state immune gene expression (Lorgen-Ritchie et al.
+  2024; highlights seen through search summaries, full text not accessible).
+- **A25.** The authors excluded A25 (RAS poly I:C). In this PCA it lies between controls and
+  stimulated fish. Without it, the RAS response grows to 4,207 DEGs, slightly above the loch
+  response (4,106). This is in line with the paper's highlight that RAS fish mount a greater
+  response (D-012).
+- **Sex.** All six RAS controls are male. Adjusting for sex lowers the rearing contrast to
+  1,212 DEGs but leaves its immune pathways unchanged (D-017).
+
+**Australia: AGD lesions (GSE166760).** *(pending)*
 
 **Known seawater biology is recovered in both regions** (`results/synthesis/theme_marker_genes.tsv`).
 - **Na+/K+-ATPase α1.** All six paralogues change in the same direction in the two seawater
