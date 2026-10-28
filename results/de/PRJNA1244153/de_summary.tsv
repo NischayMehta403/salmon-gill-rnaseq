@@ -1,0 +1,4 @@
+contrast	factor	numerator	denominator	n_numerator	n_denominator	genes_tested	padj_lt_0.05	up	down	padj_lt_0.05_abs_lfc_gt_1
+CGDndt_vs_Control	group	CGDndt	Control	3	3	27649	13	8	5	13
+CGDdt_vs_Control	group	CGDdt	Control	3	3	21750	1116	607	509	844
+CGDdt_vs_CGDndt	group	CGDdt	CGDndt	3	3	25503	981	522	459	730
