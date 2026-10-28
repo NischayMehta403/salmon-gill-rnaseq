@@ -120,18 +120,26 @@ Each dataset is run in turn: reference (first time only), download, fastp, Salmo
 tximport, DESeq2, orthology, then fgsea. The script is safe to re-run, because finished
 steps are skipped. Outputs go to `results/qc/`, `results/de/` and `results/enrichment/`.
 
-### 6. Cross-study synthesis, checks and figures
+### 6. Checks, sensitivity analyses, synthesis and figures
+
+Sensitivity analyses (D-012, D-013) and the tissue-identity table of every dataset:
 
 ```bash
-micromamba run -n sgr-py python workflow/scripts/cross_study_synthesis.py
+SNAKEMAKE=/path/to/envs/sgr-bio/bin/snakemake workflow/run_sensitivity.sh --local-config work/local_config.yaml
 ```
 
-```bash
-PYTHONPATH=src micromamba run -n sgr-py python -m sgr.replication
-```
+Library profile (strandedness, 3'-end or full-length) of one run per dataset (D-015). This
+streams 300,000 spots per dataset:
 
 ```bash
-PYTHONPATH=src micromamba run -n sgr-py python -m sgr.result_figures
+BIO=/path/to/envs/sgr-bio/bin/ PY=/path/to/envs/sgr-py/bin/python workflow/position_bias.sh
+```
+
+Cross-study synthesis, replication checks, depth check, per-dataset reports and
+figures 5-10:
+
+```bash
+PY=/path/to/envs/sgr-py/bin/python workflow/collect_results.sh
 ```
 
 ## Ground rules this project follows
@@ -144,6 +152,9 @@ PYTHONPATH=src micromamba run -n sgr-py python -m sgr.result_figures
   as the origin of the fish (rubric criterion C02).
 - **Labels come from a stated source.** Every design label comes from a repository attribute
   or a published table, and unattributable runs are excluded with a reason.
+- **Samples are checked before they are trusted.** Every run is screened for tissue identity
+  (liver vs gill marker panels), and every dataset for its library profile. A run leaves an
+  analysis only through a documented `exclude_samples` entry (D-013, D-015).
 - **What is not committed.** No raw reads, credentials or large intermediates are committed.
   Small provenance files are (D-009).
 

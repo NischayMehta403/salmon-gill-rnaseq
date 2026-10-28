@@ -10,7 +10,7 @@
   - Screening: rubric, catalogue, log, shortlist and figures 1–4.
   - Literature review: 28 of 32 references verified.
   - Reference provenance.
-  - A tested workflow (42 unit tests plus a synthetic end-to-end test).
+  - A tested workflow (47 unit tests, a BLAST round-trip test and a synthetic end-to-end test).
   - Reports: screening, methods and limitations, compute, provenance.
 - **Running when this file was written.** Quantification and within-study DE of 7 datasets
   (188 samples) in the cloud session. The queue is `work/queue_next.sh`; logs are in

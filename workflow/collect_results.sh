@@ -16,8 +16,8 @@ fi
 "$PY" -m sgr.replication
 # Depth check (D-012): needs the full-depth benchmark in work/bench (see DECISIONS.md D-008).
 if [[ -f work/bench/salmon_SRR15110210/quant.sf && -f work/salmon/SRR15110210/quant.sf ]]; then
-  "$PY" -m sgr.depth_check --full work/bench/salmon_SRR15110210 --subset 2M=work/bench/q_sa_nobias \
-    --subset 6M=work/salmon/SRR15110210 --out results/qc/subsampling_sensitivity/SRR15110210
+  "$PY" -m sgr.depth_check --full work/bench/salmon_SRR15110210 --subset 6M_spots=work/salmon/SRR15110210 \
+    --subset 2M_pairs=work/bench/q_sa_nobias --out results/qc/subsampling_sensitivity/SRR15110210
 fi
 for spec in config/analyses/*.yaml config/sensitivity/*.yaml; do
   id=$(basename "$spec" .yaml)

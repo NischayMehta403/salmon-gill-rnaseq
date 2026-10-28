@@ -29,19 +29,25 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` to do · `[!]` blocked (reason 
 - [x] Extract RefSeq *S. salar* transcriptome from the BLAST database (D-004)
 - [x] tx2gene table; Salmon index; human RefSeq Select proteins; DIAMOND orthology
 - [x] Snakemake workflow: S3 download → fastp → Salmon → tximport → DESeq2 → fgsea
-- [x] Synthetic end-to-end test; unit tests (36 unit tests + 1 end-to-end test)
+- [x] Synthetic end-to-end test; unit tests (47 tests + 1 BLAST round-trip test, plus the end-to-end test)
 - [x] Depth/mode benchmark (D-008)
 
 ## 6 · Analysis
-- [~] Quantify 7 datasets, 188 samples (queue in `work/queue_next.sh`; log `work/logs/`)
-- [~] Within-study DE and enrichment per dataset
-- [ ] Replication checks vs published DEG counts (Król 2020; Talbot 2021)
-- [ ] Sensitivity: depth (6 M vs full, SRR15110210); PRJNA852873 without A25; mean-collapse
+- [~] Quantify 7 datasets, 188 samples (queue in `work/queue_next.sh`; log `work/logs/`).
+      Done: GSE179972, PRJNA816922. Running: E-MTAB-8276, then E-MTAB-8855, PRJNA1244153,
+      PRJNA852873, GSE166760
+- [~] Within-study DE and enrichment per dataset (done for the two finished datasets)
+- [x] Tissue-identity check: 4 GSE179972 runs have a liver profile and are excluded (D-013)
+- [x] Library-profile check: PRJNA816922 is 3'-end and is counted without length offset (D-015)
+- [~] Replication checks: Talbot 2021 4 dpi 5,159 vs 4,838 DEGs; Król 2020 pending
+- [~] Sensitivity: depth check done (6 M vs full: log-CPM r 0.991); PRJNA852873 without A25,
+      E-MTAB-8276 by day, GSE179972 all 30 runs and mean-collapse run after the queue
+      (`workflow/run_sensitivity.sh`)
 - [ ] Cross-study pathway synthesis; region/study aliasing; merged PCA variance partition
 
 ## 7 · Reporting and QA
 - [x] Literature review; screening report; methods & limitations; compute requirements;
       data access & provenance
 - [ ] Feasibility report (manuscript-style)
-- [ ] README with reproduction guide; HANDOFF.md
+- [x] README with reproduction guide; HANDOFF.md (updated as results arrive)
 - [ ] QA pass (tests, large-file check, citations); commit and push
