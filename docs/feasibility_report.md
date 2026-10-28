@@ -106,8 +106,62 @@ four C1 datasets contrast:
 
 ### 3.4 Within-study results and replication of published findings
 
-*(pending: `results/de/*/de_summary.tsv`, `results/tables/replication_checks.tsv`,
-Figures 6–7)*
+DEG counts are at padj < 0.05 with no fold-change cut-off, unless stated otherwise
+(`results/de/*/de_summary.tsv`; Figure 7). Per-dataset reports, with top genes and pathways,
+are in `results/reports/`.
+
+*(pending: summary table for all seven datasets, Figures 6–7)*
+
+**Ireland: AGD challenge (GSE179972; 26 of 30 runs).**
+- **Exclusion.** Four 7 dpi runs have a liver expression profile and are excluded (§3.3; D-013).
+- **Replication of Talbot et al. (2021) at their threshold.** 4 dpi vs 0 dpi gives 5,159 DEGs
+  (2,031 up, 3,128 down), against 4,838 published (1,853 up, 2,985 down), a ratio of 1.07
+  (`results/tables/replication_checks.tsv`). The share of up-regulated genes is below one half
+  at 4, 14 and 16 dpi (0.39, 0.44 and 0.40), as in the paper (0.38, 0.48 and 0.45).
+- **7 dpi.** The published shift towards up-regulation at 7 dpi (59.6% up) is not seen
+  without the liver-profile runs. With two fish, 7 dpi gives 282 DEGs, 38% of them up. With
+  all 30 runs (sensitivity analysis) it gives *(pending)* DEGs.
+- **Pathways.** Every time point shows the same direction: oxidative phosphorylation, MYC
+  targets, mTORC1 signalling and the unfolded protein response are lower than at 0 dpi, and
+  myogenesis is higher. Only 0 dpi fish were sequenced as controls, so these shifts combine
+  infection with time in the trial.
+
+**USA: smolts in fresh water or seawater, with or without a stressor (PRJNA816922; 35 runs).**
+- **Library.** 3'-end library, counted without a length offset (D-015).
+- **Seawater vs fresh water, unstressed.** 1,171 DEGs (704 up). mTORC1 signalling and
+  oxidative phosphorylation are higher in seawater. Interferon-α and interferon-γ responses
+  are lower.
+- **Acute stressor.** 2,630 DEGs in fresh water and 2,117 in seawater. In fresh water the
+  TNF-α/NF-κB, IL-6/JAK/STAT3 and p53 pathways are up.
+- **Replication.** None: the publication link is unconfirmed ([VERIFY]) and no published
+  counts were compared.
+
+**Norway: seawater challenge after a short-day-then-continuous-light regime (E-MTAB-8276;
+35 runs).**
+- **Seawater vs fresh water (days 68, 89 and 110, additive model).** 4,840 DEGs, mostly small
+  changes (177 with |log2FC| > 1). Hypoxia, mTORC1 and angiogenesis pathways are up.
+  Interferon-α/γ responses and allograft rejection are down.
+- **Time.** Day 110 vs day 68 gives 12,990 DEGs. Day explains 80% of the variance of PC1, so
+  time since the return to continuous light is the dominant source of variation in this
+  design.
+- **Genetic structure.** Several loci are on or off between fish on every day, consistent
+  with presence/absence variation. Three day 110 freshwater fish that share one genotype
+  form their own PC2 cluster and are kept.
+
+**Scotland: PGD-scored farms (E-MTAB-8855); Chile: complex gill disease (PRJNA1244153);
+Scotland [VERIFY]: RAS vs loch (PRJNA852873); Australia: AGD lesions (GSE166760).**
+*(pending)*
+
+**Known seawater biology is recovered in both regions** (`results/synthesis/theme_marker_genes.tsv`).
+- **Na+/K+-ATPase α1.** All six paralogues change in the same direction in the two seawater
+  contrasts: four rise and two fall. The change is significant for all six in the Norwegian
+  set and for three in the US set. This fits the known isoforms of the catalytic α-subunit,
+  α1a in freshwater and α1b in seawater mitochondria-rich cells (Iversen et al. 2020). The
+  RefSeq annotation does not label the paralogues a or b.
+- **CFTR II and NKCC1.** CFTR II rises (log2FC 0.75 in the USA set, 1.11 in the Norwegian
+  set), as does NKCC1 (`slc12a2`; 0.54 and 0.60).
+- **Status of this check.** The marker list was added after the within-study results were
+  seen, so this is a positive control, not a pre-specified test.
 
 ### 3.5 Is a regional effect estimable?
 
