@@ -1,8 +1,9 @@
 #!/usr/bin/env Rscript
 # Within-study differential expression for one dataset.
 #
-# Salmon transcript estimates -> tximport gene-level counts with length offsets
-# -> DESeq2 (Wald tests, BH-adjusted p-values) -> apeglm-shrunken log2 fold changes.
+# Salmon transcript estimates -> tximport gene-level counts with length offsets (none for
+# 3'-end libraries) -> DESeq2 (Wald tests, BH-adjusted p-values) -> apeglm-shrunken log2 fold
+# changes.
 # Each contrast is fitted with its denominator as the reference level, so that apeglm
 # shrinks the exact coefficient being reported. Also writes VST-based PCA coordinates.
 #
@@ -41,7 +42,11 @@ excluded_genes <- unique(t2g[molecule %in% keep_mol, gene_id])
 
 coldata <- as.data.frame(ss); rownames(coldata) <- coldata$sample_id
 design <- as.formula(spec$design)
-dds0 <- DESeqDataSetFromTximport(txi, colData = coldata, design = design)
+# 3'-end (tag) libraries: read counts do not scale with transcript length, so the counts are
+# used without tximport's average-transcript-length offset (spec length_offset: false; D-015).
+use_offset <- is.null(spec$length_offset) || isTRUE(spec$length_offset)
+dds0 <- if (use_offset) DESeqDataSetFromTximport(txi, colData = coldata, design = design) else
+  DESeqDataSetFromMatrix(round(txi$counts), colData = coldata, design = design)
 dds0 <- dds0[!rownames(dds0) %in% excluded_genes, ]
 # Independent pre-filter: >= 10 counts in at least the smallest group size.
 min_n <- if (is.null(spec$min_group_size)) 3L else as.integer(spec$min_group_size)

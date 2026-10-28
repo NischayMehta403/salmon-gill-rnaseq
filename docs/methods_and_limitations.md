@@ -83,11 +83,18 @@ be attributed is written to `<dataset>.excluded.tsv` with its reason.
    through a documented `exclude_samples` entry. Four GSE179972 runs were excluded this way.
    The same table reports each run's share of reads assigned to rRNA transcripts, a measure
    of library preparation that lowers effective depth (rRNA genes are dropped before DE).
+7. **Library profile** (`workflow/position_bias.sh`, `src/sgr/position_bias.py`; D-015).
+   For the first run of each dataset, 300,000 spots are mapped with `--writeMappings` to
+   record strandedness and where reads start along transcripts of at least 2 kb. A run with
+   more than half of its read starts in the last 500 nt is classed as 3'-end
+   (`results/qc/position_bias.tsv`). Only PRJNA816922 is 3'-end.
 
 ## 6. Within-study differential expression (`workflow/scripts/deseq2_within_study.R`)
 
 - **Counts.** tximport 1.38.2 gives gene-level counts with average-transcript-length offsets
-  (`DESeqDataSetFromTximport`).
+  (`DESeqDataSetFromTximport`). The 3'-end library PRJNA816922 is analysed without the offset
+  (`length_offset: false`; `DESeqDataSetFromMatrix` on the summed counts), as tximport
+  recommends for 3'-tagged data (D-015).
 - **Filtering.** rRNA genes are removed. A gene is kept if it has at least 10 counts in at
   least *n* samples, where *n* is the smallest design group (`min_group_size` in each spec).
 - **Testing.** DESeq2 1.50.2 Wald tests, with Benjamini-Hochberg adjustment and
@@ -111,7 +118,7 @@ be attributed is written to `<dataset>.excluded.tsv` with its reason.
 | GSE166760 | 11 | paired, 300 bp total | `~ group` | distal vs naive; lesion vs naive; lesion vs distal |
 | GSE179972 | 26 of 30 | paired, 300 bp total | `~ dpi` | d04 vs d00; d07 vs d00 (n = 2); d14 vs d00; d16 vs d00 |
 | PRJNA1244153 | 9 | paired, 242-270 bp total | `~ group` | CGDndt vs Control; CGDdt vs Control; CGDdt vs CGDndt |
-| PRJNA816922 | 35 | single, 101 bp total | `~ group` | SW_control vs FW_control; FW_stress vs FW_control; SW_stress vs SW_control |
+| PRJNA816922 | 35 | single, 101 bp total, 3'-end | `~ group` | SW_control vs FW_control; FW_stress vs FW_control; SW_stress vs SW_control |
 | PRJNA852873 | 24 | paired, 300 bp total | `~ tank + group` | RAS_polyIC vs RAS_control; LOCH_polyIC vs LOCH_control; LOCH_control vs RAS_control; LOCH_polyIC vs RAS_polyIC |
 
 Design notes:
@@ -238,8 +245,10 @@ Design notes:
    - Human gene sets may describe gill biology poorly, for example ionocyte or mucous-cell
      programmes.
 7. **Technical heterogeneity.** Layouts and read lengths differ (single-end 101 bp to
-   paired-end 2 × 150 bp). So do library preparations (unstranded or stranded) and sample
-   types (arch, filament, biopsy, lesion). Within-study contrasts are unaffected, but this
+   paired-end 2 × 150 bp). So do library preparations: unstranded, stranded, and one 3'-end
+   protocol (PRJNA816922, D-015) with 12-24% of reads on rRNA. Sample types differ too
+   (arch, filament, biopsy, lesion). Salmon's length correction was left on for the 3'-end
+   library. Within-study contrasts are unaffected, but this
    heterogeneity is a further reason not to compare absolute expression across studies.
 8. **Small groups.**
    - GSE166760 has 3–4 fish per group and GSE293344 has 3, so power is low and null results

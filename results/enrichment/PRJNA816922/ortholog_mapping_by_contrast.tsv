@@ -1,0 +1,4 @@
+contrast	salmon_genes_tested	salmon_genes_mapped	human_genes_ranked
+FW_stress_vs_FW_control	25947	20656	10463
+SW_control_vs_FW_control	25947	20656	10463
+SW_stress_vs_SW_control	25947	20656	10463

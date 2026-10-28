@@ -1,0 +1,2 @@
+dataset	run	reads_mapped	reverse_strand_share	reads_on_ge2kb	median_relative_start	share_start_last_500nt	share_start_last_decile	profile
+E-MTAB-8276	ERR3503630	257007	0.984	136912	0.599	0.163	0.119	full_length

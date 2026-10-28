@@ -1,0 +1,4 @@
+contrast	factor	numerator	denominator	n_numerator	n_denominator	genes_tested	padj_lt_0.05	up	down	padj_lt_0.05_abs_lfc_gt_1
+SW_control_vs_FW_control	group	SW_control	FW_control	10	10	25947	1171	704	467	144
+FW_stress_vs_FW_control	group	FW_stress	FW_control	7	10	25947	2630	1661	969	719
+SW_stress_vs_SW_control	group	SW_stress	SW_control	8	10	25947	2117	1197	920	240

@@ -1,0 +1,2 @@
+dataset	run	reads_mapped	reverse_strand_share	reads_on_ge2kb	median_relative_start	share_start_last_500nt	share_start_last_decile	profile
+PRJNA1244153	SRR32919864	239582	0.92	204267	0.281	0.089	0.078	full_length

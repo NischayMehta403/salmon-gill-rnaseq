@@ -110,3 +110,22 @@ def test_analysed_sheet_drops_excluded_samples(tmp_path):
     spec = {"sample_sheet": str(sheet), "exclude_samples": ["b"]}
     assert list(css.analysed_sheet(spec).sample_id) == ["a", "c"]
     assert len(css.analysed_sheet({"sample_sheet": str(sheet)})) == 3
+
+
+def test_position_bias_separates_3prime_from_full_length(tmp_path):
+    from sgr import position_bias
+    head = "@HD\tVN:1.0\n@SQ\tSN:t1\tLN:3000\n@SQ\tSN:short\tLN:500\n"
+    rng = np.random.default_rng(5)
+
+    def sam(starts, name):
+        body = "".join(f"r{i}\t0\tt1\t{s}\t255\t50M\t*\t0\t0\t*\t*\n" for i, s in enumerate(starts))
+        body += "r0\t256\tt1\t10\t255\t50M\t*\t0\t0\t*\t*\n"  # secondary alignment of r0: ignored
+        body += "x\t0\tshort\t100\t255\t50M\t*\t0\t0\t*\t*\n"  # transcript < 2 kb: not counted
+        (tmp_path / name).write_text(head + body)
+        return position_bias.summarise(*position_bias.read_starts(tmp_path / name))
+
+    tag = sam(rng.integers(2600, 2950, 200), "tag.sam")
+    full = sam(rng.integers(1, 2950, 200), "full.sam")
+    assert tag["profile"] == "3prime" and full["profile"] == "full_length"
+    assert tag["reads_on_ge2kb"] == 200 and tag["reads_mapped"] == 201
+    assert 0.4 < full["median_relative_start"] < 0.6

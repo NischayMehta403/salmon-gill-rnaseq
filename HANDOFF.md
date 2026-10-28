@@ -102,3 +102,13 @@ location or the accession.
   2. Add an analysis spec in `config/analyses/`.
   3. Register it in `config/config.yaml`.
   4. Add the dataset to `config/synthesis.yaml` if it enters the synthesis.
+
+## 6. Possible refinements (not needed for the current conclusions)
+
+- **PRJNA816922 quantification.** The library is 3'-end (D-015). DE already runs without the
+  length offset, but Salmon was run with its default length correction. Re-quantifying the
+  35 runs with `--noLengthCorrection` (about 80 min) would make the counts fully consistent
+  with the protocol. Only reads shared between genes would move.
+- **Full-depth quantification.** All runs were capped at 6 M spots (D-008; depth check in
+  `results/qc/subsampling_sensitivity/`). Full depth would recover about 20% more
+  low-expression genes per run, at about four times the compute.

@@ -83,6 +83,17 @@ def test_end_to_end_recovers_planted_de(tmp_path: Path):
     lfc_up = de.loc[[g for g, l in planted.items() if l > 0], "log2FC_mle"].median()
     assert 1.5 < lfc_up < 2.5, f"median planted log2FC {lfc_up:.2f}, expected about 2"
 
+    # The 3'-end path (no length offset, D-015) must give the same calls on these
+    # full-length reads, because isoform composition does not change between groups.
+    (tmp_path / "spec_nooffset.yaml").write_text(
+        (tmp_path / "spec.yaml").read_text() + "length_offset: false\n")
+    subprocess.run([tool(RBIN, "Rscript"), str(ROOT / "workflow/scripts/deseq2_within_study.R"),
+                    "--spec", str(tmp_path / "spec_nooffset.yaml"), "--quant-dir", str(tmp_path / "salmon"),
+                    "--tx2gene", str(ref / "tx2gene.tsv"), "--outdir", str(tmp_path / "de_nooffset")], check=True)
+    de2 = pd.read_csv(tmp_path / "de_nooffset" / "de_B_vs_A.tsv.gz", sep="\t").set_index("gene_id")
+    sig1, sig2 = set(de.index[de.padj < 0.05]), set(de2.index[de2.padj < 0.05])
+    assert len(sig1 ^ sig2) <= 2, f"offset vs no offset differ in {len(sig1 ^ sig2)} calls"
+
     # fgsea: a gene set made of the up-regulated genes must be enriched positively.
     orth = pd.DataFrame({"salmon_gene_id": list(truth), "human_symbol": [f"H{g}" for g in truth],
                          "passes_filter": True})

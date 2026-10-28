@@ -232,3 +232,30 @@ reported next to the main results without replacing them.
   enrichment are re-run once more before the final commit. A changed R script does not
   trigger re-runs under `--rerun-triggers mtime` (`workflow/run_staged.sh`), so the outputs
   are removed first.
+
+### D-015 · Library profile check; PRJNA816922 is 3'-end and is counted without a length offset (2026-10-28) · Active
+- **Finding.** PRJNA816922 runs are single-end, stranded in the sense orientation (Salmon
+  `SF`) and about 4 M reads deep. To check the profile, the first 300,000 spots of one run
+  per dataset were mapped with `salmon --writeMappings` (`workflow/position_bias.sh`,
+  `src/sgr/position_bias.py`; `results/qc/position_bias.tsv`). On transcripts of at least
+  2 kb:
+  - PRJNA816922: 60% of read starts fall in the last 500 nt, and the median relative start
+    is 0.88. This is a 3'-end (tag) profile;
+  - the other six datasets have 9-20% of starts in the last 500 nt and a median relative
+    start of 0.28-0.63. These are full-length libraries.
+
+  The same check records strandedness. E-MTAB-8276, E-MTAB-8855 and GSE166760 are stranded
+  with read 1 antisense (98% reverse), PRJNA1244153 is mostly so (92%), and GSE179972 and
+  PRJNA852873 are unstranded (about 50%).
+- **Decision.** For 3'-end libraries, read counts do not scale with transcript length.
+  Following the tximport guidance for 3'-tagged data, PRJNA816922 is analysed from Salmon's
+  gene-summed counts without the average-transcript-length offset (`length_offset: false`
+  in its spec; `DESeqDataSetFromMatrix`). All other datasets keep the offset.
+- **Effect.** Compared with the offset version, the DEG sets overlap with a Jaccard index of
+  0.96-0.98. log2 fold changes correlate at r ≥ 0.998 and Hallmark NES at Spearman
+  rho ≥ 0.996, with the same number of significant pathways (±1). The choice does not
+  change any conclusion, but the no-offset version is the correct model.
+- **Not changed.** Salmon was run with its default effective-length correction for every
+  dataset. For a 3'-end library, `--noLengthCorrection` would be more appropriate. At the
+  gene level this affects only reads shared between genes. Re-quantifying PRJNA816922 that
+  way is listed as a possible refinement (HANDOFF.md).
