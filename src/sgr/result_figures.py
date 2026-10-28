@@ -62,15 +62,22 @@ def qc_overview(results: Path, synth: dict, out: Path) -> None:
         print("skip QC overview: no qc_summary.tsv yet")
         return
     q = pd.concat(rows, ignore_index=True)
+    tissue = [pd.read_csv(f, sep="\t")[["run", "log2_liver_to_gill", "flag_tissue_identity"]]
+              for d in _datasets(synth) if (f := results / "qc" / d["id"] / "tissue_identity.tsv").exists()]
+    if tissue:
+        q = q.merge(pd.concat(tissue, ignore_index=True), on="run", how="left")
     labels = [d["label"] for d in _datasets(synth) if d["id"] in set(q.dataset)]
     ypos = {lab: i for i, lab in enumerate(labels)}
     rng = np.random.default_rng(1)
     q["_y"] = q.label.map(ypos) + rng.uniform(-0.18, 0.18, len(q))
-    q["_flag"] = q.filter(like="flag_").any(axis=1)
-    fig, axes = plt.subplots(1, 2, figsize=(9.6, 0.55 * len(labels) + 1.4), sharey=True,
+    q["_flag"] = q.filter(like="flag_").fillna(False).astype(bool).any(axis=1)
+    panels = [("salmon_percent_mapped", "reads mapped by Salmon (%)"),
+              ("reads_after_filter", "reads after fastp (millions)")]
+    if tissue:
+        panels.append(("log2_liver_to_gill", "liver / gill marker panels (log2 TPM ratio)"))
+    fig, axes = plt.subplots(1, len(panels), figsize=(4.8 * len(panels), 0.55 * len(labels) + 1.4), sharey=True,
                              gridspec_kw={"wspace": 0.08})
-    for ax, col, xlab in [(axes[0], "salmon_percent_mapped", "reads mapped by Salmon (%)"),
-                          (axes[1], "reads_after_filter", "reads after fastp (millions)")]:
+    for ax, (col, xlab) in zip(axes, panels):
         x = q[col] / (1e6 if col == "reads_after_filter" else 1)
         ok = ~q._flag
         ax.scatter(x[ok], q._y[ok], s=26, color=CAT[0], edgecolor=SURFACE, linewidth=1, zorder=3,
@@ -83,10 +90,14 @@ def qc_overview(results: Path, synth: dict, out: Path) -> None:
         ax.tick_params(axis="y", length=0)
     axes[0].axvline(50, color=MUTED, linewidth=1)
     axes[0].text(51, -0.42, "flag < 50%", fontsize=7, color=INK2, va="top")
+    if tissue:
+        axes[2].axvline(0, color=MUTED, linewidth=1)
+        axes[2].text(0.5, -0.42, "liver = gill", fontsize=7, color=INK2, va="top")
     axes[0].set_yticks(range(len(labels)), labels)
     axes[0].set_ylim(len(labels) - 0.5, -0.5)
     axes[1].legend(loc="lower left", bbox_to_anchor=(0.0, 1.0), fontsize=7.5, ncol=2)
-    axes[0].set_title("Read QC and quantification per sample (first 6 M spots per run)", loc="left", pad=22)
+    axes[0].set_title("Read QC, quantification and tissue identity per run (first 6 M spots per run)"
+                      if tissue else "Read QC and quantification per run (first 6 M spots per run)", loc="left", pad=22)
     save(fig, out, q.drop(columns=["_y"]))
 
 
@@ -134,8 +145,11 @@ def pca_panels(results: Path, synth: dict, out: Path) -> None:
         twins.append(p.assign(dataset=d["id"]))
     for ax in list(axes.flat)[len(ds):]:
         ax.set_visible(False)
+    # Reserve a fixed band (in inches) above the panel titles for the figure title.
+    height = fig.get_figheight()
+    fig.subplots_adjust(top=1 - 0.85 / height)
     fig.suptitle("Within-study PCA (VST, 2,000 most variable genes)", x=0.06, ha="left",
-                 fontsize=10, fontweight="semibold", y=0.99)
+                 fontsize=10, fontweight="semibold", y=1 - 0.12 / height)
     save(fig, out, pd.concat(twins, ignore_index=True))
 
 

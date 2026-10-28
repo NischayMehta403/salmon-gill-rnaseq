@@ -1,0 +1,12 @@
+{
+ "salmon_genes_with_protein": 42519,
+ "salmon_genes_with_any_hit": 38059,
+ "salmon_genes_mapped_filtered": 34336,
+ "salmon_genes_mapped_rbh": 12644,
+ "human_genes_hit": 13345,
+ "salmon_genes_per_human_gene_median": 2.0,
+ "filters": {
+  "max_evalue": 1e-10,
+  "min_query_coverage_percent": 50
+ }
+}

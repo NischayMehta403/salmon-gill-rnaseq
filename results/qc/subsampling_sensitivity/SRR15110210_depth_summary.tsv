@@ -1,0 +1,3 @@
+subset	fragments_processed	percent_mapped	reads_assigned_full	reads_assigned_subset	genes_ge10_full	genes_ge10_subset	pearson_logcpm	spearman_logcpm	pearson_Q1_low	pearson_Q2	pearson_Q3	pearson_Q4_high	share_of_ge10_genes_lost	full_fragments_processed	full_percent_mapped
+6M_spots	5944103	90.45	21107523	5345965	32828	26315	0.9912	0.9889	0.7374	0.81	0.8869	0.9949	0.1989	23480880	90.41
+2M_pairs	1980532	90.45	21107523	1781333	32828	18850	0.9714	0.9657	0.5062	0.6027	0.727	0.9819	0.426	23480880	90.41

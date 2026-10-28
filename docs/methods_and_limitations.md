@@ -76,6 +76,11 @@ be attributed is written to `<dataset>.excluded.tsv` with its reason.
    - its inferred library type differs from the dataset majority.
 
    Flagged runs are reported, not silently dropped.
+6. **Tissue identity** (`src/sgr/tissue_check.py`; D-013). Every run is scored with two a
+   priori marker panels (`config/tissue_markers.yaml`): hepatocyte plasma-protein genes
+   (liver) and gill ionocyte transporters (gill). A run is flagged when the liver panel
+   exceeds 1% of transcripts or exceeds the gill panel. A flagged run leaves an analysis only
+   through a documented `exclude_samples` entry. Four GSE179972 runs were excluded this way.
 
 ## 6. Within-study differential expression (`workflow/scripts/deseq2_within_study.R`)
 
@@ -89,6 +94,10 @@ be attributed is written to `<dataset>.excluded.tsv` with its reason.
     shrinks exactly the coefficient being reported.
   - Both the MLE and the shrunken log2 fold change are written. DEG counts use padj < 0.05,
     and are also reported with |log2FC (MLE)| > 1.
+  - Tables are written with six significant digits and sorted by adjusted p-value, with
+    missing values last (D-014). A missing p-value marks a Cook's-distance outlier gene; a
+    missing adjusted p-value with a p-value present marks a gene removed by independent
+    filtering.
 - **Exploration.** PCA on the blind variance-stabilised data, using the 2,000 most variable
   genes.
 - **Reproducibility.** The R seed is 20261028, and `sessionInfo()` is saved with each result.
@@ -98,7 +107,7 @@ be attributed is written to `<dataset>.excluded.tsv` with its reason.
 | E-MTAB-8276 | 35 | single, 101 bp total | `~ day + salinity` | SW vs FW; d110 vs d068 |
 | E-MTAB-8855 | 44 | paired, 100 bp total | `~ pgd + site` | B vs A; C vs A; C vs B; PGD3 vs PGD1 |
 | GSE166760 | 11 | paired, 300 bp total | `~ group` | distal vs naive; lesion vs naive; lesion vs distal |
-| GSE179972 | 30 | paired, 300 bp total | `~ dpi` | d04 vs d00; d07 vs d00; d14 vs d00; d16 vs d00 |
+| GSE179972 | 26 of 30 | paired, 300 bp total | `~ dpi` | d04 vs d00; d07 vs d00 (n = 2); d14 vs d00; d16 vs d00 |
 | PRJNA1244153 | 9 | paired, 242-270 bp total | `~ group` | CGDndt vs Control; CGDdt vs Control; CGDdt vs CGDndt |
 | PRJNA816922 | 35 | single, 101 bp total | `~ group` | SW_control vs FW_control; FW_stress vs FW_control; SW_stress vs SW_control |
 | PRJNA852873 | 24 | paired, 300 bp total | `~ tank + group` | RAS_polyIC vs RAS_control; LOCH_polyIC vs LOCH_control; LOCH_control vs RAS_control; LOCH_polyIC vs RAS_polyIC |
@@ -109,7 +118,9 @@ Design notes:
   pure geographic one.
 - In PRJNA852873, tank is a balanced block (2 fish per group per tank).
 - In GSE179972, infection is confounded with time in the trial: there are no time-matched
-  uninfected controls.
+  uninfected controls. Four of the six 7 dpi runs have a liver expression profile and are
+  excluded (D-013), so the 7 dpi contrast rests on two fish. The all-30 analysis is a
+  sensitivity analysis.
 
 ## 7. Orthology and pathway enrichment
 
@@ -118,13 +129,16 @@ Design notes:
     NM/XM transcripts, giving 42,519 genes with a protein.
   - Human: the same procedure applied to RefSeq Select transcripts, giving 19,484 sequences.
 - **Orthology.**
-  - DIAMOND 2.2.8 `blastp --sensitive` (e ≤ 1e-5, best hit) gave 38,057 salmon genes with any
+  - DIAMOND 2.2.8 `blastp --sensitive` (e ≤ 1e-5, best hit) gave 38,059 salmon genes with any
     hit.
-  - Filtering hits to e ≤ 1e-10 and query coverage ≥ 50% kept 34,337 genes. These map to
-    13,342 human genes, a median of 2 salmon genes per human gene, as expected after the
+  - Filtering hits to e ≤ 1e-10 and query coverage ≥ 50% kept 34,336 genes. These map to
+    13,345 human genes, a median of 2 salmon genes per human gene, as expected after the
     salmonid genome duplication.
-  - Reciprocal best hits (12,642) are recorded, but are not required.
-  - Counts come from `results/tables/orthology_summary.json`.
+  - Reciprocal best hits (12,644) are recorded, but are not required.
+  - Counts come from `results/tables/orthology_summary.json` (the pipeline run). An earlier
+    run on the same proteins gave counts that differ by 1-3 genes: multithreaded DIAMOND is
+    not bit-reproducible. The committed table `results/tables/salmon_to_human_orthologs.tsv.gz`
+    is the one used for every enrichment.
 - **Ranking.** Salmon genes are ranked by the DESeq2 Wald statistic and collapsed to one
   value per human gene, by largest |stat|. Mean-collapse is a sensitivity option.
 - **Enrichment.** fgsea 1.36.2 (multilevel, `eps = 0`, gene-set size 15–500) against MSigDB
@@ -178,6 +192,7 @@ Design notes:
   - PRJNA852873 without the outlier sample A25, which the authors excluded.
   - Mean-collapse instead of max-|stat| in enrichment.
   - E-MTAB-8276 seawater response on each sampling day separately.
+  - GSE179972 with all 30 runs, including the four with a liver profile (D-013).
 
 ## 10. Limitations
 
@@ -201,7 +216,11 @@ Design notes:
      original studies.
    - The first spots are not a random sample of the run. Tile effects on quality are possible,
      although transcript composition should not depend on read order.
-   - The depth sensitivity check covers a single run.
+   - The depth sensitivity check covers a single run (SRR15110210; 23.5 M fragments at full
+     depth, `results/qc/subsampling_sensitivity/SRR15110210_depth_summary.tsv`). At the 6 M
+     cap, log-CPM agrees with full depth at Pearson r = 0.991 overall. Agreement is 0.995 in
+     the top expression quartile and 0.74 in the bottom one. About 20% of genes with at least
+     10 reads at full depth fall below 10 reads.
 5. **Reference.**
    - The RefSeq transcriptome was quantified without genome decoys, so intronic or
      intergenic reads can be assigned to similar transcripts. Mapping rates are therefore not
@@ -212,7 +231,7 @@ Design notes:
    - About two salmon genes map to each human gene, and collapsing them by the largest
      |stat| favours extreme values.
    - Genes without a filtered human orthologue are invisible to the pathway analysis. That is
-     8,182 of the 42,519 genes with a protein (19%), plus the 8,045 genes without one
+     8,183 of the 42,519 genes with a protein (19%), plus the 8,045 genes without one
      (non-coding).
    - Human gene sets may describe gill biology poorly, for example ionocyte or mucous-cell
      programmes.
@@ -232,3 +251,10 @@ Design notes:
    - Curation and scoring were done by an AI assistant and have not been double-scored.
 10. **Snapshot dependence.** The SRA metadata and BLAST snapshots are pinned. Newer
     submissions and newer annotation releases are not included.
+11. **Sample identity in public records.**
+    - Four GSE179972 runs labelled gill have a liver profile (D-013). The tissue check screens
+      only for liver material against gill markers.
+    - The check would not detect a swap between two gill samples, for example a wrong
+      time-point label, or contamination by other tissues.
+    - Labels recovered by read-count matching (GSE179972, GSE166760) are only as correct as
+      the published tables they match.
