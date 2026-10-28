@@ -148,9 +148,33 @@ are in `results/reports/`.
   with presence/absence variation. Three day 110 freshwater fish that share one genotype
   form their own PC2 cluster and are kept.
 
-**Scotland: PGD-scored farms (E-MTAB-8855); Chile: complex gill disease (PRJNA1244153);
-Scotland [VERIFY]: RAS vs loch (PRJNA852873); Australia: AGD lesions (GSE166760).**
-*(pending)*
+**Scotland: three farms × gross gill score (E-MTAB-8855; 44 fish).**
+- **Site dominates.** Site explains 69% of the variance of PC1. Site C vs A gives 9,926 DEGs,
+  C vs B 2,947 and B vs A 2,770. Immune pathways are lower at sites B and C (Shetland) than at
+  site A (Isle of Mull): IL-6/JAK/STAT3, interferon-γ response, complement and allograft
+  rejection. Site is a composite of farm, freshwater hatchery, sampling date and water
+  temperature (Król et al. 2020), so these are farm effects, not geographic ones.
+- **Gill score.** PGD3 vs PGD1 gives 2 DEGs. Rank-based enrichment still finds 13 Hallmark
+  pathways, with MYC targets, epithelial–mesenchymal transition and oxidative
+  phosphorylation higher in PGD3 gills. This is a coordinated but small shift.
+- **Replication of Król et al. (2020) at their threshold (padj < 0.01, |log2FC| > 1).**
+
+  | Contrast | This project | Published |
+  |---|---|---|
+  | C vs A | 719 | 1,360 |
+  | C vs B | 288 | 708 |
+  | B vs A | 117 | 240 |
+  | PGD3 vs PGD1 | 0 | 0 |
+
+  The order is the same, at about half the number. The paper counted transcripts, used edgeR
+  and full-depth reads with 43 samples. This project counts genes from 6 M spots with 44
+  samples. Without S44 (sensitivity analysis, D-016): *(pending)*.
+- **Outlier.** S44 (site C) is the PCA outlier, with blood and antimicrobial transcripts
+  raised. It is probably the unnamed site C library that the authors removed. It is kept in
+  the main analysis (D-016).
+
+**Chile: complex gill disease (PRJNA1244153); Scotland [VERIFY]: RAS vs loch (PRJNA852873);
+Australia: AGD lesions (GSE166760).** *(pending)*
 
 **Known seawater biology is recovered in both regions** (`results/synthesis/theme_marker_genes.tsv`).
 - **Na+/K+-ATPase α1.** All six paralogues change in the same direction in the two seawater
