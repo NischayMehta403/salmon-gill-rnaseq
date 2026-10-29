@@ -1,0 +1,21 @@
+# PRJNA1116796 (University of Guelph; LaHave River stock; BioSample geo_loc_name "Canada:
+# Guelph"; no publication found). Eight freshwater and eight seawater juveniles; each fish gave
+# three gill samples treated ex vivo with vehicle, urocortin-3 or CRF-a. This main analysis
+# uses the vehicle samples only, so salinity is compared between fish (8 vs 8). The peptide
+# effects are a secondary analysis (config/sensitivity/PRJNA1116796_peptides.yaml).
+# Added on 2026-10-29, after the other results were seen (DECISIONS.md D-019): its cross-study
+# comparisons are exploratory, not part of the D-011 theme pairs.
+id: PRJNA1116796
+bioproject: PRJNA1116796
+sample_sheet: data/curated/sample_sheets/PRJNA1116796.tsv
+design: "~ salinity"
+factors:
+  salinity: {levels: [FW, SW]}
+exclude_samples: [FW_f1_crfa, FW_f1_ucn3, FW_f2_crfa, FW_f2_ucn3, FW_f3_crfa, FW_f3_ucn3, FW_f4_crfa,
+                  FW_f4_ucn3, FW_f5_crfa, FW_f5_ucn3, FW_f6_crfa, FW_f6_ucn3, FW_f7_crfa, FW_f7_ucn3,
+                  FW_f8_crfa, FW_f8_ucn3, SW_f1_crfa, SW_f1_ucn3, SW_f2_crfa, SW_f2_ucn3, SW_f3_crfa,
+                  SW_f3_ucn3, SW_f4_crfa, SW_f4_ucn3, SW_f5_crfa, SW_f5_ucn3, SW_f6_crfa, SW_f6_ucn3,
+                  SW_f7_crfa, SW_f7_ucn3, SW_f8_crfa, SW_f8_ucn3]
+contrasts:
+  - {name: SW_vs_FW, factor: salinity, numerator: SW, denominator: FW}
+min_group_size: 8

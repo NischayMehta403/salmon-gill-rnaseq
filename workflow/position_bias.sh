@@ -14,7 +14,7 @@ SPOTS=${SPOTS:-300000}
 INDEX=work/reference/salmon_index_k31
 OUT=results/qc/position_bias
 mkdir -p "$OUT"
-for ds in E-MTAB-8855 PRJNA1244153 GSE179972 GSE166760 PRJNA816922 E-MTAB-8276 PRJNA852873; do
+for ds in E-MTAB-8855 PRJNA1244153 GSE179972 GSE166760 PRJNA816922 E-MTAB-8276 PRJNA852873 PRJNA1116796; do
   sheet=data/curated/sample_sheets/$ds.tsv
   run=$(awk -F'\t' 'NR == 2 {print $2}' "$sheet")
   layout=$(awk -F'\t' 'NR == 2 {print $4}' "$sheet")

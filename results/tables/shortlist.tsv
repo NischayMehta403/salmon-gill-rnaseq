@@ -9,7 +9,7 @@ PRJNA701915	GSE166760	C2_within_study_de	19	Australia	14	amoebic gill disease; d
 PRJNA745995	GSE179972	C2_within_study_de	19	Ireland	30	early amoebic gill disease (P. perurans immersion challenge), 0-16 days post inoculation	True
 PRJNA816922	PRJNA816922	C2_within_study_de	19	USA	35	smolts in freshwater or seawater, with or without an acute handling stressor	True
 PRJNA552604	PRJNA552604	C2_within_study_de	18	Scotland	23	AGD challenge; genetic resistance (phenotypes in the paper's Additional file 3)	False
-PRJNA1116796	PRJNA1116796	C2_within_study_de	18	Canada	48	freshwater vs seawater juveniles treated with urocortin-3 or CRF-a (stress-axis peptides) vs control	False
+PRJNA1116796	PRJNA1116796	C2_within_study_de	18	Canada	48	freshwater vs seawater juveniles treated with urocortin-3 or CRF-a (stress-axis peptides) vs control	True
 PRJNA780199	PRJNA780199	C2_within_study_de	17	Norway	24	disease challenge in parr - resistant vs susceptible genotypes at 0 and 7 dpi (pathogen not stated in record) [VERIFY]	False
 PRJEB25636	PRJEB25636	C2_within_study_de	16	Unknown	48	fry gill; LPS exposure x stress regime (control / acute / chronic)	False
 PRJEB47409	PRJEB47409	C2_within_study_de	16	Unknown	12	AQUA-FAANG BodyMap - healthy tissues at two ages (gill filament)	False

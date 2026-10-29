@@ -1,0 +1,15 @@
+# Secondary analysis (DECISIONS.md D-019): PRJNA1116796 peptide effects within fish. Each of
+# the 16 fish gave a vehicle, a urocortin-3 and a CRF-a gill sample, so treatment is compared
+# within fish (~ fish + treatment), pooled over salinity. Kept outside config/analyses/ so that
+# the cross-study synthesis counts PRJNA1116796 once.
+id: PRJNA1116796_peptides
+bioproject: PRJNA1116796
+sample_sheet: data/curated/sample_sheets/PRJNA1116796.tsv
+design: "~ fish + treatment"
+factors:
+  fish: {levels: [FW_f1, FW_f2, FW_f3, FW_f4, FW_f5, FW_f6, FW_f7, FW_f8, SW_f1, SW_f2, SW_f3, SW_f4, SW_f5, SW_f6, SW_f7, SW_f8]}
+  treatment: {levels: [control, ucn3, crfa]}
+contrasts:
+  - {name: ucn3_vs_control, factor: treatment, numerator: ucn3, denominator: control}
+  - {name: crfa_vs_control, factor: treatment, numerator: crfa, denominator: control}
+min_group_size: 16

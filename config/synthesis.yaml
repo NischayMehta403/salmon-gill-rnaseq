@@ -17,6 +17,7 @@ datasets:
   - {id: PRJNA816922, label: "USA · smolts FW/SW x stress (PRJNA816922)", short: "USA\nFW/SW"}
   - {id: E-MTAB-8276, label: "Norway · 24 h seawater challenge (E-MTAB-8276)", short: "Norway\nSW 24 h"}
   - {id: PRJNA852873, label: "Scotland [VERIFY] · RAS vs loch (PRJNA852873)", short: "Scotland?\nRAS/loch"}
+  - {id: PRJNA1116796, label: "Canada · juveniles FW/SW, gill explants (PRJNA1116796)", short: "Canada\nFW/SW"}
 
 theme_pairs:
   - theme: amoebic gill disease
@@ -59,4 +60,18 @@ theme_pair_variants:
   - {theme: seawater exposure of smolts, variant: "Norway day 68 only", a: "PRJNA816922:SW_control_vs_FW_control", b: "E-MTAB-8276_byday:SW_vs_FW_d068"}
   - {theme: seawater exposure of smolts, variant: "Norway day 89 only", a: "PRJNA816922:SW_control_vs_FW_control", b: "E-MTAB-8276_byday:SW_vs_FW_d089"}
   - {theme: seawater exposure of smolts, variant: "Norway day 110 only", a: "PRJNA816922:SW_control_vs_FW_control", b: "E-MTAB-8276_byday:SW_vs_FW_d110"}
+  # Exploratory (D-019): the Canadian dataset was added after the results above were seen.
+  - theme: seawater exposure of smolts
+    variant: "exploratory: USA vs Canada"
+    a: "PRJNA816922:SW_control_vs_FW_control"
+    b: "PRJNA1116796:SW_vs_FW"
+    marker_products:
+      - sodium/potassium-transporting ATPase subunit alpha-1
+      - cystic fibrosis transmembrane conductance regulator I
+      - cystic fibrosis transmembrane conductance regulator II
+      - solute carrier family 12 member 2
+  - theme: seawater exposure of smolts
+    variant: "exploratory: Norway vs Canada"
+    a: "E-MTAB-8276:SW_vs_FW"
+    b: "PRJNA1116796:SW_vs_FW"
 

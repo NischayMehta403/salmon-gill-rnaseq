@@ -416,6 +416,8 @@ PRJNA1116796:
   region: "Canada"
   verification: "V1"
   scores: {C01: 1, C02: 3, C03: 2, C04: 1, C06: 2, C08: 0, C09: 2, C10: 2, C11: 0}
+  analysed: true
+  analysis_note: "added as an exploratory eighth dataset; vehicle samples for SW vs FW, peptides within fish (D-019)"
 
 PRJNA1178875:
   label: "PRJNA1178875"

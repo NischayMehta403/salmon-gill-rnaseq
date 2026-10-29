@@ -28,7 +28,7 @@ PRJEB45301	PRJEB45301	True	True	True	True	True	True	1	0	2	1	3	2	2	0	2	1	0	14	24	
 PRJEB60388	E-MTAB-12723	True	True	True	True	True	True	2	0	0	2	1	0	1	0	0	2	0	8	24	C3_qualitative		False	
 PRJNA1004542	PRJNA1004542	True	True	True	True	True	True	1	1	0	2	1	0	2	0	0	2	0	9	24	C3_qualitative		False	
 PRJNA852873	PRJNA852873	True	True	True	True	True	True	1	0	2	2	3	2	2	1	2	2	1	18	24	C1_within_study_location		True	
-PRJNA1116796	PRJNA1116796	True	True	True	True	True	True	1	3	2	1	3	2	2	0	2	2	0	18	24	C2_within_study_de		False	
+PRJNA1116796	PRJNA1116796	True	True	True	True	True	True	1	3	2	1	3	2	2	0	2	2	0	18	24	C2_within_study_de		True	added as an exploratory eighth dataset; vehicle samples for SW vs FW, peptides within fish (D-019)
 PRJNA1178875	PRJNA1178875	True	True	True	True	True	True	1	1	0	2	3	0	2	0	0	2	0	11	24	C3_qualitative		False	
 PRJNA1234164	PRJNA1234164	True	True	True	True	True	True	1	1	2	0	3	2	2	0	2	2	0	15	24	C2_within_study_de		False	
 PRJNA1245613	PRJNA1245613	True	True	True	True	True	True	1	1	2	0	3	1	2	0	2	2	0	14	24	C2_within_study_de		False	

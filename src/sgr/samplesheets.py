@@ -160,9 +160,37 @@ def emtab8276(inv: pd.DataFrame, **_) -> tuple[pd.DataFrame, pd.DataFrame]:
     return s[keep].reset_index(drop=True), excluded
 
 
+def prjna1116796(inv: pd.DataFrame, **_) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """PRJNA1116796 (University of Guelph; LaHave River stock; no publication found). Eight
+    freshwater and eight seawater juveniles; each fish gave three gill samples, treated with
+    vehicle, urocortin-3 or CRF-a (ex vivo, as one fish carries all three). Salinity and
+    treatment come from the BioSample attributes ``sample_type`` and ``treatment``. Each is
+    cross-checked against the sample name ('freshwater_fish3_ucn3') and the library name
+    ('fw.f3.ucn3'), and any disagreement raises. Collection dates run 2023-01-01 to 2023-01-08,
+    one per fish number, and look like placeholders, so they are not used."""
+    d = _runs(inv, "PRJNA1116796")
+    s = _base(d)
+    stype = [_a(a, "sample_type_sam_ss_dpl131") for a in d["attr_dict"]]
+    treat = [_a(a, "treatment_sam_ss_dpl55") for a in d["attr_dict"]]
+    s["salinity"] = [{"freshwater": "FW", "seawater": "SW"}[t] for t in stype]
+    s["treatment"] = treat
+    name = d["sample_name"].str.extract(r"^(freshwater|seawater)_fish(\d+)_(control|ucn3|crfa)$")
+    lib = d["library_name"].str.extract(r"^(fw|sw)\.f(\d+)\.(veh|ucn3|crfa)$")
+    if (name.isna().any().any() or lib.isna().any().any() or (name[0].values != stype).any()
+            or (name[2].values != s.treatment.values).any() or (name[1].values != lib[1].values).any()
+            or (lib[0].str.upper().values != s.salinity.values).any()
+            or (lib[2].replace({"veh": "control"}).values != s.treatment.values).any()):
+        raise ValueError("PRJNA1116796: sample or library names disagree with the BioSample attributes")
+    s["fish"] = s.salinity + "_f" + name[1].values
+    s["group"] = s.salinity + "_" + s.treatment
+    s["sample_id"] = s.fish + "_" + s.treatment
+    s["label_source"] = "BioSample attributes sample_type, treatment; cross-checked with sample and library names"
+    return s, pd.DataFrame(columns=["run", "reason"])
+
+
 BUILDERS = {"E-MTAB-8855": emtab8855, "GSE179972": gse179972, "GSE166760": gse166760,
             "PRJNA852873": prjna852873, "PRJNA816922": prjna816922, "PRJNA1244153": prjna1244153,
-            "E-MTAB-8276": emtab8276}
+            "E-MTAB-8276": emtab8276, "PRJNA1116796": prjna1116796}
 
 
 def main(argv=None) -> int:

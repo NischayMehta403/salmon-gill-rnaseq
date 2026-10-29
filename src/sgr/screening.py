@@ -83,7 +83,8 @@ def screen(projects: pd.DataFrame, curation: dict, rubric: dict) -> tuple[pd.Dat
     extra = set(curation) - set(projects.bioproject)
     if missing or extra:
         raise ValueError(f"curation/inventory mismatch: missing {sorted(missing)}, extra {sorted(extra)}")
-    today = dt.date.today().isoformat()
+    # The date the records were checked, not the date this table is rebuilt.
+    today = str(rubric.get("verification_date") or dt.date.today().isoformat())
     score_rows, cat_rows = [], []
     for _, row in projects.iterrows():
         cur = curation[row.bioproject]

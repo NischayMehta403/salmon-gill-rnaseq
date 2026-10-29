@@ -5,6 +5,9 @@
 # follow the comparability-class rules at the end of this file.
 
 version: "1.0"
+# Date on which the repository records and publications behind the curation were checked;
+# written to the catalogue's verification_date column.
+verification_date: "2026-10-28"
 
 gates:
   G1_species:

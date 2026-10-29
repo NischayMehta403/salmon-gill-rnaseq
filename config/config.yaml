@@ -42,6 +42,7 @@ analyses:
   - config/analyses/PRJNA816922.yaml
   - config/analyses/PRJNA1244153.yaml
   - config/analyses/E-MTAB-8276.yaml
+  - config/analyses/PRJNA1116796.yaml
   # Sensitivity analyses (not part of the cross-study synthesis)
   - config/sensitivity/PRJNA852873_noA25.yaml
   - config/sensitivity/E-MTAB-8276_byday.yaml
@@ -49,3 +50,4 @@ analyses:
   - config/sensitivity/E-MTAB-8855_noS44.yaml
   - config/sensitivity/PRJNA852873_sex.yaml
   - config/sensitivity/GSE166760_paired.yaml
+  - config/sensitivity/PRJNA1116796_peptides.yaml

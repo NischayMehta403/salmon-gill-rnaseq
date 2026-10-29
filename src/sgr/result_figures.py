@@ -40,6 +40,7 @@ PCA_ENCODING = {
     "PRJNA816922": {"colour": "salinity", "shape": "stress"},
     "E-MTAB-8276": {"colour": "salinity", "shape": "day"},
     "PRJNA852873": {"colour": "rearing", "shape": "stim"},
+    "PRJNA1116796": {"colour": "salinity"},
 }
 
 

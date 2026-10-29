@@ -300,3 +300,26 @@ reported next to the main results without replacing them.
   model has two residual degrees of freedom. 811 of the 1,024 are also significant unpaired.
   log2 fold changes correlate at r = 0.94, and Hallmark NES at Spearman rho = 0.90. The
   pathway picture does not depend on the pairing.
+
+### D-019 · Add PRJNA1116796 (Canada) as an exploratory eighth dataset (2026-10-29) · Active
+- **Decision.** PRJNA1116796 is reprocessed with the same pipeline. It was chosen from the
+  eligible datasets in `docs/compute_requirements.md` §6, after the seven-dataset results were
+  complete, because it:
+  - adds a region (Canada; LaHave River stock; BioSample geo_loc_name "Canada: Guelph");
+  - adds a third freshwater/seawater contrast;
+  - has its design labels in the BioSample attributes;
+  - costs about 2 h of compute.
+- **Design.** Eight freshwater and eight seawater juveniles. Each fish gave three gill
+  samples, treated ex vivo with vehicle, urocortin-3 or CRF-a.
+  - The main analysis compares seawater with freshwater fish on the vehicle samples (8 vs 8).
+  - The peptide effects are a secondary analysis within fish (`~ fish + treatment`), kept
+    out of the synthesis.
+  - The BioSample collection dates (2023-01-01 to 2023-01-08, one per fish number) look like
+    placeholders and are not used as a block.
+- **Status of its comparisons.** The three theme pairs were fixed before any result (D-011)
+  and are unchanged. Comparisons involving the Canadian dataset are exploratory and are
+  reported as such (`theme_pair_variants` in `config/synthesis.yaml`). It does enter the
+  aliasing check, the merged PCA and the background of cross-study pairs. The earlier
+  seven-dataset numbers in the report are updated where they change.
+- **Not added.** PRJNA552604 (Scotland, AGD). All of its fish are infected and its
+  resistance labels are only in a supplement, so it offers no infected-vs-naive contrast.

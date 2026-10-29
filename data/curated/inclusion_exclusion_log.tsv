@@ -28,7 +28,7 @@ PRJEB45301	PRJEB45301	C2_within_study_de	14		False	eligible - not analysed	eligi
 PRJEB60388	E-MTAB-12723	C3_qualitative	8		False	qualitative use only	conditions not recoverable from records (C03 = 0)
 PRJNA1004542	PRJNA1004542	C3_qualitative	9		False	qualitative use only	conditions not recoverable from records (C03 = 0)
 PRJNA852873	PRJNA852873	C1_within_study_location	18		True	included - analysed	eligible and selected for reprocessing
-PRJNA1116796	PRJNA1116796	C2_within_study_de	18		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
+PRJNA1116796	PRJNA1116796	C2_within_study_de	18		True	included - analysed	eligible and selected for reprocessing; added as an exploratory eighth dataset; vehicle samples for SW vs FW, peptides within fish (D-019)
 PRJNA1178875	PRJNA1178875	C3_qualitative	11		False	qualitative use only	conditions not recoverable from records (C03 = 0)
 PRJNA1234164	PRJNA1234164	C2_within_study_de	15		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
 PRJNA1245613	PRJNA1245613	C2_within_study_de	14		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget

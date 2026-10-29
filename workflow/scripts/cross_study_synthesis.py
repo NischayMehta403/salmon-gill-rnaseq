@@ -280,9 +280,12 @@ def main(argv=None) -> int:
     if not variants.empty:
         variants.to_csv(args.outdir / "theme_pair_robustness.tsv", sep="\t", index=False)
     products = pd.read_csv(args.tx2gene, sep="\t", usecols=["gene_id", "product"]).groupby("gene_id")["product"].first()
-    markers = theme_markers(args.results, synth.get("theme_pairs", []), products)
+    with_markers = synth.get("theme_pairs", []) + [v for v in synth.get("theme_pair_variants", [])
+                                                   if v.get("marker_products")]
+    markers = theme_markers(args.results, with_markers, products)
     if not markers.empty:
-        markers.to_csv(args.outdir / "theme_marker_genes.tsv", sep="\t", index=False)
+        markers.drop_duplicates(["contrast", "gene_id"]).to_csv(args.outdir / "theme_marker_genes.tsv",
+                                                                sep="\t", index=False)
 
     blocks = set(synth.get("blocking_factors", []))
     condition_cols = {aid: [f for f in s["factors"] if f not in blocks] for aid, s in analyses.items()}
