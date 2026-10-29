@@ -114,8 +114,11 @@ command.
 ### 5. Run the pipeline (hours; see `docs/compute_requirements.md`)
 
 ```bash
-SNAKEMAKE=/path/to/envs/sgr-bio/bin/snakemake workflow/run_staged.sh --local-config work/local_config.yaml GSE179972 PRJNA816922 E-MTAB-8276 E-MTAB-8855 PRJNA1244153 PRJNA852873 GSE166760
+SNAKEMAKE=/path/to/envs/sgr-bio/bin/snakemake workflow/run_staged.sh --local-config work/local_config.yaml
 ```
+
+With no dataset named, all eight analysed datasets are run: the seven main ones, then the
+exploratory PRJNA1116796. Name dataset IDs to run a subset.
 
 Each dataset is run in turn: reference (first time only), download, fastp, Salmon,
 tximport, DESeq2, orthology, then fgsea. The script is safe to re-run, because finished

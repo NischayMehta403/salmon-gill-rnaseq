@@ -7,7 +7,7 @@
 ## 1. Overview
 
 ```
-SRA metadata snapshot --> gill inventory --> screening rubric --> 7 datasets, 188 samples
+SRA metadata snapshot --> gill inventory --> screening rubric --> 7 + 1 datasets, 236 runs
                                                                          |
 RefSeq S. salar transcripts (BLAST DB snapshot) --> Salmon index         |
                                                          \               v
@@ -120,12 +120,16 @@ be attributed is written to `<dataset>.excluded.tsv` with its reason.
 | PRJNA1244153 | 9 | paired, 242-270 bp total | `~ group` | CGDndt vs Control; CGDdt vs Control; CGDdt vs CGDndt |
 | PRJNA816922 | 35 | single, 101 bp total, 3'-end | `~ group` | SW_control vs FW_control; FW_stress vs FW_control; SW_stress vs SW_control |
 | PRJNA852873 | 24 | paired, 300 bp total | `~ tank + group` | RAS_polyIC vs RAS_control; LOCH_polyIC vs LOCH_control; LOCH_control vs RAS_control; LOCH_polyIC vs RAS_polyIC |
+| PRJNA1116796 (exploratory, D-019) | 16 of 48 | paired, 202 bp total | `~ salinity` | SW vs FW (vehicle samples); peptides within fish in a secondary analysis (`~ fish + treatment`) |
 
 Design notes:
 - In E-MTAB-8855, **site** is a composite of marine farm, freshwater hatchery, sampling date
   and water temperature (Król et al. 2020). A site contrast is therefore a farm effect, not a
   pure geographic one.
 - In PRJNA852873, tank is a balanced block (2 fish per group per tank).
+- In PRJNA1116796, each fish gave three gill samples that were treated ex vivo (vehicle,
+  urocortin-3, CRF-a). Salinity is therefore compared on the vehicle samples only, between
+  fish. The BioSample collection dates look like placeholders and are not used (D-019).
 - In GSE179972, infection is confounded with time in the trial: there are no time-matched
   uninfected controls. Four of the six 7 dpi runs have a liver expression profile and are
   excluded (D-013), so the 7 dpi contrast rests on two fish. The all-30 analysis is a
@@ -161,9 +165,10 @@ Design notes:
   (`results/synthesis/region_study_aliasing.json`): each dataset belongs to exactly one region.
   Batch correction would either remove any regional signal or invent one (Nygaard et al. 2016).
 - **Pathway-level comparison.**
-  - Hallmark NES values from every within-study contrast of the seven main analyses form one
-    matrix (23 contrasts). Sensitivity analyses are kept out of it, so that near-duplicate
-    variants of one study do not enter the cross-study background.
+  - Hallmark NES values from every within-study contrast of the eight main analyses (the
+    seven datasets plus the exploratory Canadian one) form one matrix of 24 contrasts.
+  - Sensitivity and secondary analyses are kept out of it, so that near-duplicate variants of
+    one study do not enter the cross-study background.
   - Pairs of contrasts are compared by Spearman correlation of NES, and by sign agreement
     among pathways significant in both (padj < 0.05).
   - The comparison is descriptive. Theme pairs (`docs/screening_report.md` §4) are compared

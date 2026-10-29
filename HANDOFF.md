@@ -11,7 +11,8 @@ Everything below is done and committed. Nothing is running.
   - Discovery: 38 gill BioProjects in the SRA snapshot.
   - Screening: rubric, catalogue, log, shortlist and figures 1–4.
   - Literature review: 28 of 32 references verified.
-- **Reprocessing of 7 datasets (188 runs, 184 analysed).**
+- **Reprocessing of 8 datasets.** Seven main datasets (188 runs, 184 analysed), plus
+  PRJNA1116796 from Canada (48 runs), added later as an exploratory extension (D-019).
   - QC, tissue-identity and library-profile checks.
   - Within-study DE and enrichment.
   - Replication checks and nine sensitivity analyses.
@@ -31,6 +32,9 @@ Everything below is done and committed. Nothing is running.
   - PRJNA816922 is a 3'-end library (D-015).
   - The three theme pairs give agreement (gill damage), day-dependent agreement (seawater)
     and strong disagreement (AGD). See `docs/feasibility_report.md` §3.6.
+  - The Canadian seawater gills lack the ionocyte switch seen in the USA and Norway. Only
+    lower interferon and allograft-rejection signatures and higher mTORC1 signalling are
+    shared by all three seawater datasets.
 
 ## 2. If the cloud session was lost
 

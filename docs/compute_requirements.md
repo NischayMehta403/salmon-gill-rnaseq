@@ -45,9 +45,11 @@ quantification, DE and enrichment, on 4 cores, two runs at a time):
 | PRJNA1244153 | 9 | paired | 55 min |
 | PRJNA852873 | 24 | paired 2 × 150 | 2 h 00 min |
 | GSE166760 | 11 | paired 2 × 150, streamed | 1 h 04 min |
+| PRJNA1116796 (added later, D-019) | 48 | paired 2 × 101 | 2 h 24 min |
 
-Per-run overheads, mainly download and Salmon index loading, made the short single-end runs
-slower than the per-Gb rate predicts. All sensitivity analyses together added about 40 min.
+The eighth dataset took 2 h 24 min on its own, against about 2.2 h extrapolated. Per-run
+overheads, mainly download and Salmon index loading, made the short single-end runs slower
+than the per-Gb rate predicts. All sensitivity analyses together added about 40 min.
 Peak disk use was about 16 GB, with two runs in flight, each holding one archive and its
 temporary FASTQ.
 
@@ -84,7 +86,6 @@ Read layouts come from the SRA snapshot (`data/curated/inventory/gill_candidate_
 | Dataset | Region (evidence) | Gill samples | Estimate |
 |---|---|---|---|
 | PRJNA552604 | Scotland (high) | 23 (2 × 75 bp) | ~0.8 h |
-| PRJNA1116796 | Canada (high) | 48 (2 × 101 bp) | ~2.2 h |
 | E-MTAB-8276 LL and SP arms | Norway (high) | 132 (1 × 101 bp) | ~3.1 h |
 | PRJNA780199 | Norway (low) | 24 (2 × 151 bp) | ~1.7 h |
 | PRJNA1234164 | Norway (low) | 116 (2 × 151 bp) | ~8.1 h |

@@ -109,7 +109,7 @@ raw data. Scores are shown in Figure 2 (`results/figures/fig2_screening_scores.p
 | GSE179972 | PRJNA745995 | C2 | 19 | Ireland (high) | 30 | amoebic gill disease | yes |
 | PRJNA816922 | PRJNA816922 | C2 | 19 | USA (high) | 35 | smoltification / seawater | yes |
 | PRJNA552604 | PRJNA552604 | C2 | 18 | Scotland (high) | 23 | amoebic gill disease | no |
-| PRJNA1116796 | PRJNA1116796 | C2 | 18 | Canada (high) | 48 | smoltification / seawater | no |
+| PRJNA1116796 | PRJNA1116796 | C2 | 18 | Canada (high) | 48 | smoltification / seawater | yes, later (D-019) |
 | PRJNA780199 | PRJNA780199 | C2 | 17 | Norway (low) | 24 | infection / immune stimulation | no |
 | PRJEB25636 | PRJEB25636 | C2 | 16 | Unknown (none) | 48 | infection / immune stimulation | no |
 | PRJEB47409 | PRJEB47409 | C2 | 16 | Unknown (none) | 12 | reference / population panel | no |
@@ -164,9 +164,12 @@ similar biological questions in different regions:
 | Seawater exposure of smolts | USA: PRJNA816922 (FW/SW × stress, 35) | Norway: E-MTAB-8276 SP->LL arm (FW vs 24 h SW, 35; D-010) |
 | Rearing environment | Scotland [VERIFY]: PRJNA852873 (RAS vs loch × poly I:C, 24) | – |
 
+**Added later (exploratory; D-019).** PRJNA1116796 (Canada; FW/SW juveniles, gill samples
+treated ex vivo with vehicle or peptides; 48 runs) was reprocessed after the seven-dataset
+results were complete. It adds a region and a third freshwater/seawater contrast.
+
 **Not reprocessed (eligible, documented for follow-up).**
 - PRJNA552604 (Scotland, AGD resistance; 23).
-- PRJNA1116796 (Canada, freshwater/seawater × stress peptides; 48).
 - The Norwegian sets with country-only evidence: PRJNA780199, PRJNA1234164, PRJNA1245613.
 - Three more C1 sets whose sites are anonymised or unnamed: PRJNA517818, PRJEB122990,
   PRJNA1252754.

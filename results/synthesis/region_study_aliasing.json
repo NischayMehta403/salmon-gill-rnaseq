@@ -1,9 +1,9 @@
 {
- "samples": 184,
- "datasets": 7,
- "regions": 6,
- "rank_study_only": 7,
- "rank_study_plus_region": 7,
+ "samples": 200,
+ "datasets": 8,
+ "regions": 7,
+ "rank_study_only": 8,
+ "rank_study_plus_region": 8,
  "region_estimable_given_study": false,
  "datasets_with_more_than_one_region": [],
  "note": "Region is constant within every dataset, so each region indicator is a sum of study indicators: no region effect can be separated from study."

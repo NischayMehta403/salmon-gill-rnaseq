@@ -1,0 +1,3 @@
+contrast	factor	numerator	denominator	n_numerator	n_denominator	genes_tested	padj_lt_0.05	up	down	padj_lt_0.05_abs_lfc_gt_1
+ucn3_vs_control	treatment	ucn3	control	16	16	29425	0	0	0	0
+crfa_vs_control	treatment	crfa	control	16	16	29425	0	0	0	0

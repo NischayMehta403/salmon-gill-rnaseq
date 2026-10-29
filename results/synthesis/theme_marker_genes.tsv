@@ -19,3 +19,13 @@ seawater exposure of smolts	E-MTAB-8276:SW_vs_FW	LOC106575572	sodium/potassium-t
 seawater exposure of smolts	E-MTAB-8276:SW_vs_FW	LOC106602157	sodium/potassium-transporting ATPase subunit alpha-1	3847.18	-0.700484	2.42894e-08
 seawater exposure of smolts	E-MTAB-8276:SW_vs_FW	LOC106610479	sodium/potassium-transporting ATPase subunit alpha-1	3481.72	-0.635028	9.15221e-06
 seawater exposure of smolts	E-MTAB-8276:SW_vs_FW	slc12a2	solute carrier family 12 member 2	3474.1	0.601857	5.03485e-13
+seawater exposure of smolts	PRJNA1116796:SW_vs_FW	LOC100136364	cystic fibrosis transmembrane conductance regulator I	113.286	0.25855	0.532196
+seawater exposure of smolts	PRJNA1116796:SW_vs_FW	LOC100136366	cystic fibrosis transmembrane conductance regulator II	96.5328	-0.293455	0.377879
+seawater exposure of smolts	PRJNA1116796:SW_vs_FW	LOC100136390	sodium/potassium-transporting ATPase subunit alpha-1	1805.06	0.196877	0.449644
+seawater exposure of smolts	PRJNA1116796:SW_vs_FW	LOC100380633	sodium/potassium-transporting ATPase subunit alpha-1	762.042	-0.0427046	0.842219
+seawater exposure of smolts	PRJNA1116796:SW_vs_FW	LOC106562900	solute carrier family 12 member 2	38.3461	-0.286987	0.537501
+seawater exposure of smolts	PRJNA1116796:SW_vs_FW	LOC106574724	sodium/potassium-transporting ATPase subunit alpha-1	992.85	-0.11369	0.328933
+seawater exposure of smolts	PRJNA1116796:SW_vs_FW	LOC106575572	sodium/potassium-transporting ATPase subunit alpha-1	949.353	0.132062	0.740868
+seawater exposure of smolts	PRJNA1116796:SW_vs_FW	LOC106602157	sodium/potassium-transporting ATPase subunit alpha-1	1277.4	0.451559	0.268992
+seawater exposure of smolts	PRJNA1116796:SW_vs_FW	LOC106610479	sodium/potassium-transporting ATPase subunit alpha-1	1112.13	0.462037	0.0995128
+seawater exposure of smolts	PRJNA1116796:SW_vs_FW	slc12a2	solute carrier family 12 member 2	1518.32	0.184513	0.194426

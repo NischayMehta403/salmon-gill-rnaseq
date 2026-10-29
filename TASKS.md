@@ -45,6 +45,8 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` to do · `[!]` blocked (reason 
 - [x] Cross-study synthesis: region/study aliasing (rank 7 = 7, 184 samples); merged PCA
       variance partition; theme pairs ranked among 225 cross-study pairs; seawater marker genes
 - [x] Figures 5–10 (reviewed for overlap and legibility)
+- [x] Exploratory eighth dataset, PRJNA1116796 (Canada, 48 runs; D-019): SW vs FW on vehicle
+      samples (1,856 DEGs; no ionocyte switch); peptide effects within fish (0 DEGs)
 
 ## 7 · Reporting and QA
 - [x] Literature review; screening report; methods & limitations; compute requirements;

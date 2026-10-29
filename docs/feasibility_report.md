@@ -9,7 +9,8 @@ Public RNA-seq data are an obvious way to ask whether Atlantic salmon gill biolo
 between aquaculture regions. We inventoried every *Salmo salar* gill RNA-seq project in the
 NCBI SRA metadata snapshot of 2026-10-27: 38 BioProjects, 4,942 runs. We scored them with a
 transparent rubric, and reprocessed seven datasets from six regions (188 runs) through one
-tested pipeline.
+tested pipeline. An eighth dataset, from Canada (48 runs), was added afterwards as an
+exploratory extension.
 
 Two problems that the metadata did not show came to light:
 - four GSE179972 runs labelled as 7-day gill samples are liver transcriptomes;
@@ -19,21 +20,25 @@ With these handled, the pipeline reproduced published results where they were co
 (4 dpi in GSE179972: 5,159 vs 4,838 DEGs). It also recovered the seawater switch in gill
 ionocyte genes in two regions.
 
-A regional effect was not estimable. Each dataset comes from a single region (design rank 7
-with or without region, 184 samples). Study explained 82–98% of the variance of each of the
+A regional effect was not estimable. Each dataset comes from a single region (design rank 8
+with or without region, 200 samples). Study explained 84–98% of the variance of each of the
 first five principal components of the merged data, and the 3'-end library alone defined the
 first.
 
 Three cross-region theme pairs were fixed before the results were seen. They gave mixed
 answers:
-- **Gill damage (Scotland and Chile): agreement.** Hallmark NES Spearman ρ = 0.54, third of
-  225 cross-study pairs.
+- **Gill damage (Scotland and Chile): agreement.** Hallmark NES Spearman ρ = 0.54, 7th of 248
+  cross-study pairs.
 - **Seawater exposure (USA and Norway): moderate agreement that depends on sampling day.**
   ρ = 0.34, or 0.06–0.67 for single days.
 - **Amoebic gill disease (Ireland and Australia): strong disagreement.** ρ = −0.77, with all
   19 jointly significant pathways in opposite directions. The pattern is consistent with
   design differences: a whole-arch time course against day-0 controls, and lesion biopsies
   against naive fish.
+
+In the exploratory Canadian dataset, seawater fish lacked the ionocyte gene switch. The only
+pathway shifts shared by all three seawater datasets were lower interferon and
+allograft-rejection signatures and higher mTORC1 signalling in seawater.
 
 The public record supports within-study analyses and descriptive cross-study comparisons. It
 does not support regional inference. We describe a study design that would.
@@ -80,6 +85,8 @@ Full methods are in `docs/methods_and_limitations.md`. Provenance is in
 - **Reprocessing.**
   - Seven datasets (188 runs, six regions) went through one Snakemake workflow: first 6 M
     spots per run, fastp, then Salmon against 96,661 RefSeq *S. salar* transcripts.
+  - An eighth dataset (Canada, 48 runs) went through the same workflow later. Its
+    cross-study comparisons are exploratory (D-019).
   - Genes were summarised with tximport, and DESeq2 tested each study's own design (apeglm
     shrinkage, BH adjustment).
   - Enrichment used fgsea on MSigDB Hallmark, GO:BP and Reactome via DIAMOND human
@@ -142,8 +149,8 @@ four C1 datasets contrast:
 
 ### 3.3 Uniform reprocessing and QC
 
-All 188 runs were quantified. No run failed the read-level QC flags (Figure 5;
-`results/tables/dataset_summary.tsv`).
+All 236 runs were quantified: 188 for the seven main datasets and 48 for the Canadian
+extension. No run failed the read-level QC flags (Figure 5; `results/tables/dataset_summary.tsv`).
 
 | Dataset (region) | Runs analysed | Layout | Library | Reads after fastp (median, M) | Mapped (median) | rRNA reads (median) |
 |---|---|---|---|---|---|---|
@@ -154,6 +161,7 @@ All 188 runs were quantified. No run failed the read-level QC flags (Figure 5;
 | PRJNA816922 (USA) | 35 of 35 | single 101 | sense-stranded, **3'-end** | 4.1 | 72.3% | 14.8% |
 | E-MTAB-8276 (Norway) | 35 of 35 | single 101 | stranded, full-length | 6.0 | 82.1% | 2.0% |
 | PRJNA852873 (Scotland [VERIFY]) | 24 of 24 | paired 2 × 150 | unstranded, full-length | 11.9 | 87.1% | 0.9% |
+| PRJNA1116796 (Canada; exploratory) | 16 of 48 (vehicle samples; all 48 in the peptide analysis) | paired 2 × 101 | stranded, full-length | 11.9 | 87.2% | 1.1% |
 
 Three findings came from these checks, not from the metadata:
 
@@ -168,11 +176,11 @@ Three findings came from these checks, not from the metadata:
     on a PC1 that explained 70% of the variance (Talbot et al. 2021).
   - They were excluded. No other run in any dataset was flagged.
 - **PRJNA816922 is a 3'-end library** (D-015). Read starts pile up at the 3' end of
-  transcripts: 60% fall in the last 500 nt, against 9–20% in the other six datasets
+  transcripts: 60% fall in the last 500 nt, against 9–20% in the other seven datasets
   (`results/qc/position_bias.tsv`). Its genes are counted without tximport's length offset.
   The choice changes little (DEG Jaccard 0.96–0.98) but is the correct model.
 - **Library composition varies widely.**
-  - rRNA takes 34–65% of reads in the Chilean dataset, against 0.5–2% in five others, so its
+  - rRNA takes 34–65% of reads in the Chilean dataset, against 0.5–2% in six others, so its
     effective depth is lower.
   - Strandedness also differs between studies.
 
@@ -290,7 +298,19 @@ seawater transfer (PRJNA852873; 24 fish).**
 - **Sex.** All six RAS controls are male. Adjusting for sex lowers the rearing contrast to
   1,212 DEGs but leaves its immune pathways unchanged (D-017).
 
-**Known seawater biology is recovered in both regions** (`results/synthesis/theme_marker_genes.tsv`).
+**Canada: juveniles in fresh water or seawater, gill samples treated ex vivo (PRJNA1116796;
+exploratory, D-019; 16 fish).**
+- **Seawater vs fresh water (vehicle samples, 8 vs 8 fish).** 1,856 DEGs (736 up). Oxidative
+  phosphorylation, fatty-acid metabolism, MYC targets and mTORC1 signalling are higher in
+  seawater. TNF-α/NF-κB, epithelial–mesenchymal transition, coagulation, angiogenesis and the
+  interferon responses are lower.
+- **Peptides.** Urocortin-3 and CRF-a, compared with vehicle within the same fish (16 pairs),
+  change no gene at padj < 0.05.
+- **Context.** No publication was found. How long the seawater fish had been in seawater is
+  not recorded, and every sample was incubated ex vivo before RNA extraction.
+
+**Known seawater biology is recovered in the USA and Norway, but not in the Canadian
+explants** (`results/synthesis/theme_marker_genes.tsv`).
 - **Na+/K+-ATPase α1.** All six paralogues change in the same direction in the two seawater
   contrasts: four rise and two fall. The change is significant for all six in the Norwegian
   set and for three in the US set. This fits the known isoforms of the catalytic α-subunit,
@@ -298,31 +318,37 @@ seawater transfer (PRJNA852873; 24 fish).**
   RefSeq annotation does not label the paralogues a or b.
 - **CFTR II and NKCC1.** CFTR II rises (log2FC 0.75 in the USA set, 1.11 in the Norwegian
   set), as does NKCC1 (`slc12a2`; 0.54 and 0.60).
+- **Canada.** None of these genes changes in the Canadian seawater contrast (all padj > 0.09).
+  The two α1 paralogues that fall in seawater in the USA and Norway rise slightly. The
+  Canadian "seawater" gills therefore lack the ionocyte switch. Possible reasons include a
+  short exposure, a juvenile stage not yet capable of the switch, and the ex vivo incubation.
+  This study cannot tell them apart.
 - **Status of this check.** The marker list was added after the within-study results were
   seen, so this is a positive control, not a pre-specified test.
 
 ### 3.5 Is a regional effect estimable?
 
 **No.** Every reprocessed dataset comes from a single region. On the design matrix of the
-184 analysed samples, adding region indicators to study indicators leaves the rank unchanged
-(7 and 7), so no regional effect can be separated from study
+200 analysed samples (eight datasets, seven regions), adding region indicators to study
+indicators leaves the rank unchanged (8 and 8), so no regional effect can be separated from
+study
 (`results/synthesis/region_study_aliasing.json`). This is a property of the public record,
 not of the analysis. It also holds across all 22 eligible datasets: none is documented as
 sampling more than one region.
 
-**Study dominates the merged data.** Counts from all seven datasets were merged on 22,794
+**Study dominates the merged data.** Counts from all eight datasets were merged on 22,351
 shared genes and analysed with PCA (Figure 10; `results/synthesis/merged_pca_variance_partition.tsv`).
 
 | Merged PC | Variance | Explained by study | Added by condition within study |
 |---|---|---|---|
-| PC1 | 33% | 98% | 1% |
-| PC2 | 11% | 82% | 7% |
-| PC3 | 9% | 96% | 3% |
-| PC4 | 5% | 93% | 6% |
-| PC5 | 5% | 87% | 7% |
+| PC1 | 29% | 98% | 1% |
+| PC2 | 13% | 94% | 4% |
+| PC3 | 10% | 84% | 5% |
+| PC4 | 6% | 94% | 4% |
+| PC5 | 5% | 91% | 7% |
 
 The largest axis separates the one 3'-end library (PRJNA816922) from all other samples. The
-second places the high-rRNA Chilean libraries at one end. The leading structure of the
+second separates the Canadian explant libraries. The leading structure of the
 pooled public data is therefore library protocol and study, not biology. This is why counts
 are not pooled across studies and no batch correction is applied (Nygaard et al. 2016).
 
@@ -330,15 +356,16 @@ are not pooled across studies and no batch correction is applied (Nygaard et al.
 
 Hallmark NES values were compared for the three theme pairs fixed in advance (D-011;
 `results/synthesis/theme_pairs.tsv`; Figure 9). Pathway NES values are not independent, so
-each pair is placed among all 225 cross-study pairs of the 23 main contrasts. The
-background is centred on zero: median ρ = −0.05, interquartile range −0.32 to 0.20
+each pair is placed among all 248 cross-study pairs of the 24 main contrasts, including the
+Canadian one. The background is centred on zero: median ρ = −0.05, interquartile range −0.33
+to 0.21
 (`hallmark_contrast_concordance.tsv`; Figure 8).
 
-| Theme | Contrasts | ρ (NES) | Rank of 225 | Significant in both: same / opposite |
+| Theme | Contrasts | ρ (NES) | Rank of 248 | Significant in both: same / opposite |
 |---|---|---|---|---|
-| Gill damage | Scotland PGD3 vs PGD1 ↔ Chile damaged vs healthy | 0.54 | 3 | 9 / 2 |
-| Seawater | USA SW vs FW ↔ Norway SW vs FW | 0.34 | 27 | 6 / 0 |
-| AGD | Ireland 16 vs 0 dpi ↔ Australia lesion vs naive | −0.77 | 220 | 0 / 19 |
+| Gill damage | Scotland PGD3 vs PGD1 ↔ Chile damaged vs healthy | 0.54 | 7 | 9 / 2 |
+| Seawater | USA SW vs FW ↔ Norway SW vs FW | 0.34 | 33 | 6 / 0 |
+| AGD | Ireland 16 vs 0 dpi ↔ Australia lesion vs naive | −0.77 | 243 | 0 / 19 |
 
 - **Gill damage.** The Scottish and Chilean contrasts share a proliferation and remodelling
   signal: MYC and E2F targets, epithelial–mesenchymal transition, coagulation, oxidative
@@ -363,12 +390,24 @@ background is centred on zero: median ρ = −0.05, interquartile range −0.32 
   Australia is a set of lesion and distal biopsies from established infections against naive
   fish. Geography cannot be separated from either design.
 
+**Exploratory: a third seawater dataset (Canada; D-019).**
+- **USA vs Canada.** The Canadian seawater contrast agrees moderately with the USA one:
+  ρ = 0.33, rank 34 of 248, 12 of 14 jointly significant pathways in the same direction.
+- **Norway vs Canada.** It disagrees with the Norwegian one: ρ = −0.30, rank 178, 4 same and
+  7 opposite.
+- **Common to all three.** Lower interferon-α and interferon-γ responses and allograft
+  rejection, and higher mTORC1 signalling, in seawater. These are the only shifts shared by
+  all three seawater datasets.
+- **Ionocyte genes.** The switch in these genes, seen in the USA and Norway, is absent in
+  Canada (§3.4). So a "seawater vs fresh water" label does not guarantee a comparable
+  physiological state across studies.
+
 ### 3.7 Sensitivity analyses
 
 | Analysis | Result | Record |
 |---|---|---|
 | Depth (6 M spots vs full depth, one run) | log-CPM r = 0.991; 20% of genes with ≥ 10 reads lost | D-012 |
-| Ohnologue mean-collapse instead of max-\|stat\| | Hallmark NES ρ 0.89–0.98 over 23 contrasts (median 0.96) | D-012 |
+| Ohnologue mean-collapse instead of max-\|stat\| | Hallmark NES ρ 0.89–0.98 over 24 contrasts (median 0.96) | D-012 |
 | PRJNA852873 without A25 | RAS poly I:C response 3,476 → 4,207 DEGs | D-012 |
 | E-MTAB-8276 by day | seawater DEGs 4,084 / 838 / 702 on days 68 / 89 / 110 | D-012 |
 | GSE179972 with all 30 runs | 7 dpi 282 → 9,572 DEGs; 4 dpi 5,159 → 1,728 | D-013 |
@@ -415,6 +454,10 @@ the same (Nygaard et al. 2016).
 - **AGD.** Two studies of the same disease disagree completely. The Irish signal appears
   before lesions and at every time point, which suggests that the day-0-only control design,
   not the disease, drives much of it.
+- **Canada.** In the exploratory Canadian dataset, "seawater" gills lack the ionocyte switch
+  that defines seawater acclimation in the other two. A shared label is not a shared
+  physiological state. Exposure time, life stage and sample handling need to be recorded
+  before contrasts can be called matched.
 
 A naive cross-study analysis would have read the AGD disagreement as a regional difference
 in AGD biology between Ireland and Australia. The evidence here does not support that
@@ -452,7 +495,7 @@ need:
 ### 4.2 What the existing data can still support
 
 - **Within-study reanalysis** of any of the 22 eligible datasets, with the checks and the
-  pipeline here. Seven are done. The costs of the others are in
+  pipeline here. Eight are done. The costs of the others are in
   `docs/compute_requirements.md`.
 - **Gene- and pathway-level descriptions** of conserved gill responses that recur across
   independent studies, such as the gill damage programme or the seawater ionocyte switch.
@@ -487,14 +530,16 @@ See `docs/methods_and_limitations.md` §10. The main ones:
 1. **Data found.** Public *S. salar* gill RNA-seq data are plentiful: 38 projects and 4,942
    runs. But most records lack the geographic and design metadata needed for cross-region
    use.
-2. **Reprocessing works.** Uniform reprocessing of seven datasets reproduced published
-   within-study results and known seawater biology. It also uncovered a tissue swap and a
-   protocol difference that the metadata did not show.
+2. **Reprocessing works.** Uniform reprocessing of seven datasets, and one exploratory
+   extension, reproduced published within-study results and known seawater biology. It also
+   uncovered a tissue swap and a protocol difference that the metadata did not show.
 3. **No regional effect.** A regional effect is not estimable from the public record:
    region is aliased with study, and study and protocol dominate the merged data.
 4. **Design, not geography.** Pre-specified cross-region comparisons were descriptive and
    mixed: agreement for gill damage, day-dependent agreement for seawater exposure, and
-   disagreement for AGD that is better explained by design than by geography.
+   disagreement for AGD that is better explained by design than by geography. A third
+   seawater dataset shared only a small core of pathway shifts, without the ionocyte
+   response.
 5. **New data needed.** Answering the regional question needs a purpose-built,
    multi-region study with sites nested in regions, a common stock, time-matched controls,
    one protocol and complete metadata (§4.1).

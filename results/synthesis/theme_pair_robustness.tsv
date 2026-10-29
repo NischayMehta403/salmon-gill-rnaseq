@@ -13,3 +13,5 @@ seawater exposure of smolts	ohnologue mean-collapse	enrichment_mean_collapse	PRJ
 seawater exposure of smolts	Norway day 68 only	enrichment	PRJNA816922:SW_control_vs_FW_control	E-MTAB-8276_byday:SW_vs_FW_d068	50	0.06439375750300119	13	5	8
 seawater exposure of smolts	Norway day 89 only	enrichment	PRJNA816922:SW_control_vs_FW_control	E-MTAB-8276_byday:SW_vs_FW_d089	50	0.6727010804321728	9	9	0
 seawater exposure of smolts	Norway day 110 only	enrichment	PRJNA816922:SW_control_vs_FW_control	E-MTAB-8276_byday:SW_vs_FW_d110	50	0.18300120048019208	9	6	3
+seawater exposure of smolts	exploratory: USA vs Canada	enrichment	PRJNA816922:SW_control_vs_FW_control	PRJNA1116796:SW_vs_FW	50	0.3277310924369748	14	12	2
+seawater exposure of smolts	exploratory: Norway vs Canada	enrichment	E-MTAB-8276:SW_vs_FW	PRJNA1116796:SW_vs_FW	50	-0.3025690276110444	11	4	7

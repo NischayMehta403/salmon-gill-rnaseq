@@ -22,3 +22,4 @@ RAS_polyIC_vs_RAS_control	group	RAS_polyIC	RAS_control	6	6	31672	3476	2461	1015	
 LOCH_polyIC_vs_LOCH_control	group	LOCH_polyIC	LOCH_control	6	6	31672	3988	2560	1428	1728	PRJNA852873	Scotland [VERIFY] · RAS vs loch (PRJNA852873)
 LOCH_control_vs_RAS_control	group	LOCH_control	RAS_control	6	6	31672	1607	1171	436	478	PRJNA852873	Scotland [VERIFY] · RAS vs loch (PRJNA852873)
 LOCH_polyIC_vs_RAS_polyIC	group	LOCH_polyIC	RAS_polyIC	6	6	31057	3029	1708	1321	743	PRJNA852873	Scotland [VERIFY] · RAS vs loch (PRJNA852873)
+SW_vs_FW	salinity	SW	FW	8	8	26144	1856	736	1120	138	PRJNA1116796	Canada · juveniles FW/SW, gill explants (PRJNA1116796)
