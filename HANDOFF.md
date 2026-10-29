@@ -1,7 +1,8 @@
 # Handoff
 
 > For whoever continues this project, whether a person or a new AI session. Last updated:
-> 2026-10-28. Read this with `TASKS.md` (what is done) and `DECISIONS.md` (why).
+> 2026-10-29. Read this with `TASKS.md` (what is done) and `DECISIONS.md` (why).
+> `COMPLETION_REPORT.md` summarises the whole project.
 
 ## 1. Where things stand
 
@@ -44,7 +45,8 @@ After a container reset it is gone. To rebuild:
 1. Create the environments and `work/local_config.yaml` (README §Reproducing, steps 1–2).
 2. Run `workflow/run_staged.sh` (README step 5). It rebuilds the reference from the pinned
    BLAST snapshot, which takes about 15 min including the index. It then re-quantifies every
-   run: about 10 h on 4 cores at 6 M spots (`docs/compute_requirements.md`).
+   run: about 12.5 h on 4 cores at 6 M spots for all eight datasets
+   (`docs/compute_requirements.md` §3).
 3. **If the BLAST snapshot `2026-10-22-01-05-01` has been retired:**
    - Pick a newer snapshot in `config/config.yaml`.
    - Compare its extraction manifest with `data/reference/Salmo_salar_refseq_rna.manifest.tsv.gz`.
@@ -88,8 +90,10 @@ location or the accession.
 ## 4. Decisions that need the repository owner
 
 1. **Licence.** The repository has none. Choose one before sharing the code for reuse.
-2. **Pull request.** The work is on branch `claude/ecstatic-keller-90rc1m`. No pull request has
-   been opened and nothing has been merged into the default branch.
+2. **Pull request.** The work is in pull request #3
+   (https://github.com/NischayMehta403/Portfolio/pull/3), from branch
+   `claude/ecstatic-keller-90rc1m`. It is open and nothing has been merged into the default
+   branch. Merging is your decision.
 3. **Scientific judgement.**
    - Should PRJNA852873 stay labelled "Scotland" until verified? It is currently marked
      [VERIFY] and kept out of any regional statement.

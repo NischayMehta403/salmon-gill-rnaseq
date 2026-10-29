@@ -518,8 +518,8 @@ See `docs/methods_and_limitations.md` §10. The main ones:
 - **Orthology-based enrichment misses teleost-specific genes**, and Hallmark sets describe
   gill cell types poorly.
 - **Several analyses were added after results were seen** (D-013 and D-015 to D-018, the
-  marker genes and the theme-pair variants). They are labelled as such and are not
-  confirmatory.
+  marker genes and the theme-pair variants), and so was the Canadian dataset (D-019). They
+  are labelled as such and are not confirmatory.
 - **Records were not verified from this environment.** GEO, ENA and ArrayExpress pages, and
   the full texts of Lorgen-Ritchie et al. 2024 and the GSE293344 study, could not be opened
   ([VERIFY] items in `HANDOFF.md`).

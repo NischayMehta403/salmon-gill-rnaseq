@@ -54,8 +54,10 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` to do · `[!]` blocked (reason 
 - [x] Feasibility report (manuscript-style draft, `docs/feasibility_report.md`)
 - [x] README with reproduction guide; HANDOFF.md
 - [x] QA pass (tests, large-file check, citations); commit and push
+- [x] Completion report (`COMPLETION_REPORT.md`)
 
 ## 8 · Open (needs the repository owner or wider network access)
 - [ ] [VERIFY] items in `HANDOFF.md` §3 (GEO/ENA/ArrayExpress pages, paywalled papers)
 - [ ] Decide whether to report the GSE179972 liver runs to the authors or GEO (`HANDOFF.md` §4)
-- [ ] Choose a licence; decide on a pull request
+- [ ] Choose a licence
+- [ ] Decide whether to merge pull request #3 into the default branch

@@ -65,7 +65,7 @@ and tested in `tests/test_screening.py`.
 | Class | Datasets | Decision (`data/curated/inclusion_exclusion_log.tsv`) |
 |---|---|---|
 | C1 within-study location/environment contrast | 5 | 2 reprocessed, 3 eligible |
-| C2 within-study differential expression | 17 | 5 reprocessed, 12 eligible |
+| C2 within-study differential expression | 17 | 6 reprocessed (one added later, D-019), 11 eligible |
 | C3 qualitative only | 16 | reference / qualitative use |
 | X excluded | 0 | – |
 

@@ -291,8 +291,10 @@ Design notes:
       the published tables they match.
 12. **Analyses added after the results were seen.** Five sensitivity analyses, the seawater
     marker genes and the theme-pair variants were defined after the main results had been
-    inspected. They test the robustness of what was found and are labelled as post hoc. Only
-    the three theme pairs and the four D-012 analyses were fixed in advance.
+    inspected. They test the robustness of what was found and are labelled as post hoc. The
+    Canadian dataset was also added afterwards, and its cross-study comparisons are
+    exploratory (D-019). Only the three theme pairs and the four D-012 analyses were fixed in
+    advance.
 
 ## 11. Software references
 

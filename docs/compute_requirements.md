@@ -69,7 +69,7 @@ temporary FASTQ.
 
 | Goal | Minimum | Comfortable |
 |---|---|---|
-| Re-run this project as configured (6 M spots) | 4 cores, 8 GB RAM, 40 GB disk, ~11 h | 16 cores, 32 GB RAM, 100 GB disk, ~3 h |
+| Re-run this project as configured (6 M spots, 8 datasets) | 4 cores, 8 GB RAM, 40 GB disk, ~13 h | 16 cores, 32 GB RAM, 100 GB disk, ~3.5 h |
 | Full-depth re-run of the 188 samples | 8 cores, 16 GB RAM, 150 GB disk, ~25 h | 32 cores, 64 GB RAM, 500 GB disk, ~7 h |
 | All 22 eligible datasets (860 samples, 1,248 runs, ~2 TB of archives, 1,134 Gb after the 6 M cap) | 4 cores, ~43 h; or 16 cores, 32 GB RAM, 200 GB disk, ~11 h | an HPC array job, one run per task |
 | Decoy-aware index (genome + transcripts) | roughly 20–30 GB RAM for indexing (*extrapolated*), +20 GB disk | – |

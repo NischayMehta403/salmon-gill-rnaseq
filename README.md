@@ -19,6 +19,7 @@ decisions for the repository owner are in `HANDOFF.md`.
 
 | You want to… | Read |
 |---|---|
+| Get a summary of what was done, found and left open | `COMPLETION_REPORT.md` |
 | Know what data exist and which are usable | `docs/screening_report.md`, `data/curated/dataset_catalogue.tsv` |
 | See the background literature | `docs/literature_review.md` (references checked in `docs/references_verification.tsv`) |
 | Understand the methods and their limits | `docs/methods_and_limitations.md` |
