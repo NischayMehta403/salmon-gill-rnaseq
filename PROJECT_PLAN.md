@@ -51,6 +51,22 @@ first derived within each study.
    platform, and use PCA of a combined matrix *only* to show that study effects dominate.
    Do not batch-correct across studies when region and study are aliased.
 
+## Phase 2 (from 2026-11-13)
+
+Phase 1 answered the brief: the public record supports within-study reanalysis and
+descriptive cross-study comparisons, and it does not support regional inference. Phase 2
+goes deeper on what the same data can still show. Each analysis is specified in
+`DECISIONS.md` before it is run (D-020).
+
+| Extension | Question | Decision |
+|---|---|---|
+| Record verification | Do GEO, ENA, ArrayExpress and the papers confirm the labels and the [VERIFY] items? | D-021 |
+| Ninth dataset | Does a third AGD study, with a severity gradient, support the lesion signature? | D-022 |
+| Genetic provenance and identity | Is region also aliased with genetic lineage? Are "same fish" labels true? | D-023 |
+| Ss4R ohnologues | Do duplicated genes respond alike, and are copy-specific responses reproducible? | D-024 |
+| Variance components and power | How many sites and fish would a regional study need? | D-025 |
+| Lesion signature | Does a local gill-lesion programme replicate across diseases and regions? | D-026 |
+
 ## Out of scope / requires authorisation
 Merging to the default branch, journal submission, creating new repositories, paid compute,
 and changing the cloud environment's network settings.

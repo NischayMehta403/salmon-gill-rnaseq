@@ -323,3 +323,257 @@ reported next to the main results without replacing them.
   seven-dataset numbers in the report are updated where they change.
 - **Not added.** PRJNA552604 (Scotland, AGD). All of its fish are infected and its
   resistance labels are only in a supplement, so it offers no infected-vs-naive contrast.
+
+---
+
+## Phase 2 (from 2026-11-13)
+
+Phase 1 ended with the completion report of 2026-10-29. On 2026-11-13 the repository owner
+asked for the project to be taken further. Entries D-020 to D-026 were written, committed and
+pushed **before** any phase-2 result was computed; the commit that adds them is the record.
+
+### D-020 · Phase 2: scope, network access and the pre-registration rule (2026-11-13) · Active
+- **Scope.** Five extensions:
+  - verification of the dataset records (D-021);
+  - a ninth dataset, PRJNA552604 (D-022);
+  - genetic provenance and sample identity from the reads (D-023);
+  - responses of Ss4R ohnologue pairs (D-024);
+  - variance components and the power of a designed regional study (D-025);
+  - a cross-study replication test of a gill-lesion signature (D-026).
+- **Network.** The owner approved a new cloud environment, "Portfolio", on 2026-11-13. It adds
+  `www.ncbi.nlm.nih.gov`, `eutils.ncbi.nlm.nih.gov`, `ftp.ncbi.nlm.nih.gov`, `www.ebi.ac.uk`,
+  `ftp.ebi.ac.uk`, `aura.abdn.ac.uk` and `datadryad.org` to the hosts of D-002. D-002's
+  "blocked" list therefore no longer holds for NCBI and EBI. Phase-1 results were produced
+  without these hosts and are not changed by this.
+- **Pre-registration rule.** Each entry states its hypotheses, statistics, thresholds and
+  decision rules. Anything decided later is appended to that entry under **Deviations**, with
+  the reason. A pilot may be used to fix a technical parameter (run time, coverage), but only
+  where the entry says so and never by looking at the outcome being tested.
+- **What had been seen when these entries were written.** All phase-1 results: differential
+  expression tables, enrichment, synthesis. Not seen: any genotype; any comparison of
+  ohnologue pairs; any variance component; any gene-set test of a lesion signature; any
+  expression data from PRJNA552604.
+- **Status of the claims.** The questions were chosen after phase 1, partly because of its
+  results. Fixing the tests in advance removes analytic flexibility. It does not make the
+  analyses confirmatory of the original brief. The phase-1 theme pairs (D-011) are unchanged.
+- **Housekeeping, not hypothesis tests.**
+  - The reference built from the BLAST snapshot (D-004) is compared with the official RefSeq
+    transcript file of the same annotation release, by accession and sequence checksum.
+  - PRJNA816922 is re-quantified with `--noLengthCorrection` as a sensitivity analysis to
+    D-015, if compute allows. The main analysis is not replaced.
+
+### D-021 · Record verification against GEO, ENA, ArrayExpress and PubMed (2026-11-13) · Active
+- **What is checked.** Every [VERIFY] item in `HANDOFF.md` §3 and `config/dataset_curation.yaml`,
+  the sample labels of the reprocessed datasets, and the four references not yet verified.
+- **Sources.** GEO series and sample records; BioProject, BioSample, SRA and PubMed through
+  NCBI E-utilities; the ENA portal; BioStudies/ArrayExpress SDRF files; Dryad; the University
+  of Aberdeen repository.
+- **Evidence.** For each item: the URL, the access date and the quoted field, stored under
+  `data/metadata/record_verification/`. Full records are not committed.
+- **Evidence level.** A new level `V4` is added to D-006: the GEO or ArrayExpress record
+  itself was read, and the sample labels used here were compared with it sample by sample.
+- **Rule for conflicts.** If a repository label disagrees with a label used in phase 1, the
+  phase-1 analysis is re-run with the corrected labels. Both versions are reported.
+- **Rule for scores.** Rubric scores that change (C02, C08, C09) are listed with the old and
+  new values. The catalogue and figures 2-4 are regenerated.
+
+### D-022 · Add PRJNA552604 (Scotland, AGD severity) as a ninth dataset (2026-11-13) · Active
+- **Supersedes** the "Not added" note in D-019.
+- **Why now.** Its per-fish phenotypes are in Additional file 3 of Robledo et al. 2020
+  (PMC7106639), and the file's sample IDs equal the SRA sample names (for example `464G`). The
+  dataset gives a third AGD study, from a third region, with a severity gradient. That is
+  what the lesion-signature test (D-026) needs.
+- **Labels.** `condition` (resistant or susceptible), mean gill score, amoebic load (qPCR Ct),
+  weight and length, all from Additional file 3. 23 gill samples: 11 resistant and
+  12 susceptible. Each fish is from a different full-sib family (paper, Methods).
+- **Analysis.** Same pipeline as phase 1. Design `~ condition`; contrast susceptible vs
+  resistant, that is, higher against lower gill score and amoebic load.
+- **Exclusions.** None in advance. The authors removed outliers after a PCA (their Additional
+  file 1) but do not name them, so their exclusions cannot be reproduced. The read-QC and
+  tissue-identity flags of phase 1 apply.
+- **Known confounder.** Susceptible fish were lighter (409 g against 543 g; paper, Results).
+- **Role.** Used in D-023 and D-026 only. It is not added to the D-011 theme pairs, the
+  aliasing check, the merged PCA or the background of cross-study pairs, so that the phase-1
+  synthesis numbers stay as reported. All of its fish are infected, so it has no
+  infected-vs-healthy contrast.
+
+### D-023 · Genetic provenance and sample identity from the RNA-seq reads (2026-11-13) · Active
+- **Question.** Region is aliased with study (phase 1). Is it also aliased with the genetic
+  lineage of the fish? Atlantic salmon has two deeply diverged lineages, European and North
+  American. Farmed stocks are moved between continents, so the rearing country does not give
+  the lineage. Genotypes also allow a check that the rubric could not make: whether runs
+  labelled as the same fish, or as different fish, really are.
+- **Reads.** The first N spots of every run of the nine datasets (259 runs). N is fixed by a
+  pilot on four runs that looks at run time and at the number of sites with enough depth,
+  not at genotypes.
+- **Alignment.** fastp, then bwa-mem2 against one transcript per gene (the longest RefSeq
+  transcript of each gene of the phase-1 reference) plus the mitochondrial genome
+  NC_001960.1. Only alignments with MAPQ ≥ 30 are used.
+- **Target genes.** Genes with a median TPM ≥ 10 in each of the eight phase-1 datasets.
+- **Candidate sites.** Found in a discovery panel: the first four runs of each dataset's
+  sample sheet (36 runs), called jointly with bcftools. Kept: biallelic SNPs in target genes
+  with QUAL ≥ 50 that are at least 5 bp from an indel.
+- **Genotypes.** For every run and candidate site, from the reference and alternative read
+  counts. Depth ≥ 8 is required. Alternative fraction ≤ 0.10 is homozygous reference,
+  0.25-0.75 is heterozygous, ≥ 0.90 is homozygous alternative; anything else is missing.
+- **Site filters.** Call rate ≥ 0.8 over all runs and ≥ 0.5 in every dataset. Sites
+  heterozygous in more than 70% of all called runs are removed, because fixed heterozygosity
+  is the signature of reads from two paralogues.
+- **Anchors.** Datasets whose records state the stock:
+  - North American: PRJNA816922 (USDA National Cold Water Marine Aquaculture Center, Maine)
+    and PRJNA1116796 (LaHave River stock, Nova Scotia);
+  - European: E-MTAB-8276 (AquaGen strain, Norway).
+- **H-G1, lineage is recoverable.** In a PCA of the genotypes, the North American and the
+  European anchors separate completely on one of the first three components. The PCA is
+  fitted on at most eight fish per dataset, and the other runs are projected. If no
+  component separates the anchors, lineage is reported as not resolvable and H-G2 is not
+  assessed.
+- **H-G2, predictions for the other datasets.**
+  - GSE166760 (Tasmania) is North American: the Tasmanian stock was founded from the River
+    Philip, Nova Scotia.
+  - GSE179972 (Ireland), E-MTAB-8855 and PRJNA852873 (Scotland) and PRJNA552604 (Landcatch,
+    Scotland) are European.
+  - PRJNA1244153 (Chile): no prediction. Chilean stocks have Norwegian, Scottish and North
+    American origins.
+- **Ancestry index.** Diagnostic sites are those where the alternative-allele frequency
+  differs by ≥ 0.8 between the European anchor and each North American anchor, in the same
+  direction. For every run outside the anchors, the index is the share of North
+  American-type alleles at those sites. Below 0.25 is called European-like, above 0.75 North
+  American-like, and anything between is reported as intermediate.
+- **Mitochondria.** A consensus per run (depth ≥ 20, major allele ≥ 0.9). Pairwise differences
+  are clustered. Reported: whether the anchors of the two lineages carry separate clades,
+  and where the other datasets fall.
+- **H-G3, identity.** Kinship between two runs is the KING-robust estimate at sites called in
+  both (at least 200). A pair is "the same individual" at ≥ 0.354 and "first-degree" between
+  0.177 and 0.354.
+  - PRJNA1116796: the three runs of each of the 16 labelled fish are the same individual, and
+    no two runs of different labelled fish are.
+  - GSE166760: lesion and distal runs of fish F5, F6 and F8 are the same individual, and no
+    other pair is.
+  - All other datasets: no two runs are the same individual. Any hit is reported as a possible
+    duplicate or label error, and its effect on the differential expression is checked.
+  - PRJNA1244153, discovery: are damaged and non-damaged tissue from the same fish? If three
+    pairs are found, damaged vs non-damaged tissue is also tested paired within fish, as a
+    sensitivity analysis.
+  - GSE179972: whether the four liver runs (D-013) match any gill run is reported, with no
+    prediction.
+- **Use of the result.** Each theme pair is annotated as same-lineage or cross-lineage. No
+  effect of lineage on expression is tested, because lineage is aliased with study.
+- **Limits stated in advance.** RNA-seq genotypes carry allele-specific expression, RNA
+  editing and paralogue errors. The reference is European, so reference bias is expected.
+  There are three anchor datasets and no external reference panel.
+
+### D-024 · Ss4R ohnologue pairs: co-response and its reproducibility across studies (2026-11-13) · Active
+- **Question.** The salmonid whole-genome duplication (Ss4R) left thousands of gene pairs.
+  Phase 1 treated them as a nuisance for pathway analysis (D-012). Here they are the object:
+  do the two copies respond alike in the gill, and when they do not, is the difference
+  reproducible in an independent study?
+- **Map.**
+  - Source: the RefSeq annotation of Ssal_v3.1 (GCF_905237065.1) from the NCBI FTP site:
+    feature table and proteins. One protein per gene, the longest.
+  - Homology: DIAMOND blastp, all against all, E ≤ 1e-10.
+  - Collinearity: MCScanX with default parameters. A pair is kept if both genes are anchors
+    of one collinear block. A gene in several anchor pairs keeps the partner with the highest
+    bit score, so pairs are one-to-one.
+  - Dating with an outgroup: northern pike (*Esox lucius*) RefSeq proteins. A pair is called
+    Ss4R if both copies have the same best pike hit and the two copies are more similar to
+    each other than either is to that pike protein.
+  - Reported: the number of pairs, the distribution of protein identity, and the pairs of
+    chromosomes joined by blocks.
+- **Separability.** Reads are simulated from each copy alone, for three designs: single-end
+  101 bp, paired-end 2 × 150 bp, and single-end 101 bp from the last 500 nt (3'-end
+  libraries). They are quantified with the phase-1 Salmon index. A pair is separable if no
+  more than 5% of the reads of either copy are assigned to the other copy's gene in any
+  design. The main analyses use separable pairs. All pairs are a sensitivity analysis.
+- **Data.** The phase-1 DESeq2 tables of the 24 main contrasts. In a given contrast, a pair
+  is used if both copies have a mean normalised count (baseMean) ≥ 20.
+- **Positive control.** The copy with the higher expression is the same in different
+  datasets: the log ratio of the mean TPM of the two copies correlates between datasets.
+- **Q-O1, co-response.** For each pair with both copies usable in at least 12 contrasts, the
+  profile correlation is the Pearson correlation of the two copies' Wald statistics across
+  the contrasts. Ss4R pairs are compared with random gene pairs matched on the baseMean
+  decile of both members (1,000 random sets). Expectation: ohnologues are more correlated.
+- **Q-O2, sequence.** Spearman correlation between protein identity and the profile
+  correlation. Expectation: positive.
+- **Q-O3, reproducible copy-specific responses.** This is the main test.
+  - For a pair in a contrast, Δ = log2FC(copy A) - log2FC(copy B), with the unshrunken
+    maximum-likelihood estimates. Shrunken estimates are not used: shrinkage is stronger for
+    the less expressed copy, which would create a spurious copy difference of the same sign
+    in every study.
+  - For two contrasts from independent studies, the statistic is the Spearman correlation of
+    Δ across pairs. Under the null hypothesis that copy differences are study-specific noise,
+    it is zero.
+  - The p-value comes from 10,000 permutations that swap the copy labels within pairs in one
+    study. The test is two-sided.
+  - Primary set: all separable pairs usable in both contrasts. Secondary set, descriptive:
+    pairs whose joint response is strong in both studies, |z_A + z_B| / √2 ≥ 3.
+  - Contrast pairs: the three theme pairs of D-011. Exploratory: USA vs Canada and Norway vs
+    Canada seawater contrasts.
+  - Reported with each: the correlation of the pair means between the two studies, so the
+    copy-specific part can be compared with the shared part.
+- **Replicated divergent pairs.** z_Δ = Δ / √(SE_A² + SE_B²). A pair is listed if |z_Δ| ≥ 2.58
+  in both studies with the same sign. The count is compared with the number expected if
+  the two studies were independent.
+- **Interpretation rule.** Bulk tissue cannot separate two causes of a copy-specific
+  response: different regulation within the same cells, or expression of the two copies in
+  different cell types whose proportions change. Both are divergence between ohnologues, and
+  the text will say that they are not distinguished.
+
+### D-025 · Variance components and the power of a designed regional study (2026-11-13) · Active
+- **Question.** Phase 1 concluded that a regional study needs sites nested in regions. How
+  many sites, and how many fish per site?
+- **Data.** Gene counts of phase 1. Genes with a mean count ≥ 20 in the dataset.
+  Expression is log2 counts per million with a prior count of 0.5, after median-of-ratios
+  size factors.
+- **Levels of the "variance ladder".**
+  - Fish: the residual variance of each dataset under its phase-1 design.
+  - Tank: PRJNA852873, three common-garden tanks crossed with four groups.
+  - Site: E-MTAB-8855, three farms, adjusted for the PGD score.
+  - Study: the variance of the mean expression of each dataset's baseline group across the
+    eight phase-1 datasets, for genes tested in all of them. Reported with and without the
+    3'-end dataset.
+- **Estimator.** Method of moments from the mean squares, per gene. Estimates are not
+  truncated at zero for genome-wide means and medians, so those summaries stay unbiased.
+- **H-P1.** For the median gene, the between-site variance is at least as large as the
+  between-fish variance.
+- **Power.** A two-region design with S sites per region and n fish per site. The test is a
+  t-test on site means with 2(S - 1) degrees of freedom. Power is computed for differences
+  of 1.5-fold, 2-fold and 4-fold at α = 0.001, for S from 2 to 12 and n of 3, 6 and 12, over
+  the genome-wide distribution of the two variance components. The formula is checked by
+  simulation.
+- **H-P2.** With three or fewer sites per region, fewer than half of the genes reach 80%
+  power for a 2-fold regional difference, whatever the number of fish per site.
+- **Pseudo-replication.** The false-positive rate of a test that treats fish as the unit is
+  computed from the same variance components, and checked by simulation.
+- **Limits stated in advance.** Three farms and three tanks give two degrees of freedom per
+  gene, so single-gene estimates are very noisy; only genome-wide distributions are
+  interpreted. The farms of E-MTAB-8855 differ in hatchery, date and temperature, which is
+  what "site" means in practice but may not be typical.
+
+### D-026 · A gill-lesion signature and its replication in other studies (2026-11-13) · Active
+- **Question.** Phase 1 found agreement between damaged gills in Scotland and Chile, and
+  disagreement between the two AGD datasets. Is there a local lesion programme that
+  replicates across diseases, regions and laboratories?
+- **Signature.** From GSE166760 (Australia), lesion vs distal tissue of infected fish, in the
+  phase-1 main analysis: genes with adjusted p < 0.05 and |shrunken log2 fold change| ≥ 1.
+  They form an "up" set and a "down" set. Each is capped at the 500 genes with the largest
+  |Wald statistic|.
+- **Test.** fgsea of both sets on the genes of each target contrast, ranked by the Wald
+  statistic. Replication in a contrast means a positive enrichment score for the up set and
+  a negative one for the down set, both with BH-adjusted p < 0.05 over all tested contrasts.
+- **Targets and predictions.**
+  - Chile, damaged vs non-damaged tissue, and damaged tissue vs healthy fish: replication.
+  - PRJNA552604 (Scotland), susceptible vs resistant: replication. Also, across its 23 fish,
+    the module score (mean z-score of the up set minus that of the down set) rises with the
+    mean gill score and falls with the amoebic-load Ct. Spearman tests, one-sided, α = 0.05.
+  - Scotland E-MTAB-8855, PGD 3 vs PGD 1: no prediction. The contrast had no significant
+    gene in phase 1.
+  - Ireland, 16 dpi vs 0 dpi, and 14, 7 and 4 dpi: no prediction, tested two-sided. Phase 1
+    found opposite pathway directions.
+- **Negative controls.** The seawater contrasts (USA, Norway, Canada), the poly I:C contrasts
+  (PRJNA852873) and the handling-stress contrasts (USA). No replication is expected.
+- **Replicated core.** Signature genes that are also significant, with the same sign, in a
+  Chilean lesion contrast. The list is reported with RefSeq product names.
+- **Limit stated in advance.** The signature and the Chilean targets were chosen after
+  phase 1 had shown pathway-level agreement between damaged gills. Only PRJNA552604 is a
+  dataset that had not been analysed in any form.
