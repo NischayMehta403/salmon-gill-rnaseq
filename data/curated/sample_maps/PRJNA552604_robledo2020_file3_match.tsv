@@ -1,0 +1,24 @@
+run	sample_name	condition	finclip	gill_score_1	gill_score_2	mean_gill_score	weight_g	length_mm	amoebic_load_ct	match_rule	source
+SRR9642615	538G	resistant	B402_00538	3.0	3.0	3.0	363	317	41.08	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642617	531G	susceptible	B402_00531	4.0	4.0	4.0	481	374	26.93	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642619	532G	resistant	B402_00532	2.5	3.0	2.75	707	396	46.6	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642621	513G	resistant	B402_00513	3.0	3.0	3.0	494	357	36.95	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642623	524G	resistant	B402_00524	3.0	3.0	3.0	671	411	36.21	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642625	561G	resistant	B402_00561	3.0	3.0	3.0	701	396	36.35	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642627	559G	resistant	B402_00559	3.0	3.0	3.0	500	352	37.26	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642629	558G	susceptible	B402_00558	4.0	4.0	4.0	457	358	27.05	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642631	557G	susceptible	B402_00557	4.5	4.5	4.5	260	308	26.59	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642633	554G	susceptible	B402_00554	4.0	4.0	4.0	332	321	28.02	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642635	551G	susceptible	B402_00551	4.0	4.0	4.0	472	358	26.92	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642637	547G	resistant	B402_00547	3.0	3.0	3.0	570	388	38.65	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642639	544G	susceptible	B402_00544	4.0	4.0	4.0	301	296	25.25	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642641	501G	susceptible	B402_00501	4.5	4.5	4.5	482	386	22.39	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642643	505G	resistant	B402_00505	3.0	3.0	3.0	628	388	36.5	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642645	506G	susceptible	B402_00506	4.5	4.0	4.25	341	320	26.72	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642647	507G	resistant	B402_00507	3.0	3.0	3.0	481	372	33.07	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642649	511G	resistant	B402_00511	3.0	3.0	3.0	529	367	34.51	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642652	493G	susceptible	B402_00493	4.0	4.0	4.0	334	328	23.96	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642654	495G	susceptible	B402_00495	4.0	4.0	4.0	435	344	27.56	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642656	464G	resistant	B402_00464	2.5	3.0	2.75	365	327	34.72	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642658	468G	susceptible	B402_00468	4.0	4.0	4.0	422	351	22.82	SRA sample name equals the ID column	PMC7106639 Additional file 3
+SRR9642660	498G	susceptible	B402_00498	4.0	4.5	4.25	595	388	27.67	SRA sample name equals the ID column	PMC7106639 Additional file 3

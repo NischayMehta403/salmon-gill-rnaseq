@@ -13,7 +13,7 @@ LOCAL=()
 if [[ "${1:-}" == "--local-config" ]]; then LOCAL=(--configfile config/config.yaml "$2"); shift 2; fi
 SNAKEMAKE=${SNAKEMAKE:-snakemake}
 DATASETS=("$@")
-[[ ${#DATASETS[@]} -eq 0 ]] && DATASETS=(GSE179972 PRJNA816922 E-MTAB-8276 E-MTAB-8855 PRJNA1244153 PRJNA852873 GSE166760 PRJNA1116796)
+[[ ${#DATASETS[@]} -eq 0 ]] && DATASETS=(GSE179972 PRJNA816922 E-MTAB-8276 E-MTAB-8855 PRJNA1244153 PRJNA852873 GSE166760 PRJNA1116796 PRJNA552604)
 for aid in "${DATASETS[@]}"; do
   echo "== $(date -u +%FT%TZ) start $aid"
   # Targets come first: --configfile takes a variable number of values.

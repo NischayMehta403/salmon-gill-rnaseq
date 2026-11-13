@@ -43,6 +43,8 @@ analyses:
   - config/analyses/PRJNA1244153.yaml
   - config/analyses/E-MTAB-8276.yaml
   - config/analyses/PRJNA1116796.yaml
+  # Phase 2 (D-022): used by the phase-2 analyses, not by the phase-1 synthesis
+  - config/analyses/PRJNA552604.yaml
   # Sensitivity analyses (not part of the cross-study synthesis)
   - config/sensitivity/PRJNA852873_noA25.yaml
   - config/sensitivity/E-MTAB-8276_byday.yaml

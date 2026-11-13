@@ -188,9 +188,27 @@ def prjna1116796(inv: pd.DataFrame, **_) -> tuple[pd.DataFrame, pd.DataFrame]:
     return s, pd.DataFrame(columns=["run", "reason"])
 
 
+def prjna552604(inv: pd.DataFrame, tables_dir: Path, **_) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """PRJNA552604 (Robledo et al. 2020; Landcatch stock, AGD challenge at Machrihanish,
+    Scotland). All fish are infected. Resistance class, gill scores, amoebic load (qPCR Ct;
+    a high Ct is a low load), weight and length come from the paper's Additional file 3,
+    whose sample IDs equal the SRA sample names (DECISIONS.md D-022)."""
+    d = _runs(inv, "PRJNA552604")
+    s = _base(d)
+    s["sample_name"] = d["sample_name"].values
+    m = pd.read_csv(tables_dir / "PRJNA552604_robledo2020_file3_match.tsv", sep="\t")
+    cols = ["run", "condition", "mean_gill_score", "amoebic_load_ct", "weight_g", "length_mm", "finclip"]
+    s = s.merge(m[cols], on="run", how="left", validate="1:1")
+    if s.condition.isna().any():
+        raise ValueError("PRJNA552604: a run has no phenotype row")
+    s["sample_id"] = "F" + s.pop("sample_name")
+    s["label_source"] = "Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name"
+    return s, pd.DataFrame(columns=["run", "reason"])
+
+
 BUILDERS = {"E-MTAB-8855": emtab8855, "GSE179972": gse179972, "GSE166760": gse166760,
             "PRJNA852873": prjna852873, "PRJNA816922": prjna816922, "PRJNA1244153": prjna1244153,
-            "E-MTAB-8276": emtab8276, "PRJNA1116796": prjna1116796}
+            "E-MTAB-8276": emtab8276, "PRJNA1116796": prjna1116796, "PRJNA552604": prjna552604}
 
 
 def main(argv=None) -> int:

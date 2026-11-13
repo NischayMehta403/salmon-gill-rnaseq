@@ -1,0 +1,17 @@
+# PRJNA552604 (Robledo et al. 2020, BMC Genomics 21:271; PMC7106639). Landcatch stock; AGD
+# challenge by cohabitation at the Marine Environmental Research Laboratory, Machrihanish,
+# Scotland. All 23 fish are infected; each is from a different full-sib family. Resistant
+# (n = 11) and susceptible (n = 12) fish were chosen on mean gill score and amoebic load
+# (the paper's Additional file 3). Susceptible fish are the more severely affected: mean
+# gill score 4.12 against 2.92. They were also lighter (409 g against 543 g).
+# Added on 2026-11-13 (DECISIONS.md D-022). Used in the phase-2 analyses only; it is not
+# part of the D-011 theme pairs or of the phase-1 synthesis.
+id: PRJNA552604
+bioproject: PRJNA552604
+sample_sheet: data/curated/sample_sheets/PRJNA552604.tsv
+design: "~ condition"
+factors:
+  condition: {levels: [resistant, susceptible]}
+contrasts:
+  - {name: susceptible_vs_resistant, factor: condition, numerator: susceptible, denominator: resistant}
+min_group_size: 11

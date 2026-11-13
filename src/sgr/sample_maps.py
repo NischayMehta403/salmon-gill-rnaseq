@@ -8,6 +8,8 @@ precision the paper prints); otherwise the builder fails.
   given as exact integers -> PRJNA745995 (GSE179972).
 * Botwright et al. 2021 (PMC8202022), Supplementary Table 1: paired-end reads (M), given
   to 0.01 M -> PRJNA701915 (GSE166760).
+* Robledo et al. 2020 (PMC7106639), Additional file 3: phenotypes per sample. Its sample
+  IDs equal the SRA sample names, so no read-count matching is needed -> PRJNA552604.
 Supplementary files are read from the PMC open-access bucket (CC BY licences).
 """
 from __future__ import annotations
@@ -57,6 +59,28 @@ def botwright_table1() -> pd.DataFrame:
     return t
 
 
+def robledo_additional_file3() -> pd.DataFrame:
+    raw = pd.read_excel(io.BytesIO(httprange.get(f"{PMC}/PMC7106639.1/12864_2020_6694_MOESM3_ESM.xlsx")))
+    t = raw.rename(columns={"ID": "sample_name", "Tissue": "tissue", "Condition": "condition",
+                            "First gill score": "gill_score_1", "Second gill score": "gill_score_2",
+                            "mean gill score": "mean_gill_score", "Weight": "weight_g",
+                            "Length": "length_mm", "Ct": "amoebic_load_ct"})
+    t["condition"] = t.condition.str.lower()
+    if not set(t.condition) <= {"resistant", "susceptible"}:
+        raise ValueError("unexpected condition labels in Robledo Additional file 3")
+    return t
+
+
+def match_robledo(inv: pd.DataFrame) -> pd.DataFrame:
+    s = inv[inv.bioproject == "PRJNA552604"][["acc", "sample_name"]].rename(columns={"acc": "run"})
+    t = robledo_additional_file3()
+    m = s.merge(t[t.tissue == "Gill"], on="sample_name", how="left", validate="1:1")
+    if m.condition.isna().any():
+        raise ValueError("a PRJNA552604 gill run has no row in Robledo Additional file 3")
+    return m.drop(columns="tissue").assign(
+        match_rule="SRA sample name equals the ID column", source="PMC7106639 Additional file 3")
+
+
 def match_talbot(inv: pd.DataFrame) -> pd.DataFrame:
     s = inv[inv.bioproject == "PRJNA745995"][["acc", "spots"]].rename(columns={"acc": "run"})
     t = talbot_table_s1()
@@ -89,7 +113,8 @@ def main(argv=None) -> int:
     inv = pd.read_csv(args.inventory, sep="\t")
     args.out_dir.mkdir(parents=True, exist_ok=True)
     for name, fn in [("PRJNA745995_talbot2021_tableS1_match.tsv", match_talbot),
-                     ("PRJNA701915_botwright2021_table1_match.tsv", match_botwright)]:
+                     ("PRJNA701915_botwright2021_table1_match.tsv", match_botwright),
+                     ("PRJNA552604_robledo2020_file3_match.tsv", match_robledo)]:
         m = fn(inv)
         m.to_csv(args.out_dir / name, sep="\t", index=False)
         log.info("%s: %d runs matched", name, len(m))

@@ -1,0 +1,9 @@
+# Genotyping and synteny tools for the phase-2 analyses (DECISIONS.md D-023, D-024).
+# Exact build: envs/lock/sgr-geno.linux-64.explicit.txt
+name: sgr-geno
+channels: [conda-forge, bioconda]
+dependencies:
+  - bwa-mem2=2.2.1
+  - samtools=1.22
+  - bcftools=1.22
+  - mcscanx

@@ -1,0 +1,24 @@
+sample_id	run	biosample	layout	read_length	spots	mbytes	condition	mean_gill_score	amoebic_load_ct	weight_g	length_mm	finclip	label_source
+F464G	SRR9642656	SAMN12213749	PAIRED	150.0	36951142	1971.0	resistant	2.75	34.72	365	327	B402_00464	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F468G	SRR9642658	SAMN12213751	PAIRED	150.0	40724743	2128.0	susceptible	4.0	22.82	422	351	B402_00468	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F493G	SRR9642652	SAMN12213753	PAIRED	150.0	44952138	2362.0	susceptible	4.0	23.96	334	328	B402_00493	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F495G	SRR9642654	SAMN12213755	PAIRED	150.0	43608623	2261.0	susceptible	4.0	27.56	435	344	B402_00495	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F498G	SRR9642660	SAMN12213757	PAIRED	150.0	47292221	2499.0	susceptible	4.25	27.67	595	388	B402_00498	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F501G	SRR9642641	SAMN12213759	PAIRED	150.0	41705981	2165.0	susceptible	4.5	22.39	482	386	B402_00501	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F505G	SRR9642643	SAMN12213761	PAIRED	150.0	34950228	1832.0	resistant	3.0	36.5	628	388	B402_00505	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F506G	SRR9642645	SAMN12213763	PAIRED	150.0	40693853	2138.0	susceptible	4.25	26.72	341	320	B402_00506	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F507G	SRR9642647	SAMN12213765	PAIRED	150.0	45792099	2405.0	resistant	3.0	33.07	481	372	B402_00507	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F511G	SRR9642649	SAMN12213767	PAIRED	150.0	46520885	2430.0	resistant	3.0	34.51	529	367	B402_00511	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F513G	SRR9642621	SAMN12213769	PAIRED	150.0	34594953	1828.0	resistant	3.0	36.95	494	357	B402_00513	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F524G	SRR9642623	SAMN12213771	PAIRED	150.0	39635261	2050.0	resistant	3.0	36.21	671	411	B402_00524	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F531G	SRR9642617	SAMN12213773	PAIRED	150.0	31835889	1687.0	susceptible	4.0	26.93	481	374	B402_00531	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F532G	SRR9642619	SAMN12213775	PAIRED	150.0	47549655	2522.0	resistant	2.75	46.6	707	396	B402_00532	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F538G	SRR9642615	SAMN12213777	PAIRED	150.0	35794214	1895.0	resistant	3.0	41.08	363	317	B402_00538	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F544G	SRR9642639	SAMN12213779	PAIRED	150.0	46703798	2488.0	susceptible	4.0	25.25	301	296	B402_00544	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F547G	SRR9642637	SAMN12213781	PAIRED	150.0	37789419	2005.0	resistant	3.0	38.65	570	388	B402_00547	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F551G	SRR9642635	SAMN12213783	PAIRED	150.0	41205897	2219.0	susceptible	4.0	26.92	472	358	B402_00551	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F554G	SRR9642633	SAMN12213785	PAIRED	150.0	46985929	2459.0	susceptible	4.0	28.02	332	321	B402_00554	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F557G	SRR9642631	SAMN12213787	PAIRED	150.0	46609634	2439.0	susceptible	4.5	26.59	260	308	B402_00557	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F558G	SRR9642629	SAMN12213789	PAIRED	150.0	39996489	2149.0	susceptible	4.0	27.05	457	358	B402_00558	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F559G	SRR9642627	SAMN12213791	PAIRED	150.0	34739486	1861.0	resistant	3.0	37.26	500	352	B402_00559	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
+F561G	SRR9642625	SAMN12213793	PAIRED	150.0	42020025	2207.0	resistant	3.0	36.35	701	396	B402_00561	Robledo et al. 2020 Additional file 3, sample ID equals the SRA sample name
