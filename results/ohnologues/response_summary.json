@@ -1,0 +1,30 @@
+{
+ "pairs_in_map": 10288,
+ "separable_pairs": 9720,
+ "contrasts": 24,
+ "expression_dominance_rho_median": 0.7730543661381514,
+ "expression_dominance_rho_range": [
+  0.6314884518083359,
+  0.9194524829581255
+ ],
+ "profile_pairs": 5073,
+ "profile_correlation_median": 0.5519339462666943,
+ "profile_correlation_quartiles": [
+  0.28355958037349793,
+  0.7515569301846132
+ ],
+ "random_pairs_median_mean": 0.004488481640184485,
+ "random_pairs_median_max": 0.02414031170055977,
+ "random_sets": 1000,
+ "random_sets_at_or_above_observed": 0,
+ "identity_vs_profile_rho": 0.1893085317197862,
+ "identity_vs_profile_pairs": 5073,
+ "background_contrast_pairs": 248,
+ "background_corr_copy_difference_vs_pair_means": 0.8718418552735502,
+ "background_slope_copy_difference_on_pair_means": 0.4789141208134376,
+ "background_rho_copy_difference_median": -0.025501492263840866,
+ "background_rho_copy_difference_iqr": [
+  -0.11350430044524767,
+  0.05004117827757133
+ ]
+}

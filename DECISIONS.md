@@ -527,6 +527,17 @@ pushed **before** any phase-2 result was computed; the commit that adds them is 
   response: different regulation within the same cells, or expression of the two copies in
   different cell types whose proportions change. Both are divergence between ohnologues, and
   the text will say that they are not distinguished.
+- **Deviations and additions.**
+  - *Annotation (before the map was built).* The annotation used is that of fSalSal1
+    (GCF_965601325.2), not Ssal_v3.1, because the phase-1 gene set belongs to it (D-027).
+  - *"More similar" is measured as percent identity* of the best DIAMOND alignment. The
+    number of pairs that also pass with bit scores is reported next to it.
+  - *Added after the first results, as context.* The correlation of copy differences is also
+    computed for all 248 pairs of contrasts from two different studies, so the theme pairs
+    can be ranked against a background, as in phase 1.
+  - *Added after the first results, as a robustness check.* The main test is repeated on
+    pairs whose copies differ less than two-fold in mean TPM in both datasets, to see whether
+    unequal expression of the two copies drives the result.
 
 ### D-025 · Variance components and the power of a designed regional study (2026-11-13) · Active
 - **Question.** Phase 1 concluded that a regional study needs sites nested in regions. How

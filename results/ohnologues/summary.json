@@ -1,0 +1,20 @@
+{
+ "protein_coding_genes": 42779,
+ "collinear_blocks": 326,
+ "anchor_pairs_one_to_one": 14515,
+ "same_pike_hit": 13801,
+ "ss4r_pairs": 10288,
+ "ss4r_pairs_also_by_bitscore": 8798,
+ "ss4r_identity_quartiles": [
+  87.6,
+  93.5,
+  97.4
+ ],
+ "other_identity_quartiles": [
+  75.6,
+  87.8,
+  94.1
+ ],
+ "ss4r_pairs_between_chromosomes": 10235,
+ "blocks_called_ss4r": 121
+}

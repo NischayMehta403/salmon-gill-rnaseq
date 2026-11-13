@@ -1,0 +1,2 @@
+contrast	factor	numerator	denominator	n_numerator	n_denominator	genes_tested	padj_lt_0.05	up	down	padj_lt_0.05_abs_lfc_gt_1
+polyIC_vs_control	stim	polyIC	control	6	6	29829	3699	2449	1250	1587

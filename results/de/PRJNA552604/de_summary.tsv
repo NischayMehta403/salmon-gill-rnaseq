@@ -1,0 +1,2 @@
+contrast	factor	numerator	denominator	n_numerator	n_denominator	genes_tested	padj_lt_0.05	up	down	padj_lt_0.05_abs_lfc_gt_1
+susceptible_vs_resistant	condition	susceptible	resistant	12	11	23896	9	3	6	6

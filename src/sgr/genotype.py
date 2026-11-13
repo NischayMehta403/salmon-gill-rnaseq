@@ -254,19 +254,23 @@ def mito_distance(cons: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
 def core_positions(cons: np.ndarray, min_runs: float = 0.9) -> np.ndarray:
     """Positions with a consensus base in at least ``min_runs`` of the runs. Libraries differ
     in which parts of the mitochondrial genome they cover, so runs are compared on these."""
-    return (cons != "N").mean(0) >= min_runs
+    return (cons != "N").mean(0) >= min_runs if len(cons) else np.zeros(cons.shape[1], dtype=bool)
 
 
-def mito_clades(cons: np.ndarray, min_core_called: float = 0.8) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+def mito_clades(cons: np.ndarray, min_called: int = 100,
+                min_core_called: float = 0.8) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Two top-level clades (average linkage on differences per kb of core sequence) and
-    haplotype numbers (runs with no difference on the core share a haplotype). Runs with a
-    consensus at fewer than ``min_core_called`` of the core positions get -1.
-    Returns (clade, haplotype, core mask)."""
+    haplotype numbers (runs with no difference on the core share a haplotype).
+
+    Runs with a consensus at fewer than ``min_called`` positions are set aside before the
+    core is defined, so a failed run cannot empty it. Runs with a consensus at fewer than
+    ``min_core_called`` of the core positions get -1. Returns (clade, haplotype, core mask)."""
     from scipy.cluster.hierarchy import fcluster, linkage
     from scipy.spatial.distance import squareform
-    core = core_positions(cons)
+    usable = (cons != "N").sum(1) >= min_called
+    core = core_positions(cons[usable])
     c = cons[:, core]
-    ok = (c != "N").mean(1) >= min_core_called if core.any() else np.zeros(len(cons), dtype=bool)
+    ok = usable & ((c != "N").mean(1) >= min_core_called if core.any() else False)
     clade = np.full(len(cons), -1)
     hap = np.full(len(cons), -1)
     if ok.sum() < 2:
@@ -274,8 +278,7 @@ def mito_clades(cons: np.ndarray, min_core_called: float = 0.8) -> tuple[np.ndar
     diff, shared = mito_distance(c[ok])
     d = diff / np.maximum(shared, 1) * 1000
     np.fill_diagonal(d, 0)
-    z = linkage(squareform(d, checks=False), method="average")
-    clade[ok] = fcluster(z, t=2, criterion="maxclust")
+    clade[ok] = fcluster(linkage(squareform(d, checks=False), method="average"), t=2, criterion="maxclust")
     hap[ok] = fcluster(linkage(squareform(diff, checks=False), method="single"), t=0.5, criterion="distance")
     return clade, hap, core
 
