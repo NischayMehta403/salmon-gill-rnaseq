@@ -7,7 +7,7 @@ PRJNA509327	PRJNA509327	C3_qualitative	8	G4_min_gill_samples; G6_sample_resoluti
 PRJEB25636	PRJEB25636	C2_within_study_de	16		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
 PRJNA517818	PRJNA517818	C1_within_study_location	17		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
 PRJEB34224	E-MTAB-8276	C2_within_study_de	19		True	included - analysed	eligible and selected for reprocessing; SP->LL photoperiod arm only (35 of 167 samples; D-010)
-PRJNA552604	PRJNA552604	C2_within_study_de	18		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
+PRJNA552604	PRJNA552604	C2_within_study_de	20		True	included - analysed	eligible and selected for reprocessing; added in phase 2 for the lesion-signature and genotype analyses; not part of the phase-1 synthesis (D-022)
 PRJEB37113	E-MTAB-8855	C1_within_study_location	22		True	included - analysed	eligible and selected for reprocessing
 PRJNA552428	PRJNA552428	C2_within_study_de	14		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
 PRJNA670709	PRJNA670709	C2_within_study_de	13		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
@@ -27,13 +27,13 @@ PRJEB47441	PRJEB47441	C3_qualitative	8		False	qualitative use only	conditions no
 PRJEB45301	PRJEB45301	C2_within_study_de	14		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
 PRJEB60388	E-MTAB-12723	C3_qualitative	8		False	qualitative use only	conditions not recoverable from records (C03 = 0)
 PRJNA1004542	PRJNA1004542	C3_qualitative	9		False	qualitative use only	conditions not recoverable from records (C03 = 0)
-PRJNA852873	PRJNA852873	C1_within_study_location	18		True	included - analysed	eligible and selected for reprocessing
-PRJNA1116796	PRJNA1116796	C2_within_study_de	18		True	included - analysed	eligible and selected for reprocessing; added as an exploratory eighth dataset; vehicle samples for SW vs FW, peptides within fish (D-019)
+PRJNA852873	PRJNA852873	C1_within_study_location	22		True	included - analysed	eligible and selected for reprocessing
+PRJNA1116796	PRJNA1116796	C2_within_study_de	20		True	included - analysed	eligible and selected for reprocessing; added as an exploratory eighth dataset; vehicle samples for SW vs FW, peptides within fish (D-019)
 PRJNA1178875	PRJNA1178875	C3_qualitative	11		False	qualitative use only	conditions not recoverable from records (C03 = 0)
 PRJNA1234164	PRJNA1234164	C2_within_study_de	15		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
 PRJNA1245613	PRJNA1245613	C2_within_study_de	14		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
 PRJNA1252754	PRJNA1252754	C1_within_study_location	13		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget
 PRJNA1277115	PRJNA1277115	C3_qualitative	10		False	qualitative use only	conditions not recoverable from records (C03 = 0)
-PRJNA1244153	GSE293344	C2_within_study_de	15		True	included - analysed	eligible and selected for reprocessing
+PRJNA1244153	GSE293344	C2_within_study_de	16		True	included - analysed	eligible and selected for reprocessing
 PRJEB66191	PRJEB66191	C3_qualitative	9		False	qualitative use only	conditions not recoverable from records (C03 = 0)
 PRJEB122990	PRJEB122990	C1_within_study_location	17		False	eligible - not analysed	eligible; not reprocessed within this session's compute budget

@@ -108,7 +108,8 @@ PRJEB34224:
     - {citation: "Iversen M, et al. (2020) PLoS One 15:e0227496", doi: 10.1371/journal.pone.0227496, pmcid: PMC7141700, evidence: "E-MTAB-8276 in Data Availability (PMC full text)"}
     - {citation: "Iversen M, et al. (2021) G3 11:jkab072", doi: 10.1093/g3journal/jkab072, pmcid: PMC8049429, evidence: "E-MTAB-8276 in Data Availability (PMC full text)"}
     - {citation: "West AC, et al. (2021) Front Immunol 12:669889", doi: 10.3389/fimmu.2021.669889, pmcid: PMC8129531, evidence: "PRJEB34224 stated for bulk RNA-seq (PMC full text)"}
-  verification: "V3"
+  verification: "V4"
+  record_check: "ArrayExpress SDRF E-MTAB-8276: 35 of 35 labels identical (2026-11-13)"
   author_reference: "STAR + HTSeq (Iversen 2020); ICSASG_v2 annotation (Iversen 2021)"
   context: "smoltification - photoperiod history and 24 h seawater challenge"
   theme: "smoltification / seawater"
@@ -129,19 +130,22 @@ PRJNA552604:
   author_reference: "ICSASG_v2 (GCF_000233375.1); STAR and kallisto, NCBI Annotation Release 100"
   context: "AGD challenge; genetic resistance (phenotypes in the paper's Additional file 3)"
   theme: "amoebic gill disease"
-  design: "all 23 gill samples AGD-infected; resistant vs susceptible labels not in SRA records"
+  design: "all 23 gill samples AGD-infected; resistant (11) vs susceptible (12), with gill score and amoebic load per fish, from the paper's Additional file 3 (sample IDs equal the SRA sample names)"
   stage: "post-smolt (~18 months)"
   geography: {stock: "Landcatch breeding programme (UK)", site: "University of Stirling Marine Environmental Research Laboratory, Machrihanish, Scotland", country: United Kingdom, evidence: "PMC7106639 Methods"}
   region: "Scotland"
-  confounders: [resistance phenotype must be taken from the supplement]
-  scores: {C01: 1, C02: 3, C03: 1, C04: 2, C06: 2, C08: 2, C09: 1, C10: 2, C11: 0}
+  confounders: ["susceptible fish were lighter (409 g vs 543 g)", "no uninfected controls"]
+  scores: {C01: 1, C02: 3, C03: 2, C04: 2, C06: 2, C08: 2, C09: 2, C10: 2, C11: 0}
+  analysed: true
+  analysis_note: "added in phase 2 for the lesion-signature and genotype analyses; not part of the phase-1 synthesis (D-022)"
 
 PRJEB37113:
   label: "E-MTAB-8855"
   linked: {E-MTAB-8855: "ENA sample submitter_id 'E-MTAB-8855:Sample N' (SRA snapshot)"}
   publication:
     - {citation: "Król E, et al. (2020) Front Genet 11:610", doi: 10.3389/fgene.2020.00610, pmcid: PMC7316992, evidence: "E-MTAB-8855 in Data Availability (PMC full text)"}
-  verification: "V3"
+  verification: "V4"
+  record_check: "ArrayExpress SDRF E-MTAB-8855: 44 of 44 labels identical; fish 95 (S44) is the library the authors removed (2026-11-13)"
   author_reference: "ICSASG_v2 (GCF_000233375.1); Flexbar + HISAT2; edgeR GLMM"
   context: "sea-farmed fish; proliferative / multifactorial gill disease scored by PGD"
   theme: "multifactorial / complex gill disease"
@@ -160,7 +164,7 @@ PRJEB37113:
 
 PRJNA552428:
   label: "PRJNA552428"
-  context: "juvenile gill and skin; infected vs control (pathogen not stated in record) [VERIFY]"
+  context: "juvenile gill and skin; infected vs control (pathogen not stated; the BioProject title is 'Salmon rearing density RNAseq', Bangor University)"
   theme: "infection / immune stimulation"
   design: "disease (infected 16 / control 16)"
   stage: "juvenile"
@@ -183,10 +187,10 @@ PRJNA670709:
 
 PRJNA701613:
   label: "GSE166686"
-  linked: {GSE166686: "design and platform match West et al. 2021 (8 samples = duplicates x T1-T4; 10x v3 reads 28 + 105 bp; NextSeq 500) [VERIFY GSE-to-BioProject link on GEO]"}
+  linked: {GSE166686: "the GEO series record lists BioProject PRJNA701613 and PubMed 34017342 (read 2026-11-13); 8 samples = duplicates x T1-T4"}
   publication:
     - {citation: "West AC, et al. (2021) Front Immunol 12:669889", doi: 10.3389/fimmu.2021.669889, pmcid: PMC8129531, evidence: "GSE166686 in Methods (PMC full text)"}
-  verification: "V2"
+  verification: "V3"
   context: "single-nucleus RNA-seq of gill through smoltification and 24 h seawater (labelled bulk TRANSCRIPTOMIC in SRA)"
   theme: "smoltification / seawater"
   design: "photoperiod history T1-T4 (duplicates)"
@@ -201,7 +205,8 @@ PRJNA701915:
   linked: {GSE166760: "11 gill libraries matched to Botwright et al. Supplementary Table 1 by read-pair count; paper states GSE166760"}
   publication:
     - {citation: "Botwright NA, et al. (2021) Front Immunol 12:672700", doi: 10.3389/fimmu.2021.672700, pmcid: PMC8202022, evidence: "GSE166760 in Data Availability (PMC full text); read-count match"}
-  verification: "V3"
+  verification: "V4"
+  record_check: "GEO sample records GSE166760: 11 of 11 labels identical; the 3 excluded runs are 'unmapped host data' libraries (2026-11-13)"
   author_reference: "ICSASG_v2; HISAT2 + HTSeq (reverse-stranded counting)"
   context: "amoebic gill disease; dual host-parasite RNA-seq of lesion biopsies"
   theme: "amoebic gill disease"
@@ -221,7 +226,8 @@ PRJNA745995:
   linked: {GSE179972: "30/30 runs match Talbot et al. Supplementary Table S1 by exact read-pair count; paper states GSE179972"}
   publication:
     - {citation: "Talbot A, et al. (2021) Sci Rep 11:20682", doi: 10.1038/s41598-021-99996-1, pmcid: PMC8526816, evidence: "GSE179972 in Data Availability (PMC full text); exact read-count match"}
-  verification: "V3"
+  verification: "V4"
+  record_check: "GEO sample records GSE179972: 30 of 30 labels identical (2026-11-13)"
   author_reference: "ICSASG_v2 (GCF_000233375.1); Trimmomatic + HISAT2 + featureCounts"
   context: "early amoebic gill disease (P. perurans immersion challenge), 0-16 days post inoculation"
   theme: "amoebic gill disease"
@@ -272,7 +278,7 @@ PRJNA765183:
 
 PRJNA780199:
   label: "PRJNA780199"
-  context: "disease challenge in parr - resistant vs susceptible genotypes at 0 and 7 dpi (pathogen not stated in record) [VERIFY]"
+  context: "infectious salmon anaemia virus (ISAV) challenge in parr - resistant vs susceptible genotypes at 0 and 7 dpi (pathogen from the BioProject title, read 2026-11-13)"
   theme: "infection / immune stimulation"
   design: "genotype (resistant 12 / susceptible 12) x dpi"
   stage: "parr"
@@ -331,13 +337,13 @@ PRJNA814764:
 PRJNA816922:
   label: "PRJNA816922"
   publication:
-    - {citation: "Monette MY, Velotta JP (2022) [VERIFY journal and accession]", evidence: "identified through a search summary of the Dryad record doi:10.5061/dryad.c2fqz61b3; accession not confirmed"}
+    - {citation: "Monette MY, Velotta JP (2022) J Exp Biol 225:jeb242424", doi: 10.1242/jeb.242424, pmid: 35285480, evidence: "the BioProject and the Dryad record doi:10.5061/dryad.c2fqz61b3 carry the article's title, and Dryad names it as the primary article (read 2026-11-13); the full text could not be reached, so the accession was not read in it"}
   verification: "V2"
-  context: "smolts in freshwater or seawater, with or without an acute handling stressor"
+  context: "smolts given a 24 h seawater tolerance test (PubMed abstract) or kept in fresh water, with or without an acute handling and confinement stressor"
   theme: "smoltification / seawater"
   design: "salinity (FW 17 / SW 18) x treatment (control 20 / stress 15)"
   stage: "smolt"
-  geography: {stock: "USDA National Cold Water Marine Aquaculture Center per BioSample birth_location (the centre is in Franklin, Maine [VERIFY])", site: "not stated (rearing and sampling site not recorded)", country: USA, evidence: repository BioSample attribute}
+  geography: {stock: "USDA National Cold Water Marine Aquaculture Center per BioSample birth_location", site: "not stated (rearing and sampling site not recorded)", country: USA, evidence: repository BioSample attribute}
   region: "USA"
   confounders: ["single-end 101 bp, ~4 M reads per sample"]
   scores: {C01: 1, C02: 3, C03: 2, C04: 2, C06: 2, C08: 1, C09: 2, C10: 1, C11: 0}
@@ -392,30 +398,32 @@ PRJNA1004542:
 PRJNA852873:
   label: "PRJNA852873"
   publication:
-    - {citation: "Lorgen-Ritchie M, et al. (2024) Fish Shellfish Immunol 150:109653", doi: 10.1016/j.fsi.2024.109653, evidence: "design and submitter match the paper; full text not in PMC open access, accession not confirmed in text"}
-  verification: "V2"
-  author_reference: "Ssal_v3.1 (GCA_905237065.2) with nf-core/rnaseq 3.3 STAR-RSEM, per team notes [VERIFY]"
+    - {citation: "Lorgen-Ritchie M, et al. (2024) Fish Shellfish Immunol 150:109653", doi: 10.1016/j.fsi.2024.109653, evidence: "PRJNA852873 in Data availability (version of record, CC BY, University of Aberdeen repository hdl:2164/23801; read 2026-11-13)"}
+  verification: "V3"
+  author_reference: "GCA_905237065.2 with nf-core/rnaseq 3.3 (STAR-RSEM), per the paper's section 2.5"
   context: "freshwater rearing history (RAS vs open loch) and poly I:C viral mimic, 2 weeks after seawater transfer"
   theme: "infection / immune stimulation"
-  design: "rearing (RAS / LOCH) x stimulation (control / poly I:C), n = 6; 3 tanks balanced (2 per cell)"
+  design: "rearing (RAS / LOCH) x stimulation (control / poly I:C), n = 6; three tanks per rearing origin (paper, section 2.2), each with poly I:C and control fish; the BioSample tank labels 14-16 are the same for both origins"
   stage: "post-smolt"
-  geography: {stock: not stated, site: "freshwater RAS vs freshwater loch; Scotland per team notes [VERIFY in paper]", country: United Kingdom, evidence: "team notes only (data/external/team_drive_logs); not verified in primary text"}
+  geography: {stock: "commercial producer (MOWI, Scotland)", site: "one freshwater RAS site and one freshwater loch site (not named), then seawater tanks at the Machrihanish Marine Environmental Research Laboratory, Scotland", country: United Kingdom, evidence: "Lorgen-Ritchie et al. 2024, section 2.1 and Fig. 1 (University of Aberdeen repository copy)"}
   region: "Scotland"
   contrast_type: "rearing environment (RAS vs loch)"
-  confounders: ["RAS control group all male (others 3 F / 3 M)", "authors excluded sample A25 as an outlier"]
-  scores: {C01: 1, C02: 0, C03: 2, C04: 2, C06: 2, C08: 1, C09: 2, C10: 2, C11: 1}
+  confounders: ["RAS control group all male (others 3 F / 3 M)", "authors excluded sample A25 as an outlier", "one site per rearing system, so rearing system is aliased with site", "tanks are nested in rearing origin (three per origin)"]
+  scores: {C01: 1, C02: 3, C03: 2, C04: 2, C06: 2, C08: 2, C09: 2, C10: 2, C11: 1}
   analysed: true
 
 PRJNA1116796:
   label: "PRJNA1116796"
-  context: "freshwater vs seawater juveniles treated with urocortin-3 or CRF-a (stress-axis peptides) vs control"
+  publication:
+    - {citation: "Culbert BM, et al. (2025) J Exp Biol 228:jeb248168", doi: 10.1242/jeb.248168, pmcid: PMC11832130, evidence: "PRJNA1116796 in Methods and Data availability (PMC full text, read 2026-11-13)"}
+  context: "gill filaments of freshwater- or seawater-acclimated juveniles, cultured for 24 h in medium with vehicle, urocortin-3 or CRF-a (stress-axis peptides)"
   theme: "smoltification / seawater"
-  design: "salinity (FW 24 / SW 24) x treatment (control / ucn3 / crfa; 16 each)"
+  design: "salinity (FW 24 / SW 24) x treatment (control / ucn3 / crfa; 16 each); three cultured samples per fish"
   stage: "juvenile"
-  geography: {stock: "LaHave River stock (ecotype field)", site: "repository geo_loc_name 'Canada: Guelph'", country: Canada, evidence: repository BioSample attributes}
+  geography: {stock: "anadromous LaHave River (Nova Scotia) stock, bred in captivity since 1989; fish from the Normandale Fish Culture Station, Ontario", site: "Hagen Aqualab, University of Guelph, Ontario", country: Canada, evidence: "PMC11832130 Methods; BioSample attributes"}
   region: "Canada"
-  verification: "V1"
-  scores: {C01: 1, C02: 3, C03: 2, C04: 1, C06: 2, C08: 0, C09: 2, C10: 2, C11: 0}
+  verification: "V3"
+  scores: {C01: 1, C02: 3, C03: 2, C04: 1, C06: 2, C08: 2, C09: 2, C10: 2, C11: 0}
   analysed: true
   analysis_note: "added as an exploratory eighth dataset; vehicle samples for SW vs FW, peptides within fish (D-019)"
 
@@ -433,7 +441,7 @@ PRJNA1178875:
 PRJNA1234164:
   label: "PRJNA1234164"
   publication:
-    - {citation: "dataset title 'Climate change-related stressors in aquaculture: modulation of gill microbiota and transcriptome in Atlantic salmon' (via OmicsDI search summary) [VERIFY]"}
+    - {citation: "BioProject title 'Climate change-related stressors in aquaculture: modulation of gill microbiota and transcriptome in Atlantic salmon' (NOFIMA; BioProject record read 2026-11-13); no publication linked"}
   verification: "V1"
   context: "heatwave (Hw) and heatwave plus low oxygen (HwDo) vs control, crossed with infection status"
   theme: "environment / husbandry"
@@ -445,7 +453,7 @@ PRJNA1234164:
 
 PRJNA1245613:
   label: "PRJNA1245613"
-  context: "infection challenge time course, 0-72 h (gill, skin, tongue)"
+  context: "Yersinia ruckeri challenge of alevins, time course 0-72 h (gill, skin, tongue; pathogen and stage from the BioProject title, read 2026-11-13)"
   theme: "infection / immune stimulation"
   design: "treatment (infected 20 / control 24) x time (T0-T72)"
   stage: "not stated (dev_stage field holds time)"
@@ -456,7 +464,7 @@ PRJNA1245613:
 
 PRJNA1252754:
   label: "PRJNA1252754"
-  context: "farmed vs wild fish gills at two time points"
+  context: "gills at two time points, 'farm' vs 'wild' (the BioProject title concerns virulence of salmon lice from the Bay of Fundy, so the labels may describe the lice, not the fish)"
   theme: "environment / husbandry"
   design: "origin (farm 9 / wild 9) x time (1 / 2)"
   stage: "not stated"
@@ -479,18 +487,19 @@ PRJNA1277115:
 
 PRJNA1244153:
   label: "GSE293344"
-  linked: {GSE293344: "OmicsDI lists GSE293344 with BioProject PRJNA1244153; release dates match (2025-09-04) [VERIFY on GEO]"}
+  linked: {GSE293344: "the GEO series record lists BioProject PRJNA1244153 (read 2026-11-13)"}
   publication:
-    - {citation: "complex gill disease study, possibly Fish Shellfish Immunol 2025 [VERIFY]", evidence: "university repository and trade-press summaries disagree on publication status"}
+    - {citation: "Vidal M, et al. (2025) Fish Shellfish Immunol 166:110605", doi: 10.1016/j.fsi.2025.110605, pmid: 40744304, evidence: "PubMed ID given in the GEO series record and linked to the BioProject; the article is not open access, so the accession was not read in its full text"}
   verification: "V2"
+  record_check: "GEO sample records GSE293344: 9 of 9 labels identical (2026-11-13)"
   context: "complex gill disease (CGD) in a commercial sea-cage farm - damaged vs non-damaged tissue vs healthy controls"
   theme: "multifactorial / complex gill disease"
   design: "Control (3), CGDndt (3), CGDdt (3); fish identity not recorded"
   stage: "not stated (marine farm)"
-  geography: {stock: not stated, site: "open sea-cage farm, Aysén Region, Chile (GEO record summary via OmicsDI and search) [VERIFY on GEO]", country: Chile, evidence: "secondary summary of the GEO record"}
+  geography: {stock: not stated, site: "open sea-cage marine farm in the Patagonian fjords of Chile (Aysén Region)", country: Chile, evidence: "GEO series record GSE293344, summary (read 2026-11-13)"}
   region: "Chile"
-  confounders: ["n = 3 per group", "damaged and non-damaged tissue probably from the same fish but pairing not recorded"]
-  scores: {C01: 2, C02: 2, C03: 2, C04: 0, C06: 1, C08: 1, C09: 2, C10: 2, C11: 0}
+  confounders: ["n = 3 per group", "fish identity not recorded; the GEO sample titles carry different identifiers for damaged (IG_1, IG_4, IG_5) and non-damaged tissue (F2, F5, IG_3)", "stranded total-RNA libraries with a high rRNA share"]
+  scores: {C01: 2, C02: 3, C03: 2, C04: 0, C06: 1, C08: 1, C09: 2, C10: 2, C11: 0}
   analysed: true
 
 PRJEB66191:

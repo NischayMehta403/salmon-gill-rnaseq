@@ -1,6 +1,8 @@
-# Probably Monette & Velotta 2022 [VERIFY: link found only via a search summary] (stock: USDA National Cold Water Marine Aquaculture Center, Maine,
-# USA, per BioSample birth_location). Smolts in freshwater or seawater, with or without an
-# acute handling stressor. Single-end 101 bp, ~4 M reads per sample.
+# Monette & Velotta 2022 (J Exp Biol 225:jeb242424; the BioProject and the Dryad record carry
+# the article's title). Stock: USDA National Cold Water Marine Aquaculture Center, per BioSample
+# birth_location. Smolts kept in fresh water or given a 24 h seawater tolerance test, with or
+# without an acute handling and confinement stressor (PubMed abstract). Single-end 101 bp,
+# ~4 M reads per sample.
 # 3'-end library: reads are sense-strand and 60% start in the last 500 nt of transcripts of
 # at least 2 kb (results/qc/position_bias.tsv), so gene counts are used without tximport's
 # length offset (D-015).

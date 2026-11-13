@@ -31,14 +31,16 @@ PRJNA1244153:
   - "34-65% of reads fall on rRNA (median 45%), which suggests incomplete rRNA depletion. With
     the 6 M-spot cap, about 4-5 M reads per run remain for genes. Three fish per group, so power
     is low."
-  - "The study summary (GEO record seen only through search summaries [VERIFY]) reports mmp9,
-    ccl19 and il8 up in damaged tissue. Here mmp9 (log2FC 3.2) and ccl19a.1 (log2FC 2.4) are up
+  - "The GEO series summary names mmp9, ccl19 and il8 as key genes of damaged against
+    non-damaged tissue. Here mmp9 (log2FC 3.2) and ccl19a.1 (log2FC 2.4) are up
     in damaged tissue vs healthy fish. The il8 genes are below 13 TPM and are removed by the
     count pre-filter, so they are not tested."
 
 PRJNA852873:
-  - "Region 'Scotland' rests on team notes only [VERIFY]. The paper describes freshwater RAS
-    and open-loch rearing followed by a common marine site."
+  - "Fish came from a commercial producer in Scotland, from one RAS site and one loch site,
+    and were then held at the Machrihanish laboratory (Lorgen-Ritchie et al. 2024). Rearing
+    system is therefore aliased with freshwater site, and tanks are nested in rearing origin
+    (three per origin)."
   - "Poly I:C explains 85% of PC1 variance and rearing 78% of PC2. A25 (RAS poly I:C), which
     the authors excluded, lies between controls and stimulated fish. A sensitivity analysis
     drops it (D-012)."
@@ -55,11 +57,12 @@ GSE166760:
 
 PRJNA1116796:
   - "Added after the seven-dataset results were seen (D-019); its cross-study comparisons are
-    exploratory. Region rests on the BioSample geo_loc_name ('Canada: Guelph', the laboratory)
-    and the LaHave River stock; no publication was found."
-  - "Each fish gave a vehicle, a urocortin-3 and a CRF-a gill sample, so the treatments were ex
-    vivo. Seawater vs fresh water uses the vehicle samples (8 vs 8 fish). How long the seawater
-    fish had been in seawater is not recorded."
+    exploratory. The fish are of the LaHave River (Nova Scotia) stock and the experiment was
+    run at the University of Guelph (Culbert et al. 2025)."
+  - "The samples are gill filaments cultured for 24 h in the same medium with vehicle,
+    urocortin-3 or CRF-a (Culbert et al. 2025). Seawater vs fresh water uses the vehicle
+    samples (8 vs 8 fish), so it compares filaments of seawater- and freshwater-acclimated fish
+    after a day in culture, not gills taken straight from the fish."
   - "The BioSample collection dates (2023-01-01 to 2023-01-08, one per fish number) look like
     placeholders and are not used."
 

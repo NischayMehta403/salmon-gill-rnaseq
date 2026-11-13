@@ -1,9 +1,9 @@
 region	0	1	2	3
 Australia	0	0	0	1
-Chile	0	0	1	0
+Chile	0	0	0	1
 USA	0	0	0	1
 Ireland	0	1	0	1
 Canada	0	2	0	1
-Scotland	1	0	0	2
+Scotland	0	0	0	3
 Norway	0	5	0	2
 Unknown	20	0	0	0

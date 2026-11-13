@@ -1,6 +1,6 @@
-# PRJNA1116796 (University of Guelph; LaHave River stock; BioSample geo_loc_name "Canada:
-# Guelph"; no publication found). Eight freshwater and eight seawater juveniles; each fish gave
-# three gill samples treated ex vivo with vehicle, urocortin-3 or CRF-a. This main analysis
+# PRJNA1116796 (Culbert et al. 2025, J Exp Biol 228:jeb248168; LaHave River stock; University
+# of Guelph). Eight freshwater-acclimated and eight seawater-acclimated juveniles; gill
+# filaments of each fish were cultured for 24 h with vehicle, urocortin-3 or CRF-a. This main analysis
 # uses the vehicle samples only, so salinity is compared between fish (8 vs 8). The peptide
 # effects are a secondary analysis (config/sensitivity/PRJNA1116796_peptides.yaml).
 # Added on 2026-10-29, after the other results were seen (DECISIONS.md D-019): its cross-study

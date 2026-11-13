@@ -7,8 +7,8 @@
 # The authors report that FW/SW separation in SP->LL fish is strongest on day 68 and much
 # weaker on days 89 and 110. SW_vs_FW below is therefore an average over the three days;
 # per-day contrasts are in config/sensitivity/E-MTAB-8276_byday.yaml.
-# The duration of seawater exposure in PRJNA816922 (USA) is not recorded in its BioSample
-# attributes [VERIFY], so the two seawater contrasts are related but may not be equivalent.
+# The seawater exposure in PRJNA816922 (USA) is also a 24 h test (Monette & Velotta 2022,
+# abstract; verified 2026-11-13), so the two seawater contrasts have the same duration.
 # Single-end 101 bp, ~9.2 M reads per sample.
 id: E-MTAB-8276
 bioproject: PRJEB34224

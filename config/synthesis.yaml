@@ -16,7 +16,7 @@ datasets:
   - {id: GSE166760, label: "Australia · AGD lesions (GSE166760)", short: "Australia\nAGD"}
   - {id: PRJNA816922, label: "USA · smolts FW/SW x stress (PRJNA816922)", short: "USA\nFW/SW"}
   - {id: E-MTAB-8276, label: "Norway · 24 h seawater challenge (E-MTAB-8276)", short: "Norway\nSW 24 h"}
-  - {id: PRJNA852873, label: "Scotland [VERIFY] · RAS vs loch (PRJNA852873)", short: "Scotland?\nRAS/loch"}
+  - {id: PRJNA852873, label: "Scotland · RAS vs loch (PRJNA852873)", short: "Scotland\nRAS/loch"}
   - {id: PRJNA1116796, label: "Canada · juveniles FW/SW, gill explants (PRJNA1116796)", short: "Canada\nFW/SW"}
 
 theme_pairs:

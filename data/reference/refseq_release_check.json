@@ -1,0 +1,40 @@
+[
+ {
+  "release": "GCF_965601325.2-RS_2026_09",
+  "reference_records": 96661,
+  "official_records": 116991,
+  "official_distinct_sequences": 96604,
+  "same_accession_and_version": 96336,
+  "of_which_identical_sequence": 96336,
+  "same_accession_other_version": 268,
+  "official_accessions_absent_from_reference": 20387,
+  "of_which_identical_to_a_reference_sequence": 20387,
+  "absent_by_molecule": {
+   "rRNA": 19011,
+   "ncRNA": 993,
+   "mRNA": 378,
+   "misc_RNA": 4,
+   "partial mRNA": 1
+  },
+  "reference_accessions_absent_from_official": 325
+ },
+ {
+  "release": "GCF_905237065.1-RS_2025_05",
+  "reference_records": 96661,
+  "official_records": 112895,
+  "official_distinct_sequences": 107918,
+  "same_accession_and_version": 5901,
+  "of_which_identical_sequence": 5901,
+  "same_accession_other_version": 59692,
+  "official_accessions_absent_from_reference": 47302,
+  "of_which_identical_to_a_reference_sequence": 4654,
+  "absent_by_molecule": {
+   "mRNA": 33363,
+   "ncRNA": 6426,
+   "rRNA": 4073,
+   "misc_RNA": 2950,
+   "partial mRNA": 490
+  },
+  "reference_accessions_absent_from_official": 90760
+ }
+]

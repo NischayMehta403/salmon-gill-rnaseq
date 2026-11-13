@@ -1,0 +1,39 @@
+bioproject	found	title	submitter	registered	pubmed_ids	publications
+PRJNA72713	True	Salmo salar Genome sequencing and assembly	International Cooperation to Sequence the Atlantic Salmon Genome	2011/10/25	20887641;27088604	Davidson WS (2010) Genome Biol. doi:10.1186/gb-2010-11-9-403 || Lien S (2016) Nature. doi:10.1038/nature17164
+PRJNA260929	True	Salmo salar Transcriptome or Gene expression	University of Victoria	2014/09/12	27088604	Lien S (2016) Nature. doi:10.1038/nature17164
+PRJNA359635	True	Salmo salar: Parr-smolt transcriptome	CIGENE	2017/01/02		
+PRJNA472087	True	High-throughput transcriptome analysis of ISAV-infected Atlantic salmon Salmo salar unravels divergent immune responses associated to head-kidney, liver and gills tissues	University of Concepcion	2018/05/18		
+PRJNA509327	True	Genomic and transcriptomic analysis of amoebic gill disease resistance in Atlantic salmon	SalmoBreed AS	2018/12/11		
+PRJEB25636	True	Contrasting effects of acute and chronic stress on the transcriptome, epigenome, and on immune response to a pathogen challenge in Atlantic salmon	SWANSEA UNIVERSITY	2019/01/24		
+PRJNA517818	True	Transcriptome analysis in gills of Atlantic salmon (Salmo salar) infected with infectious salmon anemia virus	Fisheries and Oceans Canada	2019/01/30		
+PRJEB34224	True	Photoperiodic control of smoltification	European Bioinformatics Institute	2019/09/20		
+PRJNA552604	True	AGD resistant and susceptible Atlantic salmon RNA-seq	University of Edinburgh	2019/07/03		
+PRJEB37113	True	Integration of Transcriptome, Gross Morphology and Histopathology in the Gill of Sea Farmed Atlantic Salmon (Salmo salar): Lessons from Multi-site Sampling	European Bioinformatics Institute	2020/06/02		
+PRJNA552428	True	Salmon rearing density RNAseq	Bangor University	2019/07/03		
+PRJNA670709	True	lncRNA regulation Atlantic salmon smolts	Universidad de Concepcion	2020/10/22		
+PRJNA701613	True	single nuclei RNAseq data from Atlantic salmon (Salmo salar) gill	Hazlerigg, Arctic Chronobiology and Physiology, Universitetet i Tromsø	2021/02/12	34017342	West AC (2021) Front Immunol. doi:10.3389/fimmu.2021.669889
+PRJNA701915	True	Host-pathogen interaction of Atlantic salmon (Salmo salar) and the ectoparasite, Neoparamoeba perurans in amoebic gill disease	Agriculture and Food, CSIRO	2021/02/15	34135900	Botwright NA (2021) Front Immunol. doi:10.3389/fimmu.2021.672700
+PRJNA745995	True	Investigation of the transcriptomic response of Atlantic salmon (Salmo salar) exposed to Neoparamoeba perurans.	Room 175C, Marine and Freshwater Research Centre, Galway-Mayo Institute of Technology	2021/07/12	34667245	Talbot A (2021) Sci Rep. doi:10.1038/s41598-021-99996-1
+PRJNA761374	True	Atlantic salmon smolts	Universidad de Concepcion	2021/09/07		
+PRJEB47409	True	RNAseq for Atlantic Salmon tissues	NORWEGIAN UNIVERSITY OF LIFE SCIENCES	2021/09/13		
+PRJNA765183	True	Profiling the T cell receptor alpha/delta locus in Salmonids	UiT	2021/09/22		
+PRJNA780199	True	Salmo salar transcriptome during an infection with ISAV	The Roslin Institute	2021/11/13		
+PRJNA680991	True	Salmo salar Transcriptome	Oslo Metropolitan University	2020/11/26	33986770	Ramberg S (2021) Front Genet. doi:10.3389/fgene.2021.656334
+PRJNA802646	True	Size-dependent resistance to amoebic gill disease in naive Atlantic salmon (Salmo salar)	University of Tasmania	2022/02/02		
+PRJNA782179	True	Dietary Inclusion of Hydrolyzed Debaryomyces hansenii Yeasts Modulates Physiological Responses in Plasma and Immune Organs of Atlantic Salmon (Salmo salar) Parr Exposed to Acute Hypoxia Stress	Norwegian University of Life Sciences	2021/11/20	35418880	Morales-Lange B (2022) Front Physiol. doi:10.3389/fphys.2022.836810
+PRJNA814764	True	mRNA and microRNA sequencing of Altantic salmon (Salmo salar) challenged with POMV	CSIRO	2022/03/10		
+PRJNA816922	True	Network analysis reveals that acute stress exacerbates gene regulatory responses of the gill to seawater in Atlantic salmon	University of Denver	2022/03/16		
+PRJEB47441	True	Synchrosmolt: Smolt production protocols and breeding strategies for synchronized smoltification	Norwegian University of Life Sciences	2021/10/02		
+PRJEB45301	True	Impact of short photoperiod length on smoltification (RNAseq)	European Bioinformatics Institute	2022/05/20		
+PRJEB60388	True	RNA-seq of Atlantic salmon olfactory rosette and gill	European Bioinformatics Institute	2023/04/21		
+PRJNA1004542	True	Functional and molecular characterization of the Atlantic salmon gill epithelium cell line ASG-10	Oslo University Hospital	2023/08/11		
+PRJNA852873	True	Impact of rearing history on Atlantic salmon gill response to viral stimulation post-SWT	University of Aberdeen	2022/06/26		
+PRJNA1116796	True	Effects of CRF on salmon gills	Genomic Network for Fish Identification, Stress and Health (GEN-FISH)	2024/05/26		
+PRJNA1178875	True	Salmo salar gill transcriptional response to natural ISAV-HPR0 infection	Norwegian Veterinary Institute	2024/10/29		
+PRJNA1234164	True	Climate change-related stressors in aquaculture: modulation of gill microbiota and transcriptome in Atlantic salmon	NOFIMA	2025/03/10		
+PRJNA1245613	True	Limited early transcriptome-wide mucosal response to the bacterial pathogen Yersinia ruckeri in Atlantic salmon (Salmo salar) alevins	NOFIMA	2025/04/03		
+PRJNA1252754	True	Assessing the Evolution of Virulence in the Salmon Louse (Lepeophtheirus salmonis) in the Bay of Fundy	Department of Fisheries and Oceans Canada	2025/04/18		
+PRJNA1277115	True	Salmo salar Transcriptome_Aeromonas Salmonicida Infection	Memorial University of Newfoundland	2025/06/16		
+PRJNA1244153	True	Modulation of immune response and tissue repair mechanisms in the gill filaments of Atlantic salmon (Salmo salar) affected by complex gill disease (CGD) in a marine open sea-cage environment	Universidad de Santiago de Chile	2025/03/31	40744304	Vidal M (2025) Fish Shellfish Immunol. doi:10.1016/j.fsi.2025.110605
+PRJEB66191	True	RNA sequences of 700 Salmo salar samples	NORWEGIAN UNIVERSITY OF LIFE SCIENCES	2025/10/27		
+PRJEB122990	True	Gill transcriptomics of Atlantic salmon smolts	European Bioinformatics Institute	2026/08/11		

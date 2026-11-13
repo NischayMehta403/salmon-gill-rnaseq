@@ -1,6 +1,6 @@
-# GSE293344 (complex gill disease, open sea-cage farm, Aysen Region, Chile per the GEO
-# record summary; [VERIFY] against the GEO page). Control gill vs non-damaged (CGDndt) and
-# damaged (CGDdt) tissue from affected fish. Fish identity is not recorded, so the
+# GSE293344 (Vidal et al. 2025; complex gill disease, open sea-cage farm in the Aysen Region,
+# Chile, per the GEO series record read on 2026-11-13). Control gill vs non-damaged (CGDndt)
+# and damaged (CGDdt) tissue from affected fish. Fish identity is not recorded, so the
 # damaged/non-damaged pairing cannot be modelled.
 id: PRJNA1244153
 bioproject: PRJNA1244153

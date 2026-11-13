@@ -108,7 +108,7 @@ def prjna852873(inv: pd.DataFrame, **_) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def prjna816922(inv: pd.DataFrame, **_) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """PRJNA816922 (probably Monette & Velotta 2022 [VERIFY]; USDA NCWMAC stock). Salinity and stress from the
+    """PRJNA816922 (Monette & Velotta 2022; USDA NCWMAC stock). Salinity and stress from the
     BioSample attributes ``salinity`` and ``treatment``."""
     d = _runs(inv, "PRJNA816922")
     s = _base(d)
@@ -121,8 +121,8 @@ def prjna816922(inv: pd.DataFrame, **_) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def prjna1244153(inv: pd.DataFrame, **_) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """PRJNA1244153 (GSE293344; complex gill disease, Chilean sea-cage farm per the GEO
-    record summary). Groups from the BioSample attribute ``treatment``: Control,
+    """PRJNA1244153 (GSE293344, Vidal et al. 2025; complex gill disease, sea-cage farm in the
+    Aysen Region, Chile, per the GEO series record). Groups from the BioSample attribute ``treatment``: Control,
     CGDndt (non-damaged tissue) and CGDdt (damaged tissue)."""
     d = _runs(inv, "PRJNA1244153")
     s = _base(d)
@@ -161,9 +161,9 @@ def emtab8276(inv: pd.DataFrame, **_) -> tuple[pd.DataFrame, pd.DataFrame]:
 
 
 def prjna1116796(inv: pd.DataFrame, **_) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """PRJNA1116796 (University of Guelph; LaHave River stock; no publication found). Eight
-    freshwater and eight seawater juveniles; each fish gave three gill samples, treated with
-    vehicle, urocortin-3 or CRF-a (ex vivo, as one fish carries all three). Salinity and
+    """PRJNA1116796 (Culbert et al. 2025; University of Guelph; LaHave River stock). Eight
+    freshwater-acclimated and eight seawater-acclimated juveniles; gill filaments of each
+    fish were cultured for 24 h with vehicle, urocortin-3 or CRF-a. Salinity and
     treatment come from the BioSample attributes ``sample_type`` and ``treatment``. Each is
     cross-checked against the sample name ('freshwater_fish3_ucn3') and the library name
     ('fw.f3.ucn3'), and any disagreement raises. Collection dates run 2023-01-01 to 2023-01-08,

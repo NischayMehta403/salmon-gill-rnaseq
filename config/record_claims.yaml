@@ -1,0 +1,116 @@
+# Claims about dataset records that this project relies on, each with the public record that
+# should state it (DECISIONS.md D-021). `python -m sgr.records` fetches every source, searches
+# it for `pattern` (a regular expression, case-insensitive) and writes the matched text to
+# results/tables/record_claims.tsv. A claim without a match is reported, not assumed.
+#
+# source: geo_series | geo_samples | idf | pubmed | pmc | pdf | bioproject | json
+claims:
+  # --- PRJNA1244153 / GSE293344 (Chile)
+  - {id: chile_bioproject, dataset: PRJNA1244153, source: geo_series, accession: GSE293344,
+     claim: "GSE293344 is BioProject PRJNA1244153", pattern: "bioproject/PRJNA1244153"}
+  - {id: chile_site, dataset: PRJNA1244153, source: geo_series, accession: GSE293344,
+     claim: "Fish came from an open sea-cage farm in the Aysen Region, Chile",
+     pattern: "open sea-cage marine farm in the Patagonian fjords of Chile \\(Aysen Region\\)"}
+  - {id: chile_pubmed_link, dataset: PRJNA1244153, source: geo_series, accession: GSE293344,
+     claim: "The GEO series cites PubMed record 40744304", pattern: "Series_pubmed_id = 40744304"}
+  - {id: chile_publication, dataset: PRJNA1244153, source: pubmed, accession: "40744304",
+     claim: "Published as Vidal et al., Fish Shellfish Immunol 2025;166:110605",
+     pattern: "Fish Shellfish Immunol\\. 2025 Nov;166:110605"}
+  - {id: chile_library, dataset: PRJNA1244153, source: geo_samples, accession: GSE293344,
+     claim: "Libraries are stranded total-RNA libraries, which fits the high rRNA share",
+     pattern: "TruSeq Stran\\w+ Total RNA"}
+  # --- PRJNA852873 (Scotland)
+  - {id: scot_ras_accession, dataset: PRJNA852873, source: pdf, accession: lorgen_ritchie_2024,
+     url: "https://aura.abdn.ac.uk/server/api/core/bitstreams/1353e428-48d9-4b8b-9d4d-ea7f32b259dc/content",
+     claim: "Lorgen-Ritchie et al. 2024 state the accession PRJNA852873", pattern: "PRJNA852873"}
+  - {id: scot_ras_stock, dataset: PRJNA852873, source: pdf, accession: lorgen_ritchie_2024,
+     url: "https://aura.abdn.ac.uk/server/api/core/bitstreams/1353e428-48d9-4b8b-9d4d-ea7f32b259dc/content",
+     claim: "Fish were supplied by a commercial producer in Scotland",
+     pattern: "commercial salmon production company \\(MOWI, Scotland\\)"}
+  - {id: scot_ras_site, dataset: PRJNA852873, source: pdf, accession: lorgen_ritchie_2024,
+     url: "https://aura.abdn.ac.uk/server/api/core/bitstreams/1353e428-48d9-4b8b-9d4d-ea7f32b259dc/content",
+     claim: "The seawater phase took place at Machrihanish, Scotland",
+     pattern: "Mach\\s?rihanish Marine Envi\\s?ronmental Research Laboratory"}
+  # --- PRJNA816922 (USA)
+  - {id: usa_title, dataset: PRJNA816922, source: bioproject, accession: PRJNA816922,
+     claim: "The BioProject carries the title of Monette & Velotta 2022",
+     pattern: "Network analysis reveals that acute stress exacerbates gene regulatory responses of the gill to seawater"}
+  - {id: usa_publication, dataset: PRJNA816922, source: pubmed, accession: "35285480",
+     claim: "Published as Monette & Velotta, J Exp Biol 2022;225:jeb242424",
+     pattern: "J Exp Biol\\. 2022 Apr 15;225\\(8\\):jeb242424"}
+  - {id: usa_dryad, dataset: PRJNA816922, source: json, accession: dryad_c2fqz61b3,
+     url: "https://datadryad.org/api/v2/datasets/doi%3A10.5061%2Fdryad.c2fqz61b3",
+     claim: "The Dryad record names that article as its primary article",
+     pattern: "10\\.1242/jeb\\.242424"}
+  - {id: usa_seawater_24h, dataset: PRJNA816922, source: pubmed, accession: "35285480",
+     claim: "Seawater exposure was a 24 h seawater tolerance test",
+     pattern: "24 h seawater tolerance test"}
+  # --- E-MTAB-8276 (Norway)
+  - {id: norway_seawater_24h, dataset: E-MTAB-8276, source: idf, accession: E-MTAB-8276,
+     claim: "Seawater exposure was a 24 h stay in salt water",
+     pattern: "from a 24H salt water \\(SW\\) stay"}
+  # --- PRJNA1116796 (Canada)
+  - {id: canada_accession, dataset: PRJNA1116796, source: pmc, accession: PMC11832130,
+     claim: "Culbert et al. 2025 state the accession PRJNA1116796",
+     pattern: "accession no\\.: PRJNA1116796"}
+  - {id: canada_stock, dataset: PRJNA1116796, source: pmc, accession: PMC11832130,
+     claim: "Fish are of LaHave River (Nova Scotia) origin, bred in captivity since 1989",
+     pattern: "anadromous source population \\(LaHave River, NS, Canada\\) which has been bred in captivity since 1989"}
+  - {id: canada_culture, dataset: PRJNA1116796, source: pmc, accession: PMC11832130,
+     claim: "The sequenced samples are gill filaments after 24 h in culture medium",
+     pattern: "Filaments were incubated in MEM that contained .{0,160}for 24 h"}
+  # --- E-MTAB-8855 (Scotland)
+  - {id: scot_pgd_strain, dataset: E-MTAB-8855, source: idf, accession: E-MTAB-8855,
+     claim: "All fish are of the Fanad strain and one egg batch",
+     pattern: "All fish were of strain Fanad and originated from the same egg fertilisation batch"}
+  - {id: scot_pgd_sites, dataset: E-MTAB-8855, source: idf, accession: E-MTAB-8855,
+     claim: "Site A is on the Isle of Mull; sites B and C are in Shetland",
+     pattern: "A on Isle of Mull, B in Shetland and C in Shetland"}
+  - {id: scot_pgd_outlier, dataset: E-MTAB-8855, source: idf, accession: E-MTAB-8855,
+     claim: "The library the authors removed as an outlier is fish 95 (sample S44 here)",
+     pattern: "One RNA-seq sample \\(fish 95\\) was identified as an outlier and removed"}
+  # --- GSE179972 (Ireland)
+  - {id: ireland_pubmed_link, dataset: GSE179972, source: geo_series, accession: GSE179972,
+     claim: "The GEO series cites PubMed record 34667245 (Talbot et al. 2021)",
+     pattern: "Series_pubmed_id = 34667245"}
+  - {id: ireland_controls, dataset: GSE179972, source: geo_series, accession: GSE179972,
+     claim: "Every time point was compared with the day-0 controls",
+     pattern: "comparing the individ\\w+ libraries at each point with the T0 control"}
+  - {id: ireland_tissue, dataset: GSE179972, source: geo_samples, accession: GSE179972,
+     claim: "Gill tissue of the second left arch, with the arch cartilage removed",
+     pattern: "the 2nd and 4th left gill arch respectively were\\s+collected, the arch cartilage removed"}
+  # --- GSE166760 (Australia)
+  - {id: australia_links, dataset: GSE166760, source: geo_series, accession: GSE166760,
+     claim: "GSE166760 is BioProject PRJNA701915", pattern: "bioproject/PRJNA701915"}
+  - {id: australia_pubmed_link, dataset: GSE166760, source: geo_series, accession: GSE166760,
+     claim: "The GEO series cites PubMed record 34135900 (Botwright et al. 2021)",
+     pattern: "Series_pubmed_id = 34135900"}
+  # --- GSE166686 (single-nucleus reference)
+  - {id: snrna_bioproject, dataset: PRJNA701613, source: geo_series, accession: GSE166686,
+     claim: "GSE166686 is BioProject PRJNA701613", pattern: "bioproject/PRJNA701613"}
+  - {id: snrna_pubmed_link, dataset: PRJNA701613, source: geo_series, accession: GSE166686,
+     claim: "The GEO series cites PubMed record 34017342 (West et al. 2021)",
+     pattern: "Series_pubmed_id = 34017342"}
+  # --- PRJNA552604 (Scotland, phase 2)
+  - {id: scot_agd_accession, dataset: PRJNA552604, source: pmc, accession: PMC7106639,
+     claim: "Robledo et al. 2020 state the accession PRJNA552604",
+     pattern: "BioProject accession number PRJNA552604"}
+  - {id: scot_agd_families, dataset: PRJNA552604, source: pmc, accession: PMC7106639,
+     claim: "Each sequenced fish is from a different full-sib family",
+     pattern: "Twenty-four fish, each from a different full-sib family"}
+  - {id: scot_agd_site, dataset: PRJNA552604, source: pmc, accession: PMC7106639,
+     claim: "The challenge took place at Machrihanish, Scotland",
+     pattern: "Marine Environmental Research Laboratory, Machrihanish \\(Scotland, UK\\)"}
+  # --- stock origins used for the lineage predictions (D-023)
+  - {id: tasmania_ancestry, dataset: GSE166760, source: pmc, accession: PMC5884791,
+     claim: "Tasmanian farmed salmon have a North American ancestry (Kijas et al. 2018)",
+     pattern: "patterns of SNP polymorphisms consistent with a North American ancestry"}
+  - {id: chile_origins, dataset: PRJNA1244153, source: pmc, accession: PMC6302115,
+     claim: "Chilean farmed stocks come from North America, Scotland and Norway",
+     pattern: "introduced from three main geographical origins \\(i\\) North America, \\(ii\\) Scotland, and \\(iii\\) Norway"}
+  - {id: fanad_origin, dataset: E-MTAB-8855, source: pmc, accession: PMC6302115,
+     claim: "The Fanad strain derives from Norwegian (Mowi) ova brought to Ireland in 1982-1986",
+     pattern: "Ova of this strain were introduced into Ireland from 1982 to 1986"}
+  - {id: lineage_divergence, dataset: all, source: pmc, accession: PMC9488674,
+     claim: "European and North American salmon are strongly differentiated genome-wide",
+     pattern: "substantial genome.wide genetic differentiation between European and North American salmon"}

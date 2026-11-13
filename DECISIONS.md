@@ -462,6 +462,15 @@ pushed **before** any phase-2 result was computed; the commit that adds them is 
 - **Limits stated in advance.** RNA-seq genotypes carry allele-specific expression, RNA
   editing and paralogue errors. The reference is European, so reference bias is expected.
   There are three anchor datasets and no external reference panel.
+- **Deviations and parameters fixed later.**
+  - *N (2026-11-13, before any genotype was computed).* The pilot used one paired-end run
+    (SRR15110210) at 2 M spots, not four runs. It measured 131 s per run for 1 M spots
+    (300 Mb) on four threads, and 3.2 Mb of target sequence at depth ≥ 8, against 5.1 Mb at
+    2 M spots and 1.7 Mb at 0.5 M. N was then set by sequence, not by spots: the number of
+    spots that gives about 300 Mb, that is 1 M spots at 2 × 150 bp and 3 M at 101 bp
+    (`results/genotype/run_list.tsv`). Read lengths differ three-fold between datasets, so a
+    fixed number of spots would have given them unequal coverage.
+  - *Target genes.* 4,275 genes, 9.6 Mb.
 
 ### D-024 · Ss4R ohnologue pairs: co-response and its reproducibility across studies (2026-11-13) · Active
 - **Question.** The salmonid whole-genome duplication (Ss4R) left thousands of gene pairs.
@@ -549,6 +558,17 @@ pushed **before** any phase-2 result was computed; the commit that adds them is 
   gene, so single-gene estimates are very noisy; only genome-wide distributions are
   interpreted. The farms of E-MTAB-8855 differ in hatchery, date and temperature, which is
   what "site" means in practice but may not be typical.
+- **Deviations.**
+  - *Tank level (2026-11-13, before any variance component was computed).* The entry above
+    describes the tanks of PRJNA852873 as three tanks crossed with four groups. That came
+    from the BioSample labels. The paper states three tanks per freshwater origin (D-027),
+    so there are six tanks, nested in rearing origin, each holding stimulated and control
+    fish. The tank variance is therefore estimated among the three tanks within each origin,
+    adjusted for stimulation (four degrees of freedom instead of two).
+  - *Added, post hoc.* The rearing contrast of PRJNA852873 (loch vs RAS) is recomputed with
+    tanks as the unit: counts are summed over the two fish of each tank and stimulation
+    group, and the three tanks per origin are compared. This is an empirical illustration of
+    pseudo-replication, not a pre-registered test.
 
 ### D-026 · A gill-lesion signature and its replication in other studies (2026-11-13) · Active
 - **Question.** Phase 1 found agreement between damaged gills in Scotland and Chile, and
@@ -577,3 +597,54 @@ pushed **before** any phase-2 result was computed; the commit that adds them is 
 - **Limit stated in advance.** The signature and the Chilean targets were chosen after
   phase 1 had shown pathway-level agreement between damaged gills. Only PRJNA552604 is a
   dataset that had not been analysed in any form.
+
+### D-027 · Outcome of the record verification (2026-11-13) · Active
+- **Result.** 33 of 33 claims about the records were confirmed
+  (`config/record_claims.yaml`, `data/metadata/record_verification/record_claims.tsv`), and
+  132 of 132 sample labels are identical to the GEO sample records or the ArrayExpress SDRF
+  (`label_checks.tsv`). No label used in phase 1 had to be changed.
+- **Corrections to earlier entries.**
+  - *D-004, reference.* The phase-1 transcripts are not the annotation of Ssal_v3.1. They are
+    RefSeq annotation release GCF_965601325.2-RS_2026_09 on the newer assembly fSalSal1:
+    96,336 records are identical, by accession, version and sequence, to the official
+    transcript file of that release, against 5,901 for the Ssal_v3.1 release
+    (`data/reference/refseq_release_check.json`). The official file has 20,387 more
+    accessions. Every one of them has the same sequence as a record in the reference
+    (19,011 rRNA, 993 ncRNA, 378 mRNA and 5 others), because the BLAST database stores
+    identical sequences once. Consequence: genes with identical transcripts are represented
+    by one gene, which also happens in a Salmon index built from the full file.
+  - *D-013, liver runs.* The count matrix that the authors of GSE179972 deposited in GEO shows
+    the same four samples as liver: 17-25% of their counts are in the liver panel, against
+    less than 0.03% in the other 26 samples
+    (`data/metadata/record_verification/GSE179972_author_counts_panels.tsv`). The finding
+    does not depend on this project's pipeline or on the SRA upload. The GEO sample records
+    label all four as gill, 7 dpi.
+  - *D-016, S44.* The ArrayExpress record names the library the authors removed: fish 95,
+    which is S44. The main analysis still keeps S44, because no check of this project flags
+    it. The analysis without S44 is the like-for-like comparison with the paper.
+  - *D-011, seawater pair.* The seawater exposure of PRJNA816922 is a 24 h seawater tolerance
+    test (Monette & Velotta 2022, abstract), the same duration as in E-MTAB-8276.
+  - *D-019, Canada.* The dataset is published (Culbert et al. 2025). Its samples are gill
+    filaments cultured for 24 h in one medium. Its seawater contrast therefore compares
+    filaments of seawater- and freshwater-acclimated fish after a day in culture.
+- **PRJNA852873.**
+  - The region is confirmed: fish from a commercial producer in Scotland, held at Machrihanish.
+  - There is one RAS site and one loch site, so rearing system is aliased with site.
+  - The tanks are nested in rearing origin (three per origin), although the BioSample labels
+    14-16 are the same for both origins. Following the conflict rule of D-021, the poly I:C
+    response is re-estimated within each origin, with that origin's tanks as blocks
+    (`config/sensitivity/PRJNA852873_RAS.yaml`, `PRJNA852873_LOCH.yaml`). The phase-1 results
+    stay as reported. The rearing contrast has three tanks per origin as its true
+    replication (D-025).
+- **Scores that changed** (`data/metadata/record_verification/score_changes.tsv`). No dataset
+  changes class.
+  - PRJNA852873: C02 0 to 3, C08 1 to 2.
+  - GSE293344: C02 2 to 3.
+  - PRJNA1116796: C08 0 to 2.
+  - PRJNA552604: C03 and C09 1 to 2, after its phenotypes were matched (D-022).
+- **Evidence level.** `V4` is given only where `V3` already held. Every label comparison is
+  also written to a new catalogue column, `record_check`.
+- **Still open.**
+  - The library kit of PRJNA816922. The article is on a host that is not on the allowed list
+    (`journals.biologists.com`). The 3'-end profile itself is measured (D-015).
+  - Five notes on datasets that were not reprocessed (`config/dataset_curation.yaml`).

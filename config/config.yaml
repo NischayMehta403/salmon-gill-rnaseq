@@ -53,3 +53,5 @@ analyses:
   - config/sensitivity/PRJNA852873_sex.yaml
   - config/sensitivity/GSE166760_paired.yaml
   - config/sensitivity/PRJNA1116796_peptides.yaml
+  - config/sensitivity/PRJNA852873_RAS.yaml
+  - config/sensitivity/PRJNA852873_LOCH.yaml

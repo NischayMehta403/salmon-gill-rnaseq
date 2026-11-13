@@ -1,0 +1,7 @@
+dataset	source	labels	samples	identical	not_in_record	conflicts	detail	accessed_utc
+GSE179972	GEO sample records (GSE179972)	days post infection	30	30	0	0		2026-11-13T16:35Z
+GSE166760	GEO sample records (GSE166760)	naive, distal or lesion biopsy	11	11	0	0		2026-11-13T16:35Z
+GSE166760	GEO sample records (GSE166760)	the three excluded runs are 'unmapped host data' libraries	3	3	0	0	BioSamples SAMN17917177, SAMN17917197, SAMN17917198	2026-11-13T16:35Z
+PRJNA1244153	GEO sample records (GSE293344)	treatment (Control, CGDndt, CGDdt)	9	9	0	0		2026-11-13T16:35Z
+E-MTAB-8855	ArrayExpress SDRF (E-MTAB-8855)	site, PGD score, fish id	44	44	0	0		2026-11-13T16:35Z
+E-MTAB-8276	ArrayExpress SDRF (E-MTAB-8276)	photoperiod, salinity, day	35	35	0	0		2026-11-13T16:35Z

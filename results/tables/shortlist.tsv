@@ -1,23 +1,23 @@
 bioproject	label	class	total_score	region	n_gill_biosamples	biological_context	analysed
 PRJEB37113	E-MTAB-8855	C1_within_study_location	22	Scotland	44	sea-farmed fish; proliferative / multifactorial gill disease scored by PGD	True
-PRJNA852873	PRJNA852873	C1_within_study_location	18	Scotland	24	freshwater rearing history (RAS vs open loch) and poly I:C viral mimic, 2 weeks after seawater transfer	True
+PRJNA852873	PRJNA852873	C1_within_study_location	22	Scotland	24	freshwater rearing history (RAS vs open loch) and poly I:C viral mimic, 2 weeks after seawater transfer	True
 PRJNA517818	PRJNA517818	C1_within_study_location	17	Unknown	34	infectious salmon anaemia virus (ISAV) challenge, isolates CA/NS and CA/NL; smolt gills	False
 PRJEB122990	PRJEB122990	C1_within_study_location	17	Unknown	48	autumn vs spring smolts sampled at two anonymised sites and two times	False
-PRJNA1252754	PRJNA1252754	C1_within_study_location	13	Unknown	18	farmed vs wild fish gills at two time points	False
+PRJNA1252754	PRJNA1252754	C1_within_study_location	13	Unknown	18	gills at two time points, 'farm' vs 'wild' (the BioProject title concerns virulence of salmon lice from the Bay of Fundy, so the labels may describe the lice, not the fish)	False
+PRJNA552604	PRJNA552604	C2_within_study_de	20	Scotland	23	AGD challenge; genetic resistance (phenotypes in the paper's Additional file 3)	True
+PRJNA1116796	PRJNA1116796	C2_within_study_de	20	Canada	48	gill filaments of freshwater- or seawater-acclimated juveniles, cultured for 24 h in medium with vehicle, urocortin-3 or CRF-a (stress-axis peptides)	True
 PRJEB34224	E-MTAB-8276	C2_within_study_de	19	Norway	167	smoltification - photoperiod history and 24 h seawater challenge	True
 PRJNA701915	GSE166760	C2_within_study_de	19	Australia	14	amoebic gill disease; dual host-parasite RNA-seq of lesion biopsies	True
 PRJNA745995	GSE179972	C2_within_study_de	19	Ireland	30	early amoebic gill disease (P. perurans immersion challenge), 0-16 days post inoculation	True
-PRJNA816922	PRJNA816922	C2_within_study_de	19	USA	35	smolts in freshwater or seawater, with or without an acute handling stressor	True
-PRJNA552604	PRJNA552604	C2_within_study_de	18	Scotland	23	AGD challenge; genetic resistance (phenotypes in the paper's Additional file 3)	False
-PRJNA1116796	PRJNA1116796	C2_within_study_de	18	Canada	48	freshwater vs seawater juveniles treated with urocortin-3 or CRF-a (stress-axis peptides) vs control	True
-PRJNA780199	PRJNA780199	C2_within_study_de	17	Norway	24	disease challenge in parr - resistant vs susceptible genotypes at 0 and 7 dpi (pathogen not stated in record) [VERIFY]	False
+PRJNA816922	PRJNA816922	C2_within_study_de	19	USA	35	smolts given a 24 h seawater tolerance test (PubMed abstract) or kept in fresh water, with or without an acute handling and confinement stressor	True
+PRJNA780199	PRJNA780199	C2_within_study_de	17	Norway	24	infectious salmon anaemia virus (ISAV) challenge in parr - resistant vs susceptible genotypes at 0 and 7 dpi (pathogen from the BioProject title, read 2026-11-13)	False
 PRJEB25636	PRJEB25636	C2_within_study_de	16	Unknown	48	fry gill; LPS exposure x stress regime (control / acute / chronic)	False
 PRJEB47409	PRJEB47409	C2_within_study_de	16	Unknown	12	AQUA-FAANG BodyMap - healthy tissues at two ages (gill filament)	False
+PRJNA1244153	GSE293344	C2_within_study_de	16	Chile	9	complex gill disease (CGD) in a commercial sea-cage farm - damaged vs non-damaged tissue vs healthy controls	True
 PRJNA814764	PRJNA814764	C2_within_study_de	15	Unknown	12	pilchard orthomyxovirus (POMV) challenge time course in post-smolts	False
 PRJNA1234164	PRJNA1234164	C2_within_study_de	15	Norway	116	heatwave (Hw) and heatwave plus low oxygen (HwDo) vs control, crossed with infection status	False
-PRJNA1244153	GSE293344	C2_within_study_de	15	Chile	9	complex gill disease (CGD) in a commercial sea-cage farm - damaged vs non-damaged tissue vs healthy controls	True
-PRJNA552428	PRJNA552428	C2_within_study_de	14	Unknown	32	juvenile gill and skin; infected vs control (pathogen not stated in record) [VERIFY]	False
+PRJNA552428	PRJNA552428	C2_within_study_de	14	Unknown	32	juvenile gill and skin; infected vs control (pathogen not stated; the BioProject title is 'Salmon rearing density RNAseq', Bangor University)	False
 PRJEB45301	PRJEB45301	C2_within_study_de	14	Unknown	48	photoperiod (short vs long) winter-signal time course; gill and liver	False
-PRJNA1245613	PRJNA1245613	C2_within_study_de	14	Norway	44	infection challenge time course, 0-72 h (gill, skin, tongue)	False
+PRJNA1245613	PRJNA1245613	C2_within_study_de	14	Norway	44	Yersinia ruckeri challenge of alevins, time course 0-72 h (gill, skin, tongue; pathogen and stage from the BioProject title, read 2026-11-13)	False
 PRJNA670709	PRJNA670709	C2_within_study_de	13	Unknown	12	smolt gills across a salinity series (freshwater, 10, 20, 30 PSU; 3 replicates each)	False
 PRJNA782179	PRJNA782179	C2_within_study_de	12	Unknown	18	dietary additive (LAN4) vs control diet x acute stress time course	False

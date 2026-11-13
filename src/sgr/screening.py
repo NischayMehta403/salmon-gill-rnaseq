@@ -128,6 +128,7 @@ def screen(projects: pd.DataFrame, curation: dict, rubric: dict) -> tuple[pd.Dat
             "author_reference": cur.get("author_reference"),
             "publication": cites, "doi": dois, "pmcid": pmcids,
             "verification_level": cur.get("verification"), "verification_date": today,
+            "record_check": cur.get("record_check"),
             "confounders": "; ".join(cur.get("confounders", []) or []),
             "class": cls,
         })

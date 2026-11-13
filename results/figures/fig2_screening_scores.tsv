@@ -1,21 +1,21 @@
 bioproject	label	G1_species	G2_gill	G3_bulk_short_read	G4_min_gill_samples	G5_raw_reads_public	G6_sample_resolution	C01	C02	C03	C04	C05	C06	C07	C08	C09	C10	C11	total_score	max_score	class	failed_gates	analysed	analysis_note
 PRJEB37113	E-MTAB-8855	True	True	True	True	True	True	2	3	2	1	3	2	2	2	2	1	2	22	24	C1_within_study_location		True	
-PRJNA852873	PRJNA852873	True	True	True	True	True	True	1	0	2	2	3	2	2	1	2	2	1	18	24	C1_within_study_location		True	
+PRJNA852873	PRJNA852873	True	True	True	True	True	True	1	3	2	2	3	2	2	2	2	2	1	22	24	C1_within_study_location		True	
 PRJNA517818	PRJNA517818	True	True	True	True	True	True	1	0	2	2	3	2	2	0	2	2	1	17	24	C1_within_study_location		False	
 PRJEB122990	PRJEB122990	True	True	True	True	True	True	2	0	2	2	3	2	2	0	2	1	1	17	24	C1_within_study_location		False	
 PRJNA1252754	PRJNA1252754	True	True	True	True	True	True	1	0	2	0	2	1	2	0	2	2	1	13	24	C1_within_study_location		False	
+PRJNA552604	PRJNA552604	True	True	True	True	True	True	1	3	2	2	2	2	2	2	2	2	0	20	24	C2_within_study_de		True	added in phase 2 for the lesion-signature and genotype analyses; not part of the phase-1 synthesis (D-022)
+PRJNA1116796	PRJNA1116796	True	True	True	True	True	True	1	3	2	1	3	2	2	2	2	2	0	20	24	C2_within_study_de		True	added as an exploratory eighth dataset; vehicle samples for SW vs FW, peptides within fish (D-019)
 PRJEB34224	E-MTAB-8276	True	True	True	True	True	True	1	3	2	1	3	2	2	2	2	1	0	19	24	C2_within_study_de		True	SP->LL photoperiod arm only (35 of 167 samples; D-010)
 PRJNA701915	GSE166760	True	True	True	True	True	True	2	3	2	1	2	1	2	2	2	2	0	19	24	C2_within_study_de		True	
-PRJNA745995	GSE179972	True	True	True	True	True	True	2	3	1	1	3	2	2	2	1	2	0	19	24	C2_within_study_de		True	
+PRJNA745995	GSE179972	True	True	True	True	True	True	2	3	1	1	3	2	2	2	1	2	0	19	24	C2_within_study_de		True	four 7 dpi runs with a liver profile excluded (26 of 30 runs; D-013)
 PRJNA816922	PRJNA816922	True	True	True	True	True	True	1	3	2	2	3	2	2	1	2	1	0	19	24	C2_within_study_de		True	
-PRJNA552604	PRJNA552604	True	True	True	True	True	True	1	3	1	2	2	2	2	2	1	2	0	18	24	C2_within_study_de		False	
-PRJNA1116796	PRJNA1116796	True	True	True	True	True	True	1	3	2	1	3	2	2	0	2	2	0	18	24	C2_within_study_de		False	
 PRJNA780199	PRJNA780199	True	True	True	True	True	True	1	1	2	2	3	2	2	0	2	2	0	17	24	C2_within_study_de		False	
 PRJEB25636	PRJEB25636	True	True	True	True	True	True	1	0	2	2	3	2	2	0	2	2	0	16	24	C2_within_study_de		False	
 PRJEB47409	PRJEB47409	True	True	True	True	True	True	2	0	2	2	2	2	2	0	2	2	0	16	24	C2_within_study_de		False	
+PRJNA1244153	GSE293344	True	True	True	True	True	True	2	3	2	0	1	1	2	1	2	2	0	16	24	C2_within_study_de		True	
 PRJNA814764	PRJNA814764	True	True	True	True	True	True	1	0	2	2	2	1	2	1	2	2	0	15	24	C2_within_study_de		False	
 PRJNA1234164	PRJNA1234164	True	True	True	True	True	True	1	1	2	0	3	2	2	0	2	2	0	15	24	C2_within_study_de		False	
-PRJNA1244153	GSE293344	True	True	True	True	True	True	2	2	2	0	1	1	2	1	2	2	0	15	24	C2_within_study_de		True	
 PRJNA552428	PRJNA552428	True	True	True	True	True	True	1	0	1	1	3	2	2	0	2	2	0	14	24	C2_within_study_de		False	
 PRJEB45301	PRJEB45301	True	True	True	True	True	True	1	0	2	1	3	2	2	0	2	1	0	14	24	C2_within_study_de		False	
 PRJNA1245613	PRJNA1245613	True	True	True	True	True	True	1	1	2	0	3	1	2	0	2	2	0	14	24	C2_within_study_de		False	

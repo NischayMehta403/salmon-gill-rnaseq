@@ -8,7 +8,7 @@ E-MTAB-8855: &krol2020
   source: "Król et al. 2020, PMC7316992"
   method: "edgeR v3.22.5; NB generalized log-linear model with PGD group and site as fixed effects; n = 43 (one site-C library removed as an outlier); 35,996 genes after CPM filter"
   threshold: {padj: 0.01, abs_log2fc: 1}
-  note: "Counted as transcripts in the paper ('yielding 1360 and 708 transcripts'). This project's sheet has 44 samples (site C 14 vs 13 in the paper); the outlier is not identified in the text."
+  note: "Counted as transcripts in the paper ('yielding 1360 and 708 transcripts'). This project's sheet has 44 samples (site C 14 vs 13 in the paper). The paper does not name the outlier; the ArrayExpress record does (fish 95, sample S44 here)."
   targets:
     - {contrast: siteC_vs_siteA, published_contrast: "A vs C", degs: 1360, quote: "1360 and 708 DEGs (at FDR < 0.01 and absolute Log2 FC > 1) for A vs C and B vs C contrasts"}
     - {contrast: siteC_vs_siteB, published_contrast: "B vs C", degs: 708, quote: "1360 and 708 DEGs (at FDR < 0.01 and absolute Log2 FC > 1) for A vs C and B vs C contrasts"}
@@ -30,6 +30,17 @@ GSE179972: &talbot2021
 # analysis excludes the four 7 dpi runs with a liver profile, so its 7 dpi contrast has n = 2.
 GSE179972_all30: *talbot2021
 
-# The same targets for the sensitivity analysis without S44 (D-016), which matches the
-# paper's n = 43 if S44 is the site C library the authors removed [VERIFY].
+# The same targets for the sensitivity analysis without S44 (D-016). It has the paper's
+# n = 43: the ArrayExpress record names the removed library as fish 95, which is S44.
 E-MTAB-8855_noS44: *krol2020
+
+# GSE293344 (PRJNA1244153). The GEO series summary gives DEG counts for damaged against
+# non-damaged tissue but not the threshold; the article (Vidal et al. 2025) could not be
+# read. The threshold below is an assumption, so this row is indicative only.
+PRJNA1244153:
+  source: "GEO series record GSE293344, summary (Vidal et al. 2025)"
+  method: "DESeq2 per the GEO sample records; threshold not stated in the record"
+  threshold: {padj: 0.05, abs_log2fc: 1}
+  note: "Threshold assumed (padj < 0.05 and |log2FC| > 1); the record does not state it."
+  targets:
+    - {contrast: CGDdt_vs_CGDndt, published_contrast: "CGDdt vs CGDndt", degs: 696, up: 364, down: 332, quote: "364 upregulated differentially expressed genes (DEGs) and 332 downregulated"}

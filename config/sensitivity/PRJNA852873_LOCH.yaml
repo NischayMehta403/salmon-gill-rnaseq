@@ -1,0 +1,18 @@
+# Sensitivity analysis (DECISIONS.md D-027; defined after the phase-1 results were seen):
+# PRJNA852873, loch-reared fish only. Lorgen-Ritchie et al. 2024 (section 2.2) held the fish
+# in three tanks per freshwater origin, so the tanks are nested in rearing origin; the
+# BioSample tank labels 14-16 are the same for both origins. The phase-1 model
+# `~ tank + group` treats tank 14 of the RAS fish and tank 14 of the loch fish as one block.
+# Here the poly I:C response is estimated within one origin, with that origin's three tanks
+# as blocks (two stimulated and two control fish per tank).
+id: PRJNA852873_LOCH
+bioproject: PRJNA852873
+sample_sheet: data/curated/sample_sheets/PRJNA852873.tsv
+exclude_samples: [A25, A26, A27, A28, A29, A30, A31, A32, A33, A34, A35, A36]
+design: "~ tank + stim"
+factors:
+  tank: {levels: [T14, T15, T16]}
+  stim: {levels: [control, polyIC]}
+contrasts:
+  - {name: polyIC_vs_control, factor: stim, numerator: polyIC, denominator: control}
+min_group_size: 6

@@ -7,7 +7,7 @@
 version: "1.0"
 # Date on which the repository records and publications behind the curation were checked;
 # written to the catalogue's verification_date column.
-verification_date: "2026-10-28"
+verification_date: "2026-11-13"
 
 gates:
   G1_species:
