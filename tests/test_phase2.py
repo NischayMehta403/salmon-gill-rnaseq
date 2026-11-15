@@ -226,3 +226,109 @@ def test_refseq_release_check_counts_duplicate_sequences(tmp_path):
     assert r["official_accessions_absent_from_reference"] == 2      # XR_3 and NM_4
     assert r["of_which_identical_to_a_reference_sequence"] == 1     # XR_3 duplicates XM_1
     assert r["reference_accessions_absent_from_official"] == 2
+
+
+# ---------------------------------------------------------------------------- lesion signature
+
+def test_signature_sets_are_signed_and_capped():
+    from sgr import lesion_signature as ls
+    rng = np.random.default_rng(6)
+    de = pd.DataFrame({"padj": rng.uniform(0, 0.1, 300), "log2FC_apeglm": rng.normal(0, 2, 300)},
+                      index=[f"g{i}" for i in range(300)])
+    de["stat"] = de.log2FC_apeglm * rng.uniform(1, 3, 300)
+    s = ls.signature(de, 0.05, 1, 20)
+    up, down = s[s.set == "up"], s[s.set == "down"]
+    assert len(up) == len(down) == 20
+    assert (up.log2FC_apeglm >= 1).all() and (down.log2FC_apeglm <= -1).all()
+    kept = de[(de.padj < 0.05) & (de.log2FC_apeglm >= 1)].stat.abs().nlargest(20)
+    assert set(up.gene_id) == set(kept.index)          # the largest |Wald statistic| are kept
+
+
+def test_log_cpm_removes_depth_and_keeps_fold_changes():
+    from sgr import lesion_signature as ls
+    rng = np.random.default_rng(7)
+    counts = pd.DataFrame(rng.poisson(200, (3000, 6)).astype(float), index=[f"g{i}" for i in range(3000)],
+                          columns=list("abcdef"))
+    counts.iloc[:, 3:] *= 3                              # three-fold deeper libraries
+    counts.iloc[:40, [1, 4]] *= 4                        # 40 genes four-fold up in b and e
+    e = ls.log_cpm(counts)
+    assert e.median().max() - e.median().min() < 0.02
+    assert (e.iloc[:40, 1] - e.iloc[:40, 0]).mean() == pytest.approx(2, abs=0.05)
+    score = ls.module_score(e, list(e.index[:40]), list(e.index[40:80]))
+    assert score[["b", "e"]].min() > score[["a", "c", "d", "f"]].max()
+
+
+def test_signature_verdicts():
+    from sgr import lesion_signature as ls
+    fg = pd.DataFrame({"contrast": ["A", "A", "B", "B", "C", "C", "D", "D"], "set": ["up", "down"] * 4,
+                       "NES": [2.0, -2.0, -2.0, 2.0, 2.0, -0.5, 2.0, np.nan],
+                       "pval": [0.001] * 8, "padj_all": [0.001, 0.001, 0.001, 0.001, 0.001, 0.6, 0.001, np.nan],
+                       "size": [50] * 8})
+    out = ls.verdicts(fg, pd.DataFrame({"contrast": list("ABCD")}), 0.05).set_index("contrast").outcome
+    assert out.to_dict() == {"A": "replicates", "B": "reverses", "C": "neither", "D": "not estimable"}
+
+
+# ---------------------------------------------------------------------------- variance ladder
+
+def test_variance_components_are_recovered():
+    from sgr import variance_ladder as vl
+    rng = np.random.default_rng(8)
+    genes = 6000
+    # unbalanced sites with a fixed covariate
+    site = np.repeat(["A", "B", "C"], [20, 10, 14])
+    frame = pd.DataFrame({"site": site, "pgd": rng.choice(["PGD1", "PGD3"], 44)})
+    y = (rng.normal(0, np.sqrt(0.3), (genes, 3))[:, pd.factorize(site)[0]]
+         + rng.normal(0, np.sqrt(0.1), (genes, 44)) + 0.5 * (frame.pgd == "PGD3").to_numpy())
+    ms = vl.nested_mean_squares(y, frame, ["pgd"], "site")
+    assert (ms["df_unit"], ms["df_res"]) == (2, 40)
+    assert vl.component(ms["ms_unit"], ms["ms_res"], ms["n0"]).mean() == pytest.approx(0.3, abs=0.02)
+    assert ms["ms_res"].mean() == pytest.approx(0.1, abs=0.005)
+    # tanks nested in origin: the design with the groups is rank deficient
+    origin = np.repeat(["RAS", "LOCH"], 12)
+    tank = np.tile(np.repeat(["T14", "T15", "T16"], 4), 2)
+    fr = pd.DataFrame({"group": [o + s for o, s in zip(origin, np.tile(["c", "c", "p", "p"], 6))],
+                       "unit": [o + t for o, t in zip(origin, tank)]})
+    y = (rng.normal(0, np.sqrt(0.05), (genes, 6))[:, pd.factorize(fr.unit)[0]]
+         + rng.normal(0, np.sqrt(0.2), (genes, 24)) + (origin == "LOCH"))
+    ms = vl.nested_mean_squares(y, fr, ["group"], "unit")
+    assert (ms["df_unit"], ms["df_res"], ms["n0"]) == (4, 16, pytest.approx(4))
+    assert vl.component(ms["ms_unit"], ms["ms_res"], ms["n0"]).mean() == pytest.approx(0.05, abs=0.006)
+    assert ms["ms_res"].mean() == pytest.approx(0.2, abs=0.006)
+
+
+def test_mean_square_moderation_recovers_the_prior():
+    from sgr import variance_ladder as vl
+    rng = np.random.default_rng(9)
+    true = 0.4 * 6 / rng.chisquare(6, 40000)
+    observed = true * rng.chisquare(2, 40000) / 2
+    s0, d0 = vl.fit_f_dist(observed, 2)
+    assert s0 == pytest.approx(0.4, rel=0.1) and d0 == pytest.approx(6, rel=0.2)
+    post, _, _ = vl.squeeze(observed, 2)
+    assert np.abs(post - true).mean() < 0.7 * np.abs(observed - true).mean()
+
+
+def test_power_and_false_positive_formulas():
+    from scipy import stats
+    from sgr import variance_ladder as vl
+    assert vl.power_site_means(0.0, 0.04, 0.3, 5, 6) == pytest.approx(0.001, abs=1e-4)
+    power = [vl.power_site_means(1.0, 0.04, 0.3, s, 6) for s in range(2, 13)]
+    assert all(b > a for a, b in zip(power, power[1:]))            # more sites, more power
+    df, se = 10, np.sqrt(2 * (0.04 + 0.3 / 6) / 6)
+    crit = stats.t.ppf(1 - 0.0005, df)
+    assert power[4] == pytest.approx(stats.nct.sf(crit, df, 1 / se), abs=2e-3)
+    assert vl.power_site_means(2.0, 0.0, 0.001, 12, 12) == pytest.approx(1.0)   # no NaN at huge effects
+    rng = np.random.default_rng(10)
+    sim = vl.simulate(0.0, 0.04, 0.3, 4, 12, 0.001, 200000, rng)
+    assert sim["site_mean_test"] == pytest.approx(0.001, abs=4e-4)
+    assert sim["naive_test"] == pytest.approx(vl.naive_false_positive_rate(0.04, 0.3, 4, 12), rel=0.15)
+    assert sim["naive_test"] > 10 * 0.001                            # fish are not replicates
+
+
+def test_tank_counts_are_summed_within_origin():
+    from sgr import tank_unit
+    sheet = pd.DataFrame({"sample_id": list("abcdefgh"), "stim": ["control"] * 4 + ["polyIC"] * 4,
+                          "rearing": ["RAS", "RAS", "LOCH", "LOCH"] * 2, "tank": ["T14"] * 8})
+    counts = pd.DataFrame([[1, 2, 3, 4, 5, 6, 7, 8]], index=["g"], columns=list("abcdefgh"))
+    summed, col = tank_unit.tank_counts(counts, sheet, "control")
+    assert summed.loc["g"].to_dict() == {"LOCH_T14": 7, "RAS_T14": 3}   # tank 14 of each origin apart
+    assert col.set_index("sample").rearing.to_dict() == {"LOCH_T14": "LOCH", "RAS_T14": "RAS"}

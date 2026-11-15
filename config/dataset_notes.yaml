@@ -66,3 +66,12 @@ PRJNA1116796:
   - "The BioSample collection dates (2023-01-01 to 2023-01-08, one per fish number) look like
     placeholders and are not used."
 
+
+PRJNA552604:
+  - "Added in phase 2 (D-022). All 23 fish are infected; the contrast is susceptible against
+    resistant fish, that is, higher against lower gill score and amoebic load. Labels come from
+    Additional file 3 of Robledo et al. 2020, whose sample IDs equal the SRA sample names."
+  - "Few genes pass the significance threshold with 11 against 12 fish, but the direction of
+    the response is consistent with the Australian lesion signature (D-026). Susceptible fish
+    were lighter, so severity and size cannot be separated."
+  - "The authors removed outliers after a PCA without naming them; all 23 runs are kept here."

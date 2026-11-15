@@ -258,10 +258,14 @@ def main(argv=None) -> int:
     synth = yaml.safe_load(open(args.synthesis))
     alpha = float(synth.get("alpha", 0.05))
     curation = yaml.safe_load(open(args.curation))
+    # Only the datasets listed in the synthesis settings enter the synthesis. A dataset can be
+    # analysed without joining it (PRJNA552604, DECISIONS.md D-022).
+    members = {d["id"] for d in synth["datasets"]}
     analyses = {}
     for p in sorted(args.analyses.glob("*.yaml")):
         s = yaml.safe_load(open(p))
-        analyses[s["id"]] = s
+        if s["id"] in members:
+            analyses[s["id"]] = s
     design = design_table(curation, analyses)
     design.to_csv(args.outdir / "design_by_dataset.tsv", sep="\t", index=False)
     (args.outdir / "region_study_aliasing.json").write_text(

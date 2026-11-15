@@ -6,7 +6,7 @@ Design: `~ tank + sex + group`; sample sheet `data/curated/sample_sheets/PRJNA85
 
 ## Curator notes (`config/dataset_notes.yaml`)
 
-- Region 'Scotland' rests on team notes only [VERIFY]. The paper describes freshwater RAS and open-loch rearing followed by a common marine site.
+- Fish came from a commercial producer in Scotland, from one RAS site and one loch site, and were then held at the Machrihanish laboratory (Lorgen-Ritchie et al. 2024). Rearing system is therefore aliased with freshwater site, and tanks are nested in rearing origin (three per origin).
 - Poly I:C explains 85% of PC1 variance and rearing 78% of PC2. A25 (RAS poly I:C), which the authors excluded, lies between controls and stimulated fish. A sensitivity analysis drops it (D-012).
 - All six RAS controls are male; every other group is three males and three females. Sex explains 39% of PC3. A sensitivity analysis adds sex to the model (D-017).
 
