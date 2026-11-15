@@ -1,0 +1,33 @@
+# Gill-lesion signature and the contrasts it is tested in (DECISIONS.md D-026). Every entry
+# was fixed on 2026-11-13, before the test was run.
+signature:
+  dataset: GSE166760
+  contrast: lesion_vs_distal
+  padj: 0.05
+  min_abs_log2fc_apeglm: 1
+  max_genes_per_set: 500        # the largest |Wald statistic| are kept
+alpha: 0.05
+# prediction: replication | none (no prediction, two-sided reading) | negative control
+tests:
+  - {contrast: "PRJNA1244153:CGDdt_vs_CGDndt", label: "Chile, damaged vs non-damaged tissue", prediction: replication}
+  - {contrast: "PRJNA1244153:CGDdt_vs_Control", label: "Chile, damaged tissue vs healthy fish", prediction: replication}
+  - {contrast: "PRJNA552604:susceptible_vs_resistant", label: "Scotland, susceptible vs resistant (higher vs lower gill score)", prediction: replication}
+  - {contrast: "E-MTAB-8855:PGD3_vs_PGD1", label: "Scotland, PGD 3 vs PGD 1", prediction: none}
+  - {contrast: "GSE179972:d16_vs_d00", label: "Ireland, 16 dpi vs 0 dpi", prediction: none}
+  - {contrast: "GSE179972:d14_vs_d00", label: "Ireland, 14 dpi vs 0 dpi", prediction: none}
+  - {contrast: "GSE179972:d07_vs_d00", label: "Ireland, 7 dpi vs 0 dpi", prediction: none}
+  - {contrast: "GSE179972:d04_vs_d00", label: "Ireland, 4 dpi vs 0 dpi", prediction: none}
+  - {contrast: "PRJNA816922:SW_control_vs_FW_control", label: "USA, seawater vs fresh water", prediction: negative control}
+  - {contrast: "E-MTAB-8276:SW_vs_FW", label: "Norway, seawater vs fresh water", prediction: negative control}
+  - {contrast: "PRJNA1116796:SW_vs_FW", label: "Canada, seawater vs fresh water", prediction: negative control}
+  - {contrast: "PRJNA852873:RAS_polyIC_vs_RAS_control", label: "Scotland, poly I:C in RAS-reared fish", prediction: negative control}
+  - {contrast: "PRJNA852873:LOCH_polyIC_vs_LOCH_control", label: "Scotland, poly I:C in loch-reared fish", prediction: negative control}
+  - {contrast: "PRJNA816922:FW_stress_vs_FW_control", label: "USA, handling stress in fresh water", prediction: negative control}
+  - {contrast: "PRJNA816922:SW_stress_vs_SW_control", label: "USA, handling stress in seawater", prediction: negative control}
+# Module score against severity in the 23 infected fish of PRJNA552604 (one-sided Spearman).
+severity:
+  dataset: PRJNA552604
+  expect_positive: mean_gill_score
+  expect_negative: amoebic_load_ct       # a high Ct is a low amoebic load
+# Replicated core: signature genes significant with the same sign in one of these contrasts.
+core_contrasts: ["PRJNA1244153:CGDdt_vs_CGDndt", "PRJNA1244153:CGDdt_vs_Control"]

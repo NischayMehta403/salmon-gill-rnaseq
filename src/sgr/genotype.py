@@ -76,16 +76,19 @@ def build_reference(tx2gene: Path, fasta: Path, mito: Path, tpm_tables: dict[str
     return info
 
 
-def run_list(sheets: dict[str, Path], target_bases: float, panel_size: int) -> pd.DataFrame:
+def run_list(sheets: dict[str, Path], target_bases: float, panel_size: int,
+             other_bases: float | None = None) -> pd.DataFrame:
     """Runs of every dataset, with the number of spots that gives about ``target_bases`` of
-    sequence, and a flag for the discovery panel (the first ``panel_size`` rows of a sheet)."""
+    sequence (``other_bases`` for runs outside the discovery panel, if given), and a flag for
+    the discovery panel (the first ``panel_size`` rows of a sheet)."""
     rows = []
     for ds, path in sheets.items():
         s = pd.read_csv(path, sep="\t")
         # A run without a recorded spot length takes the median of its dataset.
         s["read_length"] = s.read_length.fillna(s.read_length.median())
         for i, r in enumerate(s.itertuples()):
-            want = math.ceil(target_bases / float(r.read_length) / 1e5) * 100000
+            bases = target_bases if i < panel_size or other_bases is None else other_bases
+            want = math.ceil(bases / float(r.read_length) / 1e5) * 100000
             # A run without a recorded spot count is not capped; fastq-dump stops at its end.
             spots = want if pd.isna(r.spots) else min(want, int(r.spots))
             rows.append({"dataset": ds, "sample_id": r.sample_id, "run": r.run, "layout": r.layout,
@@ -469,6 +472,7 @@ def main(argv=None) -> int:
     q = sub.add_parser("runlist", help="runs, spots per run and the discovery panel")
     q.add_argument("--sheets", nargs="+", required=True, help="DATASET=sample_sheet.tsv")
     q.add_argument("--target-bases", type=float, default=3e8)
+    q.add_argument("--other-bases", type=float, help="sequence per run outside the discovery panel")
     q.add_argument("--panel-size", type=int, default=4)
     q.add_argument("--out", type=Path, required=True)
     a = sub.add_parser("analyse", help="genotypes, lineage, kinship, mitochondria")
@@ -486,7 +490,7 @@ def main(argv=None) -> int:
         log.info("reference: %s", info)
     elif args.cmd == "runlist":
         t = run_list({k: Path(v) for k, v in (x.split("=", 1) for x in args.sheets)},
-                     args.target_bases, args.panel_size)
+                     args.target_bases, args.panel_size, args.other_bases)
         args.out.parent.mkdir(parents=True, exist_ok=True)
         t.to_csv(args.out, sep="\t", index=False)
         log.info("%d runs, %d in the discovery panel", len(t), int(t.panel.sum()))

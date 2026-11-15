@@ -1,0 +1,27 @@
+{
+ "signature_up": 437,
+ "signature_down": 480,
+ "outcomes": {
+  "negative control": {
+   "neither": 0,
+   "not estimable": 1,
+   "replicates": 5,
+   "reverses": 1
+  },
+  "none": {
+   "neither": 1,
+   "not estimable": 0,
+   "replicates": 0,
+   "reverses": 4
+  },
+  "replication": {
+   "neither": 0,
+   "not estimable": 0,
+   "replicates": 3,
+   "reverses": 0
+  }
+ },
+ "core_genes": 164,
+ "core_up": 92,
+ "core_down": 72
+}

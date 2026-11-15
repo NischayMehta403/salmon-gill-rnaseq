@@ -1,0 +1,7 @@
+stimulation	unit	units_per_origin	genes_tested	degs	up	down
+control	fish, phase-1 model (24 fish, ~ tank + group)	6	31672	1607	1171	436
+control	fish, this group only (~ rearing)	6	28913	2094	1327	767
+control	tank (counts summed over two fish)	3	31512	1254	886	368
+polyIC	fish, phase-1 model (24 fish, ~ tank + group)	6	31057	3029	1708	1321
+polyIC	fish, this group only (~ rearing)	6	29510	1775	1158	617
+polyIC	tank (counts summed over two fish)	3	31567	1105	736	369

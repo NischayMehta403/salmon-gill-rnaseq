@@ -2,7 +2,7 @@
 # Genetic provenance and sample identity from the reads (DECISIONS.md D-023).
 #
 #   reference  one transcript per gene plus the mitochondrial genome; target genes; index
-#   runlist    spots per run (about 300 Mb of sequence) and the discovery panel
+#   runlist    spots per run (300 Mb of sequence in the panel, 150 Mb elsewhere)
 #   panel      align the discovery panel (first four runs of each dataset), keep alignments
 #   discover   call candidate SNPs jointly on the panel
 #   count      allele counts at the candidate sites, and along the mitochondrial genome,
@@ -44,8 +44,9 @@ step_reference() {
 
 step_runlist() {
   sheets=() ; for d in "${DATASETS[@]}"; do sheets+=("$d=data/curated/sample_sheets/$d.tsv"); done
+  # 300 Mb per run in the discovery panel, 150 Mb per run elsewhere (D-023, deviations).
   PYTHONPATH=src "$PY" -m sgr.genotype runlist --sheets "${sheets[@]}" --target-bases 3e8 \
-    --panel-size 4 --out results/genotype/run_list.tsv
+    --other-bases 1.5e8 --panel-size 4 --out results/genotype/run_list.tsv
 }
 
 # One run. Arguments: run layout spots mode (panel | count).

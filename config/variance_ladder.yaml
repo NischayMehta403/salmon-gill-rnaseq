@@ -1,0 +1,26 @@
+# Variance components and power (DECISIONS.md D-025). Fixed on 2026-11-13, before any
+# variance component was computed.
+datasets: [E-MTAB-8855, PRJNA1244153, GSE179972, GSE166760, PRJNA816922, E-MTAB-8276, PRJNA852873, PRJNA1116796]
+three_prime_dataset: PRJNA816922
+# Baseline group of each dataset, for the between-study level.
+baseline:
+  E-MTAB-8855: {factor: pgd, levels: [PGD1]}
+  PRJNA1244153: {factor: group, levels: [Control]}
+  GSE179972: {factor: dpi, levels: [d00]}
+  GSE166760: {factor: group, levels: [naive]}
+  PRJNA816922: {factor: group, levels: [FW_control]}
+  E-MTAB-8276: {factor: salinity, levels: [FW]}
+  PRJNA852873: {factor: group, levels: [RAS_control, LOCH_control]}
+  PRJNA1116796: {factor: salinity, levels: [FW]}
+# Tanks of PRJNA852873 are nested in rearing origin (three per origin; D-027).
+tank: {dataset: PRJNA852873, unit: tank, nested_in: rearing, fixed: [group]}
+# Farm sites of E-MTAB-8855, fitted after the PGD score.
+site: {dataset: E-MTAB-8855, unit: site, fixed: [pgd]}
+power:
+  alpha: 0.001
+  folds: [1.5, 2, 4]
+  fish_per_site: [3, 6, 12]
+  sites_per_region: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  simulations: 100000
+  # sites per region, fish per site, fold: cells where the formulas are checked by simulation
+  simulation_cells: [[3, 6, 2], [6, 6, 2], [10, 6, 2], [3, 12, 2]]

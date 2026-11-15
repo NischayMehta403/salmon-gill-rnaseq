@@ -1,0 +1,4 @@
+fish	variable	expected	rho	p	test
+23	mean_gill_score	positive	0.4411513832361473	0.01755138922460636	one-sided
+23	amoebic_load_ct	negative	-0.4535573122529644	0.014863561696539329	one-sided
+23	weight_g	none (confounder)	-0.4012849146474111	0.05771919994132583	two-sided

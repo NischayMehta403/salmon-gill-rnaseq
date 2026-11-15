@@ -1,0 +1,47 @@
+{
+ "site": {
+  "n0": 13.854700854700852,
+  "df_site": 2,
+  "genes": 25994,
+  "median_site_variance": 0.009925614694402698,
+  "median_fish_variance": 0.10878842287030321,
+  "median_ratio_site_to_fish": 0.100141339515445,
+  "mean_site_variance": 0.04311189847574943,
+  "mean_fish_variance": 0.2958702793358775,
+  "share_genes_site_at_least_fish": 0.08140340078479649
+ },
+ "H_P1_median_gene_site_at_least_fish": false,
+ "tank": {
+  "n0": 4.0,
+  "df_tank": 4,
+  "genes": 25635,
+  "median_tank_variance": 0.0034748037004524914,
+  "mean_tank_variance": 0.016125469083988223,
+  "median_fish_variance": 0.07390579748948425,
+  "mean_fish_variance": 0.20710788480416956
+ },
+ "moderation": {
+  "site_ms_prior_df": 2.7948394641849963,
+  "site_ms_prior_scale": 0.29947459138302496,
+  "residual_ms_prior_df": 2.863324055990624,
+  "residual_ms_prior_scale": 0.08287627706799404,
+  "moderated_site_variance_median": 0.012569911075148175,
+  "moderated_site_variance_mean": 0.02466703812806683,
+  "moderated_share_zero": 0.09075171193352312
+ },
+ "typical_gene": {
+  "site_variance": 0.04311189847574943,
+  "fish_variance": 0.2958702793358775
+ },
+ "H_P2_share_genes_power_80_at_3_sites_2fold": {
+  "3": 0.0,
+  "6": 0.0,
+  "12": 0.005308917442486728
+ },
+ "H_P2_holds": true,
+ "sites_needed_for_half_the_genes_2fold": {
+  "3": 5,
+  "6": 4,
+  "12": 4
+ }
+}

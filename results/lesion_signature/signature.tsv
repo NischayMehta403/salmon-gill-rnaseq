@@ -1,0 +1,918 @@
+gene_id	set	stat	log2FC_apeglm	product
+LOC100136453	up	11.6484	4.93444	cathelicidin
+LOC106580755	up	11.571	4.56356	cytochrome P450 2M1
+LOC106577847	up	10.8789	3.88708	cytosolic phospholipase A2 gamma
+tgm5l	up	10.1581	5.49683	transglutaminase 5, like
+LOC106609239	up	10.0678	2.95401	aldo-keto reductase family 1 member B1
+LOC106602973	up	9.64737	1.91234	GTP cyclohydrolase 1
+LOC106588495	up	8.80638	8.73703	uncharacterized LOC106588495
+LOC106602268	up	8.70821	4.26693	hydroperoxide isomerase ALOXE3
+loxe3	up	8.53321	3.26633	Epidermis-type lipoxygenase 3
+LOC106564958	up	8.40736	2.63439	keratin, type I cytoskeletal 19
+LOC106577171	up	8.22697	5.30973	myelin and lymphocyte protein
+tfa	up	8.16096	4.63041	transferrin-a
+LOC106599708	up	8.05072	2.0215	desmocollin 2-like protein
+gadl1	up	8.01121	3.35555	glutamate decarboxylase like 1
+LOC106583642	up	8.0079	1.24415	thioredoxin reductase 1, cytoplasmic
+LOC106566390	up	7.97495	3.83245	aerolysin-like protein
+slc6a1b	up	7.80667	2.3764	solute carrier family 6 member 1b
+LOC100136469	up	7.79841	2.72869	anterior gradient-2-like protein 2
+LOC123723853	up	7.74061	3.02888	aerolysin-like protein
+LOC106574696	up	7.63707	1.27721	gap junction gamma-1 protein
+soat1	up	7.62463	3.16818	sterol O-acyltransferase 1
+LOC106575637	up	7.53658	3.92744	intermediate filament protein ON3
+LOC123724000	up	7.51651	7.93418	uncharacterized LOC123724000
+LOC106584295	up	7.37782	3.19192	protein-glutamine gamma-glutamyltransferase K
+plch2a	up	7.26937	1.17886	phospholipase C, eta 2a
+LOC106569170	up	7.2194	2.35827	desmocollin 2-like protein
+LOC106607099	up	7.20097	2.9083	G-protein coupled receptor family C group 5 member D
+LOC106572544	up	7.14223	1.0365	C4b-binding protein alpha chain
+LOC106603080	up	7.12394	2.45714	HERV-H LTR-associating protein 2
+LOC106587268	up	7.05654	1.20874	cadherin-1
+LOC106601490	up	7.02136	3.20675	uncharacterized LOC106601490
+LOC145878546	up	6.96391	2.25881	uncharacterized LOC145878546
+LOC145864302	up	6.87665	13.375	uncharacterized LOC145864302
+LOC106566950	up	6.87373	5.01617	angiopoietin-related protein 7
+LOC106575629	up	6.83613	3.99989	intermediate filament protein ON3
+LOC106576485	up	6.81935	6.21728	uncharacterized LOC106576485
+LOC106572756	up	6.71985	2.95515	keratin, type I cytoskeletal 18
+LOC106613249	up	6.67515	4.35116	pentraxin-related protein PTX3
+LOC106600378	up	6.65495	1.68795	uncharacterized LOC106600378
+LOC123739207	up	6.60469	2.7038	E3 ubiquitin-protein ligase RNF186-like
+LOC106613241	up	6.52442	1.88131	P2Y purinoceptor 3
+LOC106599711	up	6.50051	1.49543	desmoglein-2-like protein
+asal	up	6.46854	6.35167	Mannose-specific lectin
+si:dkey-40c11.2	up	6.31786	2.32273	uncharacterized si:dkey-40c11.2
+LOC106583570	up	6.30833	2.16903	paxillin
+LOC106600998	up	6.21496	2.49459	integrin beta-3
+LOC106608552	up	6.19548	2.88332	protein S100-P
+cdh26.2	up	6.18759	2.82447	cadherin 26, tandem duplicate 2
+im:7151449	up	6.18336	3.02089	complement decay-accelerating factor
+LOC106569169	up	6.17655	2.3174	desmoglein-2-like protein
+rrm2	up	6.11775	1.34748	ribonucleotide reductase M2 polypeptide
+tm16h	up	5.98736	1.85483	Transmembrane protein 16H
+LOC106570825	up	5.97931	4.72121	uncharacterized LOC106570825
+elapor1	up	5.96261	2.19665	endosome-lysosome associated apoptosis and autophagy regulator 1
+LOC106610332	up	5.9277	4.4822	polyunsaturated fatty acid lipoxygenase ALOX15B
+LOC106588616	up	5.92476	2.02825	membrane progestin receptor alpha-B
+LOC106610362	up	5.90303	3.03213	dickkopf-related protein 2
+LOC106567125	up	5.87935	1.88013	pleckstrin homology domain-containing family G member 5
+LOC106568399	up	5.86768	1.67163	integrin alpha-2
+LOC106611645	up	5.80796	1.19118	beta-1,4-galactosyltransferase 1
+cdc20	up	5.80409	1.28627	cell division cycle 20 homolog
+LOC106577817	up	5.79727	1.64101	thioredoxin b
+aqp3a	up	5.77537	1.54106	aquaporin 3a
+LOC106610433	up	5.76265	2.49996	von Willebrand factor A domain-containing protein 7
+LOC106572096	up	5.73671	1.61785	peptidase inhibitor 15
+ugcg	up	5.72657	1.57436	UDP-glucose ceramide glucosyltransferase
+mfsd6b	up	5.69328	3.18666	major facilitator superfamily domain containing 6b
+LOC123726196	up	5.6912	10.9202	cerebellin-1
+c1ql4	up	5.61014	2.20622	Complement C1q-like protein 4
+LOC106563443	up	5.57262	4.64164	leucine-rich repeat neuronal protein 4
+LOC106572557	up	5.55121	1.27073	uncharacterized LOC106572557
+LOC106563402	up	5.55007	6.67024	uncharacterized LOC106563402
+LOC106595512	up	5.54114	2.855	traf2 and NCK-interacting protein kinase
+LOC106562059	up	5.53241	1.37224	piezo-type mechanosensitive ion channel component 1
+LOC106571252	up	5.49026	1.07733	14-3-3 protein zeta
+LOC106606987	up	5.44929	2.22246	cytoglobin-2
+agr2	up	5.42549	1.82845	anterior gradient 2
+LOC106564751	up	5.42091	1.22986	junction plakoglobin a
+LOC106599563	up	5.41002	4.56673	serotransferrin-2-like
+LOC106611950	up	5.40774	1.64304	gastrotropin
+LOC106609359	up	5.38514	1.72057	gelsolin
+LOC106575466	up	5.37147	2.20236	traf2 and NCK-interacting protein kinase
+LOC106583167	up	5.36868	2.12078	class E basic helix-loop-helix protein 40
+arhgap6	up	5.3497	2.67939	Rho GTPase activating protein 6
+LOC106581733	up	5.3132	2.0923	uncharacterized LOC106581733
+LOC106570043	up	5.29338	1.39202	PR domain zinc finger protein 1
+LOC106612829	up	5.28257	1.7601	phosphoserine phosphatase
+klf11b	up	5.2562	1.55274	Kruppel like factor 11b
+nfil3	up	5.25458	1.19325	nuclear factor, interleukin 3 regulated
+LOC145858029	up	5.23807	3.45763	uncharacterized LOC145858029
+enpp6	up	5.22275	1.18245	ectonucleotide pyrophosphatase/phosphodiesterase 6
+LOC106603768	up	5.1955	2.58683	CMP-N-acetylneuraminate-beta-galactosamide-alpha-2,3-sialyltransferase 4
+LOC145864301	up	5.17472	9.59037	uncharacterized LOC145864301
+LOC106585763	up	5.16072	3.13252	uncharacterized LOC106585763
+LOC106592833	up	5.15597	2.51105	aerolysin-like protein
+flnba	up	5.1552	1.0292	filamin B a
+ero1a	up	5.15408	1.72072	endoplasmic reticulum oxidoreductase 1 alpha
+mmp9	up	5.15396	4.10561	matrix metallopeptidase 9
+LOC106591807	up	5.14948	9.49049	uncharacterized LOC106591807
+LOC106584177	up	5.14817	1.14927	glutamine synthetase
+LOC106601458	up	5.12962	1.25217	uncharacterized LOC106601458
+LOC106605237	up	5.12037	1.31888	serine/threonine-protein kinase Nek8
+LOC106603392	up	5.10313	1.73839	lysophosphatidic acid receptor 6
+LOC106609886	up	5.08996	1.76352	bifunctional UDP-N-acetylglucosamine 2-epimerase/N-acetylmannosamine kinase
+LOC106588468	up	5.08881	1.24037	claspin
+LOC106607322	up	5.08769	3.42234	uncharacterized LOC106607322
+LOC106580153	up	5.07147	2.40499	aquaporin-3
+LOC106587272	up	5.07131	1.46514	uncharacterized LOC106587272
+mmp13	up	5.04916	2.11171	Collagenase 3
+impdh2	up	5.03959	1.0323	IMP (inosine 5'-monophosphate) dehydrogenase 2
+LOC106581869	up	5.03093	1.44369	gap junction gamma-1 protein
+LOC106597364	up	5.02695	2.17861	12-(S)-hydroxy-5,8,10,14-eicosatetraenoic acid receptor
+mapk13	up	5.02175	1.18413	mitogen-activated protein kinase 13
+LOC106582690	up	5.0178	1.35142	adenosine receptor A1-like
+LOC106565121	up	5.01326	1.64786	laminin subunit beta-3
+LOC106581785	up	4.99146	3.04125	protein rapunzel-like
+LOC106592479	up	4.98861	2.93914	DNA damage-inducible transcript 4 protein
+LOC106589898	up	4.98676	2.14018	alpha-N-acetylgalactosaminide alpha-2,6-sialyltransferase 2
+LOC106611397	up	4.95205	5.54549	uncharacterized LOC106611397
+LOC106582403	up	4.95006	1.91395	rho-related GTP-binding protein RhoE
+LOC106607986	up	4.94301	1.55663	uronyl 2-sulfotransferase
+LOC106562634	up	4.93926	2.93857	uncharacterized LOC106562634
+phgdh	up	4.93697	1.26136	phosphoglycerate dehydrogenase
+LOC106607345	up	4.91662	2.4212	uncharacterized LOC106607345
+LOC106582148	up	4.91256	1.34778	cystathionine beta-synthase-like protein
+LOC106571856	up	4.91074	1.42898	sodium- and chloride-dependent taurine transporter
+aurka	up	4.89175	1.274	aurora kinase A
+s10ag	up	4.88666	1.36661	S100-A16
+LOC106585835	up	4.86714	1.08496	SWI/SNF-related matrix-associated actin-dependent regulator of chromatin subfamily A containing DEAD/H box 1A
+LOC106570358	up	4.85953	1.46747	unconventional myosin-Ig
+LOC106602899	up	4.83781	2.28899	BRISC and BRCA1-A complex member 2-like
+LOC106588492	up	4.83243	1.35326	PR domain zinc finger protein 1
+LOC106592652	up	4.83088	1.45591	Krueppel-like factor 5
+LOC106567065	up	4.82263	1.22876	retinoic acid receptor gamma-A
+irg1l	up	4.81852	2.12492	immunoresponsive gene 1, like
+LOC106577994	up	4.79934	2.21974	uncharacterized LOC106577994
+pmt	up	4.79141	1.70928	phosphoethanolamine methyltransferase
+LOC106568012	up	4.76311	2.48791	caspase-7
+tbb2a	up	4.71854	1.95136	Tubulin beta-2A chain
+LOC106569443	up	4.70603	1.9159	matrix metalloproteinase-14
+LOC100380740	up	4.68068	2.44747	perilipin-2
+LOC106605297	up	4.65494	1.33732	protein rapunzel
+LOC106578372	up	4.6498	1.15019	neutral cholesterol ester hydrolase 1
+eno1a	up	4.64091	1.4443	enolase 1a, (alpha)
+LOC106583744	up	4.63423	1.37157	protein SSUH2 homolog
+LOC123723975	up	4.63137	2.78471	E3 ubiquitin-protein ligase RNF186
+abcf2a	up	4.62954	1.00187	ATP-binding cassette, sub-family F (GCN20), member 2a
+si:ch73-49p17.1	up	4.59525	3.0159	protein LBH
+LOC100136456	up	4.58521	2.09981	prostaglandin G/H synthase 2
+LOC100136430	up	4.5788	1.26886	60 kDa heat shock protein, mitochondrial
+LOC106575639	up	4.57628	4.39235	keratin, type I cytoskeletal 18
+LOC106565122	up	4.56902	5.12108	G0/G1 switch protein 2
+LOC106563592	up	4.54509	1.23106	lipocalin
+LOC106605147	up	4.53229	1.00734	sodium/hydrogen exchanger 1
+LOC106569874	up	4.52752	1.03589	protein S100-A13
+gtse1	up	4.51863	1.20786	G-2 and S-phase expressed 1
+LOC106591628	up	4.51691	1.74763	uncharacterized LOC106591628
+LOC106570498	up	4.51656	1.69033	tubulointerstitial nephritis antigen-like
+LOC106570863	up	4.51199	1.10824	uncharacterized LOC106570863
+LOC106590362	up	4.5114	1.21228	melanoma receptor tyrosine-protein kinase
+LOC106586335	up	4.50747	1.15102	isocitrate dehydrogenase [NADP] cytoplasmic
+LOC106608954	up	4.50146	1.56869	eukaryotic initiation factor 4A-I
+LOC106584201	up	4.4976	1.10143	forkhead box C1-A
+LOC123723662	up	4.49358	1.03998	glyceraldehyde-3-phosphate dehydrogenase
+LOC106587462	up	4.4921	6.39774	uncharacterized LOC106587462
+LOC106582523	up	4.47821	2.05756	serine/threonine-protein kinase Nek8
+LOC106564305	up	4.4719	1.25372	lipopolysaccharide-induced tumor necrosis factor-alpha factor homolog
+LOC106605066	up	4.46035	1.08348	riboflavin transporter 2-like
+LOC106581382	up	4.44879	5.90468	protein rapunzel-like
+ca6	up	4.44831	1.42743	carbonic anhydrase 6
+LOC106574534	up	4.44772	1.28396	mitogen-activated protein kinase kinase kinase kinase 4
+LOC106576762	up	4.44508	1.33178	epithelial cell adhesion molecule
+LOC106583255	up	4.44032	1.22309	innate immunity activator protein
+LOC106609123	up	4.43435	1.07466	L-lactate dehydrogenase B chain
+LOC106570315	up	4.43023	1.54286	scinderin
+LOC106610507	up	4.42568	1.49593	prostaglandin D2 receptor 2
+LOC106606275	up	4.41125	1.02378	meteorin-like protein
+LOC106577425	up	4.41082	1.22199	DNA-directed RNA polymerase III subunit RPC1
+LOC106578871	up	4.40554	1.13258	integrin beta-4
+cssa17h15orf48	up	4.38133	2.20868	chromosome ssa17 C15orf48 homolog
+LOC106579679	up	4.38086	1.22195	glucose-fructose oxidoreductase domain-containing protein 1
+LOC106583026	up	4.3776	1.38696	prickle-like protein 2
+ercc6l	up	4.37716	1.05337	excision repair cross-complementation group 6-like
+LOC106566485	up	4.37135	1.32264	inositol 1,4,5-trisphosphate-gated calcium channel ITPR3
+LOC106606431	up	4.36163	1.49947	metalloproteinase inhibitor 2
+LOC106578980	up	4.36119	1.39391	protein phosphatase 1 regulatory subunit 3C-B
+LOC106582703	up	4.3598	1.36901	SAM pointed domain-containing Ets transcription factor
+LOC106589825	up	4.35234	1.11062	hexokinase-1
+mis18bp1	up	4.35148	1.05804	MIS18 binding protein 1
+LOC145859318	up	4.34447	3.50208	uncharacterized LOC145859318
+LOC106561636	up	4.34015	3.566	ladderlectin
+LOC123727923	up	4.33654	2.8861	Krueppel-like factor 5
+LOC106575194	up	4.33503	1.66341	uncharacterized LOC106575194
+LOC106581977	up	4.32982	1.70873	beta-galactoside alpha-2,6-sialyltransferase 2
+LOC106578801	up	4.32611	1.21108	calpain-2 catalytic subunit
+LOC106584319	up	4.32372	1.13697	tyrosine-protein kinase ABL2
+mthfd1l	up	4.31948	1.09458	methylenetetrahydrofolate dehydrogenase (NADP+ dependent) 1 like
+LOC106590177	up	4.31834	1.27603	nuclear receptor-binding protein 2
+rdh12l	up	4.31752	1.26158	retinol dehydrogenase 12, like
+LOC123739891	up	4.31347	1.88544	protein NOXP20
+cbr1	up	4.30543	1.11001	carbonyl reductase 1
+tgm1l1	up	4.3045	2.19389	transglutaminase 1 like 1
+dcam	up	4.3044	1.1123	S-adenosylmethionine decarboxylase proenzyme
+LOC106599341	up	4.30375	1.84302	carbonic anhydrase
+LOC106565867	up	4.29783	1.19072	solute carrier family 2, facilitated glucose transporter member 1
+ccl25b	up	4.27695	1.20523	chemokine (C-C motif) ligand 25b
+LOC106566027	up	4.27691	1.49289	plakophilin-1
+ckba	up	4.2702	2.83175	creatine kinase, brain a
+fblim1	up	4.2546	1.20728	filamin binding LIM protein 1
+LOC106566972	up	4.25368	1.19968	keratin, type I cytoskeletal 18
+LOC106569427	up	4.25284	1.25724	protein arginine N-methyltransferase 5
+LOC106610781	up	4.25104	1.28747	kelch repeat and BTB domain-containing protein 11
+heatr1	up	4.23708	1.02941	HEAT repeat containing 1
+LOC106568020	up	4.23269	1.24278	phosphoglycerate kinase
+LOC106563322	up	4.2306	1.008	tight junction protein 2
+LOC123743078	up	4.22773	2.76158	uncharacterized LOC123743078
+LOC106596196	up	4.22336	2.04982	macrophage mannose receptor 1
+spag1b	up	4.22299	1.05753	sperm associated antigen 1b
+LOC106567641	up	4.22192	1.50116	heat shock cognate 70 kDa protein
+tmem183a	up	4.1957	1.27543	transmembrane protein 183A
+timp2	up	4.19247	1.43767	Metalloproteinase inhibitor 2
+oaz1	up	4.18533	1.00185	ornithine decarboxylase antizyme 1
+ckap2l	up	4.18433	2.41534	cytoskeleton associated protein 2-like
+LOC106581770	up	4.18254	1.03313	plasma membrane ascorbate-dependent reductase CYBRD1
+LOC106606820	up	4.18034	1.90868	migration and invasion enhancer 1-like
+LOC106587700	up	4.16442	1.15173	uncharacterized LOC106587700
+LOC106578955	up	4.15064	1.00747	phosphatidylcholine:ceramide cholinephosphotransferase 1
+LOC106583643	up	4.14781	1.12414	uncharacterized LOC106583643
+LOC106586369	up	4.14612	1.14878	60 kDa heat shock protein, mitochondrial
+LOC106581100	up	4.1423	1.31358	homeobox protein BarH-like 2
+LOC106583918	up	4.14019	1.34866	ras-related protein R-Ras
+LOC106591145	up	4.13423	5.27527	mucin-5B
+LOC106583691	up	4.1274	1.50088	protein-glutamine gamma-glutamyltransferase 2
+LOC106575514	up	4.1272	1.00944	prostaglandin F2 receptor negative regulator
+slc20a1a	up	4.11737	1.37476	solute carrier family 20 member 1a
+LOC106606415	up	4.11587	1.72678	glycogen synthase 1 (muscle)
+LOC106568669	up	4.10204	1.01851	ATP-binding cassette sub-family F member 2
+fkh	up	4.10132	1.2429	fork head domain protein
+LOC106612827	up	4.1006	1.07137	T-complex protein 1 subunit zeta
+sept5a	up	4.09861	1.48107	septin 5a
+LOC106605129	up	4.09771	1.37382	uncharacterized LOC106605129
+LOC106583660	up	4.09705	1.67341	CD276 antigen
+LOC106588483	up	4.09677	8.31749	uncharacterized LOC106588483
+klhl35	up	4.09595	2.06105	kelch-like family member 35
+tgm2	up	4.08955	1.99661	transglutaminase 2, C polypeptide
+cebpa	up	4.08942	1.0815	CCAAT/enhancer binding protein (C/EBP), alpha
+dse	up	4.07791	1.01409	dermatan sulfate epimerase
+LOC106581913	up	4.07727	1.40013	E3 ubiquitin-protein ligase Midline-1
+agpat9l	up	4.0766	1.29136	1-acylglycerol-3-phosphate O-acyltransferase 9, like
+LOC106602672	up	4.07273	2.59743	uncharacterized LOC106602672
+LOC106586818	up	4.07244	2.10974	NGFI-A-binding protein 1
+LOC106586417	up	4.07206	1.29463	protein disulfide-isomerase A5
+LOC106580712	up	4.07201	1.00542	neutrophil cytosol factor 2
+LOC100195200	up	4.07141	1.36879	dual specificity testis-specific protein kinase 2
+LOC106587857	up	4.04482	2.11138	tensin-4
+LOC106581795	up	4.04375	1.48287	UDP-N-acetyl-alpha-D-galactosamine:polypeptide N-acetylgalactosaminyltransferase 3 (GalNAc-T3)
+LOC106585394	up	4.0412	1.11156	glycine dehydrogenase (decarboxylating), mitochondrial
+LOC106568262	up	4.03659	2.56338	uncharacterized LOC106568262
+LOC106571937	up	4.03059	1.12435	RNA-binding protein 38
+LOC106599719	up	4.02984	1.0185	desmoplakin-A
+LOC106564722	up	4.0234	4.96622	uncharacterized LOC106564722
+LOC106589265	up	4.00927	1.93291	disintegrin and metalloproteinase domain-containing protein 8
+LOC106565718	up	4.00892	1.0645	nucleus accumbens-associated protein 2
+tigara	up	4.00477	1.03101	TP53 induced glycolysis regulatory phosphatase a
+LOC106606196	up	4.00424	2.35754	monocarboxylate transporter 4
+LOC123729265	up	3.99745	1.29081	transmembrane protease serine 4
+LOC106582904	up	3.99231	1.03743	DNA-binding protein inhibitor ID-1
+exoc8	up	3.99144	1.16974	exocyst complex component 8
+LOC106601958	up	3.98606	2.28482	actin, non-muscle 6.2
+tmprss13b	up	3.98416	1.16348	transmembrane serine protease 13b
+LOC100195412	up	3.98406	1.10118	regulator of G-protein signalling 14
+LOC106581219	up	3.98002	3.57601	collagenase 3
+rbp5	up	3.9777	1.01915	retinol binding protein 1a, cellular
+LOC123741698	up	3.97223	1.29969	uncharacterized LOC123741698
+LOC106574435	up	3.93979	1.14103	nck-associated protein 5
+LOC106613110	up	3.93052	1.86715	collagenase 3
+LOC106580723	up	3.92658	1.41647	mRNA decay activator protein ZFP36
+LOC106563379	up	3.9155	3.37665	endonuclease domain-containing 1 protein
+LOC123728169	up	3.91412	1.25462	NACHT, LRR and PYD domains-containing protein 3
+LOC106599435	up	3.91392	1.94002	laminin subunit gamma-2
+LOC106571473	up	3.89909	1.12355	inverted formin-2
+LOC106583351	up	3.88749	1.5199	triosephosphate isomerase B
+LOC106583903	up	3.87998	1.42904	uncharacterized LOC106583903
+LOC123728193	up	3.87298	1.02702	nectin 1a
+LOC106610335	up	3.86713	2.43372	dickkopf-related protein 2
+LOC106583199	up	3.84366	1.60038	protein transport protein Sec61 subunit alpha
+agxt2	up	3.84192	1.31068	alanine--glyoxylate aminotransferase 2
+LOC106593289	up	3.83617	1.64391	M-phase inducer phosphatase 1
+areg	up	3.82324	1.82042	amphiregulin
+kcrt	up	3.8221	1.60233	Creatine kinase, testis isozyme
+LOC106561635	up	3.82121	2.4067	ladderlectin
+LOC106583266	up	3.81682	1.10094	HIG1 domain family member 1A, mitochondrial
+gars1	up	3.79989	1.04138	glycyl-tRNA synthetase 1
+LOC106580978	up	3.78316	1.95221	semaphorin-6D
+si:ch211-243g18.2	up	3.78091	1.89298	Keratin, type I cytoskeletal 18
+LOC106602288	up	3.76943	1.09924	integrator complex subunit 12
+epgn	up	3.76818	2.77597	Epigen
+dnajc3a	up	3.76044	1.09645	DnaJ (Hsp40) homolog, subfamily C, member 3a
+numa1	up	3.75731	1.08978	nuclear mitotic apparatus protein 1
+LOC106610795	up	3.75378	1.14601	glutaminyl-peptide cyclotransferase
+LOC123731792	up	3.74743	1.01829	GPALPP motifs-containing protein 1
+LOC106593737	up	3.74533	1.61252	inactive serine protease PAMR1
+LOC106566812	up	3.74419	1.27153	rho guanine nucleotide exchange factor 10-like protein
+LOC106577211	up	3.74209	1.84718	DNA damage-inducible transcript 4 protein
+asns	up	3.74069	1.16139	asparagine synthetase
+LOC100196698	up	3.73753	1.08376	PERP, TP53 apoptosis effector
+LOC106607266	up	3.73729	1.92983	integrin beta-3
+LOC106590507	up	3.73174	1.75676	HERV-H LTR-associating protein 2
+LOC106577392	up	3.72898	1.3695	ornithine aminotransferase, mitochondrial
+LOC106565372	up	3.72839	1.20088	cysteinyl leukotriene receptor 1
+LOC106573635	up	3.71605	1.35449	large neutral amino acids transporter small subunit 1
+LOC145876421	up	3.71108	1.98087	uncharacterized LOC145876421
+LOC145879526	up	3.70313	1.64887	four and a half LIM domains protein 3
+LOC106577668	up	3.69798	1.17068	interleukin-13 receptor subunit alpha-1
+LOC106581409	up	3.69598	2.16318	uncharacterized LOC106581409
+LOC106612757	up	3.69074	1.28928	uncharacterized LOC106612757
+LOC106572350	up	3.68744	1.05297	uncharacterized LOC106572350
+LOC106586169	up	3.68541	1.08363	polypeptide N-acetylgalactosaminyltransferase 5
+nek6	up	3.67461	1.68222	NIMA-related kinase 6
+fgfp1	up	3.67082	2.12796	Fibroblast growth factor-binding protein 1
+LOC106606429	up	3.66749	1.4887	suppressor of cytokine signaling 3
+LOC106563802	up	3.64187	1.09924	leukemia inhibitory factor receptor
+LOC106610269	up	3.62834	1.34368	forkhead box protein E1
+1433b	up	3.6243	1.32994	14-3-3 protein beta/alpha
+LOC106586860	up	3.62301	1.41484	exosomal polycystin-1-interacting protein
+igfbp-6a2	up	3.61609	2.52899	insulin-like growth factor binding protein 6 paralog A2
+LOC106581397	up	3.616	1.33448	tumor necrosis factor receptor superfamily member 19L
+LOC106584358	up	3.61514	1.12769	tetratricopeptide repeat protein 39C
+LOC106604539	up	3.61225	1.67763	prominin-1-A
+LOC106577431	up	3.60527	2.13516	short/branched chain specific acyl-CoA dehydrogenase, mitochondrial
+LOC106564955	up	3.60191	1.09582	tensin-4
+sema6cb	up	3.59251	1.07508	semaphorin 6Cb
+nav2b	up	3.58964	1.36421	neuron navigator 2b
+LOC106581838	up	3.58557	1.32942	chondroitin sulfate synthase 2-like
+atad3	up	3.58395	1.21496	ATPase family AAA domain containing 3
+LOC106572353	up	3.57533	2.76481	complement receptor type 2
+LOC106580346	up	3.56017	1.05535	S-adenosylmethionine synthase
+LOC106605015	up	3.53911	1.19485	vascular endothelial growth factor A-A
+LOC106588319	up	3.53792	1.4562	SMAD family member 4
+hsp90b1	up	3.53397	1.09503	heat shock protein 90, beta (grp94), member 1
+LOC106609896	up	3.53169	1.10983	pre-mRNA-processing factor 19
+LOC106603209	up	3.51384	1.12209	claudin-7-B
+htra1b	up	3.50817	1.30196	HtrA serine peptidase 1b
+LOC106594819	up	3.50443	1.39701	11-beta-hydroxysteroid dehydrogenase type 2
+chsy1	up	3.481	1.27069	chondroitin sulfate synthase 1
+LOC106572191	up	3.47778	1.33782	angiopoietin-related protein 7
+LOC106586507	up	3.47472	1.04196	uncharacterized LOC106586507
+lamb3	up	3.47466	1.88652	laminin subunit beta 3
+LOC145861802	up	3.47379	2.96223	uncharacterized LOC145861802
+LOC106564349	up	3.47175	1.18694	pyrroline-5-carboxylate reductase 1, mitochondrial
+LOC106588245	up	3.46503	1.47849	uncharacterized LOC106588245
+LOC106567335	up	3.46273	1.34176	zinc finger protein 395
+LOC100194734	up	3.45674	1.01648	phospholipid hydroperoxide glutathione peroxidase
+LOC106567444	up	3.45587	1.48571	proteinase-activated receptor 3
+LOC106575038	up	3.43834	2.09309	C5a anaphylatoxin chemotactic receptor 1
+LOC106578269	up	3.42928	1.20148	uncharacterized LOC106578269
+LOC100136446	up	3.42768	1.40965	C type lectin receptor A
+LOC106581364	up	3.40954	2.34279	protein rapunzel-like
+gng12a	up	3.40633	1.13605	guanine nucleotide binding protein (G protein), gamma 12a
+LOC106596763	up	3.37924	6.16817	hyaluronan synthase 2
+LOC106575677	up	3.37336	1.28585	tetraspanin-7
+LOC106605973	up	3.36114	1.41934	diacylglycerol O-acyltransferase 1
+LOC106590260	up	3.35612	1.16949	phosphoenolpyruvate carboxykinase 2 (mitochondrial)
+LOC106601364	up	3.34059	2.37853	ras-related protein Rab-3D
+LOC106609935	up	3.33872	2.316	annexin A2-A
+LOC145859324	up	3.33578	2.90849	uncharacterized LOC145859324
+LOC106563569	up	3.33252	1.32273	CD276 antigen homolog
+LOC106612909	up	3.3275	1.71318	tripartite motif-containing protein 59
+LOC106567154	up	3.32409	1.10721	lysine-specific demethylase 9
+LOC106608136	up	3.30068	1.32975	heat shock protein HSP 90-alpha 1
+rcbtb2	up	3.28145	1.11409	regulator of chromosome condensation (RCC1) and BTB (POZ) domain containing protein 2
+LOC123727182	up	3.28141	2.15548	perforin-1
+LOC106583326	up	3.27316	1.11569	tribbles homolog 2
+LOC106573207	up	3.27301	1.14425	transcription factor E2F3
+cebpb	up	3.26531	1.13891	CCAAT enhancer binding protein beta
+LOC106605980	up	3.26474	1.01305	serum paraoxonase/arylesterase 2
+rhov	up	3.26137	1.49074	ras homolog family member V
+LOC106609414	up	3.25947	1.06021	28 kDa heat- and acid-stable phosphoprotein
+LOC106561341	up	3.25472	1.09338	uncharacterized LOC106561341
+dnaja	up	3.24647	1.22519	DnaJ heat shock protein family (Hsp40) member A
+LOC106581818	up	3.23934	1.63215	polypeptide N-acetylgalactosaminyltransferase 5
+LOC106610586	up	3.2358	1.33365	mitochondrial basic amino acids transporter
+LOC106600595	up	3.21225	1.11426	ornithine decarboxylase 1
+LOC106583053	up	3.2117	1.67848	cdc42 effector protein 3
+LOC106577395	up	3.19647	1.3366	DNA damage-inducible transcript 4 protein
+glipr2	up	3.19509	1.04937	GLI pathogenesis-related 2
+kitb	up	3.1931	1.02613	KIT proto-oncogene, receptor tyrosine kinase b
+LOC106587253	up	3.19056	1.03948	putative solute carrier family 22 member 31
+LOC145850198	up	3.18544	1.72732	complement C1q-like protein 2
+LOC106588970	up	3.17877	1.44946	protein NDRG1
+LOC106576855	up	3.17822	1.09532	peroxisome proliferator-activated receptor gamma coactivator-related protein 1
+LOC106582581	up	3.17637	1.40546	collagen alpha-2(VI) chain
+LOC106590461	up	3.16801	1.0726	eukaryotic translation initiation factor 1A, X-chromosomal
+LOC145861134	up	3.16498	2.35918	traf2 and NCK-interacting protein kinase-like
+LOC123724494	up	3.15947	1.07499	uncharacterized LOC123724494
+ptprz1a	up	3.14982	1.30435	protein tyrosine phosphatase receptor type Z1a
+LOC106572900	up	3.14707	1.13034	pancreatic progenitor cell differentiation and proliferation factor B
+hce2	up	3.14539	1.15564	High choriolytic enzyme 2
+LOC106578090	up	3.14511	1.22765	uncharacterized LOC106578090
+mis18a	up	3.13287	1.04865	MIS18 kinetochore protein A
+LOC106601200	up	3.12725	1.04835	putative ATP-dependent RNA helicase DDX47
+LOC106586053	up	3.11434	1.81238	SLAIN motif-containing protein 1
+LOC106587816	up	3.11022	1.38793	lactadherin
+LOC106570099	up	3.09787	1.36611	ictacalcin
+LOC106585933	up	3.09609	1.05391	putative glutathione peroxidase 8
+LOC106587441	up	3.09268	3.39518	uncharacterized LOC106587441
+LOC106582356	up	3.0888	1.19716	ELL-associated factor 2
+LOC106605185	up	3.08329	1.43375	free fatty acid receptor 2
+LOC106585270	up	3.06661	1.01573	bifunctional methylenetetrahydrofolate dehydrogenase/cyclohydrolase, mitochondrial
+LOC106563151	up	3.06385	1.02979	interleukin-6 receptor subunit beta
+LOC106605517	up	3.04785	1.36495	sodium- and chloride-dependent transporter XTRP3
+LOC106613631	up	3.0426	1.25216	ras-related protein Rab-3A
+LOC106606838	up	3.0351	1.1047	uncharacterized LOC106606838
+LOC106585589	up	3.02808	1.09029	early growth response protein 3
+LOC106575602	up	3.02736	1.14535	gap junction gamma-1 protein
+LOC106584009	up	3.027	1.14786	myomegalin
+LOC106575518	up	3.01927	1.16762	phospholipid-transporting ATPase IH
+LOC106564853	up	3.01361	1.6878	eosinophil peroxidase
+LOC106578696	up	3.01215	1.54296	hemicentin-1
+LOC106573035	up	3.00769	1.0797	uncharacterized LOC106573035
+LOC106596213	up	3.00393	1.68324	macrophage mannose receptor 1
+LOC145863938	up	3.00256	1.63833	uncharacterized LOC145863938
+c7b	up	2.99805	1.35508	complement component 7b
+LOC106587813	up	2.99284	1.16306	keratin, type I cytoskeletal 19
+smc2	up	2.9904	1.38446	structural maintenance of chromosomes 2
+hoxc4ab	up	2.97608	1.02885	homeobox protein HoxC4ab
+LOC106569065	up	2.96936	1.19306	laminin subunit gamma-2
+ankdd1a	up	2.96374	1.00658	ankyrin repeat and death domain containing 1A
+LOC106565719	up	2.95906	1.10574	nucleoside diphosphate kinase
+LOC145850176	up	2.94845	1.30629	serine protease FAM111A
+LOC145861646	up	2.94836	1.90343	uncharacterized LOC145861646
+LOC145859150	up	2.94538	1.56198	uncharacterized LOC145859150
+LOC145860855	up	2.92494	2.11802	uncharacterized LOC145860855
+LOC106611381	up	2.9138	1.06012	calpain-1 catalytic subunit
+slc39a11	up	2.91208	1.01577	solute carrier family 39, member 11
+LOC106613803	up	2.90415	1.22049	C2 calcium-dependent domain-containing protein 4C
+LOC106610449	up	2.89922	1.31102	C-type lectin domain family 4 member E
+LOC145861786	down	-8.10329	-1.98004	collagen alpha-3(IV) chain-like
+col4a4	down	-7.37987	-1.6246	collagen, type IV, alpha 4
+col4a3	down	-6.86925	-1.73359	collagen, type IV, alpha 3
+LOC106609153	down	-6.73501	-1.20292	metalloproteinase inhibitor 3
+krt98	down	-6.52425	-1.8931	keratin 98
+LOC145860403	down	-6.43097	-1.23635	uncharacterized LOC145860403
+LOC123724069	down	-6.42307	-3.29853	uncharacterized LOC123724069
+LOC145850382	down	-6.28249	-2.46968	uncharacterized LOC145850382
+LOC106604935	down	-6.21514	-1.49377	C-X-C motif chemokine 14
+LOC106590184	down	-6.15741	-1.11777	uncharacterized LOC106590184
+LOC106567828	down	-6.13075	-1.16637	tripartite motif-containing protein 16
+LOC106605352	down	-5.94265	-1.84048	BMP-binding endothelial regulator protein
+LOC106578707	down	-5.9271	-1.11254	plexin domain-containing protein 2
+LOC106574136	down	-5.91362	-1.5019	uncharacterized LOC106574136
+LOC106581048	down	-5.8222	-1.41993	septin-4
+LOC106571364	down	-5.80933	-1.40889	uncharacterized LOC106571364
+LOC106599530	down	-5.71176	-2.30324	glypican-1
+LOC106571240	down	-5.63712	-1.26466	paired box protein Pax-1
+LOC106580011	down	-5.5275	-1.20148	LIM domain transcription factor LMO4.1
+LOC106577957	down	-5.513	-1.51072	butyrophilin subfamily 2 member A1
+LOC106583687	down	-5.50889	-2.52739	protein APCDD1-like
+LOC106588557	down	-5.4774	-2.66824	E3 ubiquitin-protein ligase TRIM39-like
+LOC106571103	down	-5.43238	-2.00225	gremlin-1
+itga6a	down	-5.37843	-1.51055	integrin, alpha 6a
+hecd2	down	-5.37384	-1.46782	Probable E3 ubiquitin-protein ligase HECTD2
+LOC106566304	down	-5.3483	-2.10026	laminin subunit alpha-5
+LOC106608845	down	-5.31671	-2.34856	uncharacterized LOC106608845
+slc14a2	down	-5.29551	-1.27928	solute carrier family 14 member 2
+LOC106612918	down	-5.26487	-1.92052	uncharacterized LOC106612918
+LOC145879944	down	-5.24423	-2.84984	Ig kappa-b4 chain C region pseudogene
+jam3b	down	-5.23783	-1.16905	junctional adhesion molecule 3b
+acsf2	down	-5.2312	-1.3548	acyl-CoA synthetase family member 2
+sal	down	-5.21604	-1.3683	Rhamnose-binding lectin
+LOC106600142	down	-5.21136	-1.72306	C-C motif chemokine 20
+LOC106574553	down	-5.19391	-2.76911	2-oxoglutarate receptor 1
+LOC106584756	down	-5.1785	-2.21685	zymogen granule membrane protein 16
+mdka	down	-5.17661	-1.19062	midkine a
+LOC106603454	down	-5.01557	-1.69767	cell surface glycoprotein MUC18
+LOC106577955	down	-4.97963	-1.566	butyrophilin subfamily 1 member A1
+LOC106604927	down	-4.97772	-2.04476	T-cell immunoglobulin and mucin domain-containing protein 4
+LOC106572638	down	-4.97167	-1.01541	uncharacterized LOC106572638
+LOC106564147	down	-4.96498	-1.34847	uncharacterized LOC106564147
+lypd2	down	-4.96127	-2.9536	Ly6/PLAUR domain-containing protein 2
+carm1l	down	-4.94992	-1.38375	coactivator-associated arginine methyltransferase 1, like
+sst1.2	down	-4.85529	-2.06335	somatostatin 1, tandem duplicate 2
+si:dkey-248g15.3	down	-4.84573	-1.91057	uncharacterized si:dkey-248g15.3
+spock3	down	-4.83761	-1.21229	SPARC (osteonectin), cwcv and kazal like domains proteoglycan 3
+LOC145865552	down	-4.83189	-1.67324	uncharacterized LOC145865552
+LOC106611509	down	-4.8296	-1.66662	protocadherin-19
+LOC106612985	down	-4.8052	-1.48009	secreted frizzled-related protein 5
+LOC106599401	down	-4.78897	-1.08271	tenascin-N
+LOC106582236	down	-4.78677	-1.70046	guanylate-binding protein 3-like
+LOC106602224	down	-4.77871	-2.20071	uncharacterized LOC106602224
+LOC106604231	down	-4.75412	-2.75468	V-set and transmembrane domain-containing protein 4
+LOC106582774	down	-4.74713	-1.11175	uncharacterized LOC106582774
+LOC145879781	down	-4.73946	-1.65752	uncharacterized LOC145879781
+LOC106577783	down	-4.73609	-1.47472	uncharacterized LOC106577783
+LOC106563173	down	-4.71968	-1.78381	uncharacterized LOC106563173
+LOC123733260	down	-4.71241	-1.9876	uncharacterized LOC123733260
+LOC106562604	down	-4.68305	-3.2807	uncharacterized LOC106562604
+LOC106584206	down	-4.66236	-1.18314	uncharacterized LOC106584206
+LOC106572351	down	-4.64474	-1.25118	specifically androgen-regulated gene protein
+LOC106584478	down	-4.63515	-1.59098	NUAK family SNF1-like kinase 1
+LOC145860030	down	-4.62061	-2.19002	zymogen granule membrane protein 16-like
+rbpms2a	down	-4.60862	-1.43482	RNA binding protein, mRNA processing factor 2a
+LOC106586227	down	-4.59756	-1.16899	homeobox protein Dlx1a
+rhag	down	-4.5805	-1.28962	Rh associated glycoprotein
+LOC106573567	down	-4.5786	-2.20457	fibrillin-2
+si:rp71-17i16.5	down	-4.57394	-1.43131	phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit gamma isoform
+LOC145859151	down	-4.57145	-2.74742	CUB and zona pellucida-like domain-containing protein 1
+LOC106589012	down	-4.5704	-1.24932	four and a half LIM domains protein 3
+LOC106579784	down	-4.51763	-2.56313	somatostatin-2
+col4a5	down	-4.51209	-1.9378	collagen, type IV, alpha 5 (Alport syndrome)
+ponzr10	down	-4.51008	-1.62136	plac8 onzin related protein 10
+LOC106573607	down	-4.50848	-1.02571	follistatin-related protein 3
+LOC145850213	down	-4.5081	-1.69609	uncharacterized LOC145850213
+LOC106562679	down	-4.50662	-1.44015	zymogen granule membrane protein 16-like
+LOC106607876	down	-4.50017	-1.0092	adhesion G protein-coupled receptor F4
+ptch1	down	-4.49649	-1.45219	patched 1
+LOC106575377	down	-4.49282	-1.77062	otoancorin
+vav3b	down	-4.49096	-1.02114	vav 3 guanine nucleotide exchange factor b
+LOC145863011	down	-4.48666	-1.84267	uncharacterized LOC145863011
+LOC106572795	down	-4.46961	-1.72936	eosinophil peroxidase
+LOC106585050	down	-4.46055	-1.18842	claudin-4
+LOC106561859	down	-4.4468	-1.39235	beta-1,3-galactosyl-O-glycosyl-glycoprotein beta-1,6-N-acetylglucosaminyltransferase 3-like
+dlx6a	down	-4.44166	-1.20751	distal-less homeobox 6a
+LOC106564959	down	-4.43682	-1.29273	keratin, type I cytoskeletal 13
+LOC106573786	down	-4.42755	-1.11724	nuclear factor 7, brain
+LOC106589754	down	-4.41546	-1.2709	ZP domain-containing protein
+LOC106590291	down	-4.41106	-1.32774	zinc finger CCHC domain-containing protein 2
+arhgap36	down	-4.40707	-1.28333	Rho GTPase activating protein 36
+ccdc80	down	-4.397	-1.49644	coiled-coil domain containing 80
+LOC106605414	down	-4.37554	-1.34326	protein cordon-bleu
+LOC106612986	down	-4.37254	-1.42318	tumor necrosis factor receptor superfamily member 19
+ubil	down	-4.36838	-1.78779	Ubiquitin-like protein
+LOC106573225	down	-4.36426	-1.00392	spondin-1
+LOC106588553	down	-4.35677	-1.09524	uncharacterized LOC106588553
+LOC106584419	down	-4.35455	-1.62426	C3 and PZP-like alpha-2-macroglobulin domain-containing protein 8
+LOC106586174	down	-4.34604	-1.96632	plakophilin-4
+LOC145862392	down	-4.32701	-1.66573	uncharacterized LOC145862392
+LOC100136434	down	-4.32666	-1.63532	matrix Gla protein
+LOC106610295	down	-4.32552	-1.85886	endophilin-A1
+LOC106595778	down	-4.31648	-1.34631	CD276 antigen
+fmoda	down	-4.31042	-1.18852	fibromodulin a
+LOC106567845	down	-4.29623	-1.39347	arf-GAP with Rho-GAP domain, ANK repeat and PH domain-containing protein 1
+LOC106608921	down	-4.25882	-2.00786	uncharacterized LOC106608921
+LOC106575288	down	-4.25595	-2.28474	motile sperm domain-containing protein 2
+LOC106586023	down	-4.25481	-1.27705	regulator of nonsense transcripts 3A
+LOC106562531	down	-4.25284	-1.42806	E3 ubiquitin-protein ligase TRIM47
+mxi1	down	-4.2469	-1.17441	max interactor 1, dimerization protein
+LOC123731532	down	-4.24662	-1.2583	HERV-H LTR-associating protein 2
+LOC106577513	down	-4.24241	-1.32672	uncharacterized LOC106577513
+prkcha	down	-4.24159	-1.20367	protein kinase C, eta, a
+il12rb1	down	-4.23932	-1.54945	interleukin 12 receptor subunit beta 1
+LOC106604720	down	-4.23925	-1.22874	uncharacterized LOC106604720
+LOC106584347	down	-4.23773	-1.1485	leucine-rich repeat-containing protein 24
+LOC106582442	down	-4.23723	-1.2288	transcription factor Sox-21-B
+ankk1	down	-4.23583	-1.38279	ankyrin repeat and kinase domain containing 1
+LOC123740017	down	-4.23483	-1.07561	uncharacterized LOC123740017
+map4k2	down	-4.22605	-1.05153	mitogen-activated protein kinase kinase kinase kinase 2
+LOC106608565	down	-4.22596	-1.25304	cysteine-rich protein 3
+LOC106569083	down	-4.22396	-2.07185	protein patched homolog 1
+LOC145862421	down	-4.21128	-1.09096	uncharacterized LOC145862421
+LOC106606439	down	-4.20924	-1.45449	B-cell receptor CD22
+derl3	down	-4.19965	-1.6604	derlin 3
+LOC106604807	down	-4.19916	-1.35851	cytochrome P450 1B1
+LOC106604029	down	-4.19816	-1.44893	integrin beta-like protein E
+LOC106612470	down	-4.19626	-1.43746	TLC domain-containing protein 5
+LOC106579240	down	-4.19167	-2.39972	R-spondin-3
+kcp	down	-4.18976	-1.29193	kielin cysteine rich BMP regulator
+LOC106568088	down	-4.18717	-1.12223	T-box transcription factor TBX2b
+LOC106593319	down	-4.1827	-1.02766	NLR family CARD domain-containing protein 3
+si:ch211-266a5.12	down	-4.17833	-1.62388	uncharacterized si:ch211-266a5.12
+LOC123723741	down	-4.17391	-1.29481	uncharacterized LOC123723741
+LOC106569515	down	-4.16623	-1.3355	GRAM domain-containing protein 2A
+LOC106582198	down	-4.1608	-1.08097	guanylate-binding protein 2-like
+LOC106566866	down	-4.15435	-1.7196	tripartite motif-containing protein 16
+eva1ba	down	-4.1502	-1.17777	eva-1 homolog Ba (C. elegans)
+LOC123727846	down	-4.14572	-1.7795	transmembrane protein 272
+LOC106613493	down	-4.14326	-1.53356	5-hydroxytryptamine receptor 2B
+LOC106597023	down	-4.11886	-1.53891	juxtaposed with another zinc finger protein 1
+LOC106609070	down	-4.11354	-1.40497	uncharacterized LOC106609070
+LOC106594400	down	-4.11184	-1.22353	ferric reductase 1
+tspan4b	down	-4.08916	-1.13403	tetraspanin 4b
+LOC106604378	down	-4.08866	-1.12227	phospholipase A and acyltransferase 4
+LOC145862425	down	-4.08832	-1.36932	uncharacterized LOC145862425
+LOC106576268	down	-4.086	-1.2927	putative polypeptide N-acetylgalactosaminyltransferase 8
+LOC145864218	down	-4.08291	-1.45143	uncharacterized LOC145864218
+LOC106573452	down	-4.07727	-2.07462	semaphorin-3D-like
+mylipb	down	-4.0654	-1.35366	myosin regulatory light chain interacting protein b
+LOC106580487	down	-4.06414	-1.30149	splicing regulator ARVCF
+LOC106582746	down	-4.05642	-1.25626	uncharacterized LOC106582746
+lamb2	down	-4.05591	-1.20052	laminin, beta 2 (laminin S)
+LOC106582588	down	-4.04949	-1.21545	CASP8 and FADD-like apoptosis regulator
+LOC106611510	down	-4.04539	-1.38346	tenomodulin
+LOC106582696	down	-4.04325	-1.68271	interleukin-17 receptor D
+LOC106566904	down	-4.0407	-1.1762	pleckstrin homology domain-containing family G member 4B
+LOC106606746	down	-4.0395	-1.41011	interferon-induced protein 44
+LOC106594268	down	-4.03934	-1.57746	butyrophilin subfamily 3 member A2
+LOC106560305	down	-4.03438	-1.3506	volume-regulated anion channel subunit LRRC8C
+LOC106564926	down	-4.02647	-1.27115	platelet endothelial cell adhesion molecule
+LOC106564935	down	-4.02181	-1.37712	uncharacterized LOC106564935
+LOC106585764	down	-4.01865	-1.6319	hyaluronan and proteoglycan link protein 1
+LOC106612072	down	-4.00825	-1.06979	complement C1q tumor necrosis factor-related protein 1
+si:dkey-85n7.8	down	-4.00539	-1.12898	COX8 domain-containing protein
+LOC106589904	down	-4.00415	-1.48896	uncharacterized LOC106589904
+LOC106567402	down	-3.99892	-1.56128	scavenger receptor cysteine-rich domain-containing group B protein
+LOC106580560	down	-3.99882	-1.28579	uncharacterized LOC106580560
+LOC106608953	down	-3.99868	-1.57398	transcription factor Sox-19b
+prom1a	down	-3.99292	-1.03952	prominin 1a
+glsl	down	-3.98445	-1.15864	glutaminase like
+ly6d	down	-3.98253	-1.27618	lymphocyte antigen 6 family member D
+LOC106602208	down	-3.98089	-1.12363	uncharacterized LOC106602208
+itga8	down	-3.97815	-1.37546	integrin, alpha 8
+LOC106576386	down	-3.97814	-1.27592	uncharacterized LOC106576386
+LOC106580821	down	-3.97409	-1.16148	transgelin
+LOC106571917	down	-3.97376	-1.10624	NAD-dependent protein deacetylase sirtuin-7
+daam2	down	-3.97146	-1.03124	dishevelled associated activator of morphogenesis 2
+LOC106610330	down	-3.9663	-1.06865	Rho guanine nucleotide exchange factor (GEF) 38
+LOC106573496	down	-3.95719	-1.02956	proline-serine-threonine phosphatase-interacting protein 1
+LOC106608923	down	-3.95368	-1.80835	uncharacterized LOC106608923
+LOC106589466	down	-3.95056	-1.00585	legumain
+LOC106605206	down	-3.94643	-1.26693	ADP-ribosylation factor-like protein 4A
+mmp11a	down	-3.93784	-1.29286	matrix metallopeptidase 11a
+LOC106607255	down	-3.93587	-1.01459	alpha-N-acetylneuraminide alpha-2,8-sialyltransferase
+LOC106584396	down	-3.93316	-1.49137	uncharacterized LOC106584396
+LOC106582303	down	-3.92691	-2.31726	inhibin beta B chain
+LOC106562307	down	-3.92469	-1.71597	uncharacterized LOC106562307
+LOC106603325	down	-3.91977	-1.28627	TLR adapter interacting with SLC15A4 on the lysosome
+LOC145864340	down	-3.90532	-2.56246	uncharacterized LOC145864340
+LOC106583381	down	-3.90389	-1.33304	uncharacterized LOC106583381
+LOC106611671	down	-3.9009	-1.87538	calcium-activated potassium channel subunit alpha-1a
+LOC106592611	down	-3.89983	-1.40741	GTPase IMAP family member 7
+LOC106579812	down	-3.89927	-1.3975	uncharacterized LOC106579812
+gas1a	down	-3.8864	-1.02437	growth arrest-specific 1a
+LOC106610621	down	-3.8852	-1.65066	protein odd-skipped-related 1
+LOC106599346	down	-3.88056	-1.39526	leucine-rich repeat-containing protein 17
+samd12	down	-3.87556	-1.12585	sterile alpha motif domain containing 12
+LOC106566665	down	-3.87487	-1.43553	intermediate filament protein ON3
+LOC106583162	down	-3.8709	-1.72977	leucine-rich repeat neuronal protein 1
+LOC100195089	down	-3.86539	-1.06288	RNA-binding protein with multiple splicing
+LOC106571415	down	-3.86383	-1.29008	adhesion G-protein coupled receptor G6-like
+dtx3la	down	-3.86334	-1.32835	deltex E3 ubiquitin ligase 3L a
+LOC106581223	down	-3.8606	-1.46399	BMP-binding endothelial regulator protein
+LOC106588640	down	-3.85588	-1.36197	uncharacterized LOC106588640
+LOC145878656	down	-3.8547	-1.18653	interleukin-1 receptor type 2
+LOC106605536	down	-3.85151	-1.79543	R-spondin-3
+nrg4	down	-3.84368	-1.65431	neuregulin 4
+LOC106599432	down	-3.8434	-1.07891	uncharacterized LOC106599432
+LOC106584222	down	-3.8426	-1.4447	protein NDNF
+LOC145860083	down	-3.83538	-1.07224	uncharacterized LOC145860083
+LOC106562361	down	-3.82642	-2.34742	signal peptide, CUB and EGF-like domain-containing protein 2
+LOC106580650	down	-3.82354	-1.20704	ATP-binding cassette sub-family C member 5
+LOC123724034	down	-3.81631	-1.26305	prickle-like protein 1
+LOC106592003	down	-3.81402	-1.51809	regulator of G-protein signaling 4
+LOC106587374	down	-3.8129	-1.59581	uncharacterized LOC106587374
+LOC145879574	down	-3.81215	-1.14194	uncharacterized LOC145879574
+LOC106601277	down	-3.80564	-1.16592	uncharacterized LOC106601277
+LOC106611628	down	-3.80049	-1.62158	protocadherin Fat 4
+LOC106587200	down	-3.79838	-2.03411	polypeptide N-acetylgalactosaminyltransferase 18
+LOC106605354	down	-3.79435	-1.26628	SH3 domain-binding protein 5
+ct027	down	-3.79277	-1.67304	CT027 protein
+LOC106573451	down	-3.7887	-1.75646	semaphorin-3ab
+LOC106578037	down	-3.78839	-1.09761	uncharacterized LOC106578037
+LOC106606513	down	-3.78657	-1.46422	E3 ubiquitin-protein ligase TRIM35
+tead1b	down	-3.78437	-1.05129	TEA domain family member 1b
+hoxa2ab	down	-3.78288	-1.03021	homeobox protein HoxA2ab
+mfap2	down	-3.77886	-1.37304	microfibril associated protein 2
+LOC123731456	down	-3.7777	-1.35821	uncharacterized LOC123731456
+LOC106607078	down	-3.77408	-1.18353	ral guanine nucleotide dissociation stimulator-like 1
+LOC106580081	down	-3.76625	-1.21741	proprotein convertase subtilisin/kexin type 5
+LOC106577830	down	-3.7659	-1.1652	uncharacterized LOC106577830
+LOC106567440	down	-3.76509	-1.13791	EBF transcription factor 1
+LOC106593351	down	-3.76471	-1.66414	osmosensitive cation channel TMEM63C
+fras1	down	-3.75361	-1.09907	Fraser extracellular matrix complex subunit 1
+LOC106594550	down	-3.75017	-1.41823	T-cell ecto-ADP-ribosyltransferase 2
+ptprsa	down	-3.74321	-1.10073	protein tyrosine phosphatase receptor type Sa
+LOC106605916	down	-3.74232	-1.75392	zymogen granule membrane protein 16-like
+xlkd1	down	-3.74081	-1.38548	Lymphatic vessel endothelial hyaluronic acid receptor 1
+LOC106560392	down	-3.74058	-1.10912	uncharacterized LOC106560392
+LOC106603204	down	-3.73316	-1.30604	ephrin-B3
+LOC145875695	down	-3.73242	-1.19122	uncharacterized LOC145875695
+LOC106606097	down	-3.7255	-1.0088	uncharacterized LOC106606097
+LOC145862381	down	-3.72281	-1.36209	uncharacterized LOC145862381
+LOC106603059	down	-3.7192	-1.51936	uncharacterized LOC106603059
+LOC106587392	down	-3.71877	-1.48403	ammonium transporter Rh type C
+LOC106604933	down	-3.71571	-1.22977	slit homolog 2 protein
+LOC106581115	down	-3.70888	-1.25691	tumor necrosis factor receptor superfamily member 19
+LOC106610773	down	-3.70835	-1.74472	collagen alpha-1(XII) chain
+anxa13l	down	-3.7068	-1.48926	annexin A13, like
+LOC106578313	down	-3.70402	-1.02743	homeobox protein Dlx3b
+LOC106581516	down	-3.70025	-1.29978	uncharacterized LOC106581516
+dapp1	down	-3.69864	-1.26967	dual adaptor of phosphotyrosine and 3-phosphoinositides
+nos2b	down	-3.69715	-2.66718	nitric oxide synthase 2b, inducible
+LOC106585698	down	-3.69581	-1.92109	uncharacterized LOC106585698
+LOC123729569	down	-3.69315	-1.37588	uncharacterized LOC123729569
+spic	down	-3.68129	-1.09935	Spi-C transcription factor (Spi-1/PU.1 related)
+LOC106584049	down	-3.68058	-1.25178	rho GTPase-activating protein SYDE2
+il15l	down	-3.67928	-2.08368	interleukin 15, like
+LOC145858938	down	-3.67438	-1.59236	uncharacterized LOC145858938
+LOC106570111	down	-3.67363	-1.27983	protein S100-A13
+LOC106579987	down	-3.67191	-1.15991	uncharacterized LOC106579987
+LOC106613972	down	-3.66974	-1.75359	myocilin
+LOC106570918	down	-3.66109	-1.17345	sorting nexin-18
+LOC106587650	down	-3.65989	-1.46882	uncharacterized LOC106587650
+nkx3-1	down	-3.65739	-1.38636	NK3 homeobox 1
+LOC106576264	down	-3.65383	-1.5883	dual specificity tyrosine-phosphorylation-regulated kinase 4
+wnt5a	down	-3.64938	-1.44292	wingless-type MMTV integration site family, member 5a
+loxl4	down	-3.64927	-1.8141	lysyl oxidase-like 4
+LOC106562250	down	-3.64654	-1.37069	ammonium transporter Rh type C
+anos1b	down	-3.63902	-1.70106	anosmin 1b
+LOC106604151	down	-3.62144	-1.09942	glutathione peroxidase 3
+LOC106572218	down	-3.62076	-1.27981	5'-nucleotidase domain-containing protein 2
+il22ra2	down	-3.61377	-1.29165	interleukin 22 receptor, alpha 2
+LOC106605315	down	-3.61094	-1.74298	uncharacterized LOC106605315
+LOC106572374	down	-3.60806	-1.33675	metalloprotease TIKI1
+adamts9	down	-3.59733	-1.58299	ADAM metallopeptidase with thrombospondin type 1 motif, 9
+LOC106588834	down	-3.59439	-2.70397	uncharacterized LOC106588834
+LOC106565178	down	-3.59338	-1.82864	interferon-induced protein 44
+LOC106611013	down	-3.59202	-1.0723	uncharacterized LOC106611013
+LOC106574073	down	-3.58936	-1.13505	uncharacterized protein KIAA1614
+LOC145866955	down	-3.58373	-1.40319	uncharacterized LOC145866955
+LOC145862585	down	-3.58125	-1.45851	guanylate-binding protein 1
+LOC106561469	down	-3.57661	-1.14381	uncharacterized LOC106561469
+LOC100380747	down	-3.57584	-1.17609	neurabin-2
+LOC123729551	down	-3.57454	-1.46399	uncharacterized LOC123729551
+LOC106573123	down	-3.57085	-1.4694	protein Wnt-2
+LOC106567124	down	-3.56734	-1.18594	ankyrin repeat domain-containing protein SOWAHC
+pkdcca	down	-3.56658	-1.27829	protein kinase domain containing, cytoplasmic a
+s100v1	down	-3.56059	-1.7976	S100 calcium binding protein V1
+LOC106585744	down	-3.55561	-1.79428	UPF0450 protein C17orf58 homolog
+LOC106603908	down	-3.5525	-1.24583	hepatitis A virus cellular receptor 1 homolog
+LOC106598870	down	-3.54564	-1.72026	uncharacterized LOC106598870
+ncam1a	down	-3.54451	-1.11211	neural cell adhesion molecule 1a
+LOC106611028	down	-3.54122	-1.00288	endothelial PAS domain-containing protein 1
+LOC106565877	down	-3.52769	-1.82912	uncharacterized LOC106565877
+LOC106592748	down	-3.52565	-1.07735	formin-like protein 3
+LOC106583323	down	-3.52391	-1.01668	protein FAM219A
+LOC106564737	down	-3.51961	-2.28115	uncharacterized LOC106564737
+LOC106566167	down	-3.51708	-2.16292	leucine-rich repeat-containing protein 3
+LOC106561763	down	-3.51538	-1.19873	anthrax toxin receptor 2
+col11a1a	down	-3.50927	-1.73832	collagen, type XI, alpha 1a
+LOC106577004	down	-3.50503	-1.07241	uncharacterized LOC106577004
+LOC106585229	down	-3.50334	-1.13508	scavenger receptor class F member 2
+LOC145878582	down	-3.50292	-1.13416	uncharacterized LOC145878582
+akr1a1a	down	-3.50222	-1.17015	aldo-keto reductase family 1, member A1a (aldehyde reductase)
+foxl3	down	-3.49891	-1.58837	forkhead box L3
+LOC123743772	down	-3.4917	-1.58658	uncharacterized LOC123743772
+LOC106599390	down	-3.48542	-1.5105	protein patched homolog 1
+LOC106606280	down	-3.48528	-1.22014	NLR family CARD domain-containing protein 3
+srk2	down	-3.4837	-1.10211	Tyrosine-protein kinase SRK2
+LOC106573570	down	-3.48307	-1.76097	tubulin polymerization-promoting protein
+LOC106578023	down	-3.47978	-1.37083	uncharacterized LOC106578023
+LOC106566735	down	-3.47349	-1.31567	cadherin-4
+il17a/f3	down	-3.46905	-1.73127	interleukin 17a/f3
+eps8a	down	-3.46874	-1.12982	EGFR pathway substrate 8a, signaling adaptor
+LOC106610058	down	-3.46029	-1.80172	forkhead box protein L3
+LOC145878624	down	-3.44732	-1.5938	uncharacterized LOC145878624
+LOC106579424	down	-3.44369	-2.28673	adhesion G protein-coupled receptor B1
+LOC106573246	down	-3.43982	-1.09358	laminin subunit beta-1-like
+LOC106601165	down	-3.42921	-1.46158	myosin-10
+LOC106580920	down	-3.42385	-1.1151	histone-lysine N-methyltransferase MECOM
+LOC106565857	down	-3.4222	-1.16444	coiled-coil domain-containing protein 3
+LOC106561202	down	-3.41646	-1.19912	semaphorin-3D
+col21a1	down	-3.41593	-1.23386	collagen, type XXI, alpha 1
+LOC123735234	down	-3.4152	-1.15882	stonustoxin subunit beta-like
+LOC106606586	down	-3.41496	-1.059	uncharacterized LOC106606586
+LOC106610375	down	-3.41431	-1.13389	protein VCF1
+LOC106601860	down	-3.41095	-1.19489	centriolar coiled-coil protein of 110 kDa
+cldn5a	down	-3.41034	-1.12553	claudin 5a
+LOC106594602	down	-3.40643	-1.38444	uncharacterized LOC106594602
+LOC106566893	down	-3.40554	-1.1369	E3 ubiquitin/ISG15 ligase TRIM25
+LOC106580561	down	-3.40459	-1.33591	protein patched homolog 1
+LOC106599513	down	-3.39928	-1.00641	neuropilin-1a
+cacna1bb	down	-3.39835	-1.16011	calcium voltage-gated channel subunit alpha1 Bb
+LOC106599578	down	-3.39426	-1.30902	thymocyte selection-associated high mobility group box protein TOX
+LOC145850426	down	-3.39214	-1.2821	uncharacterized LOC145850426
+LOC106580774	down	-3.38367	-1.25707	tubulin-specific chaperone cofactor E-like protein
+LOC106582893	down	-3.38343	-1.08586	ubiquitin carboxyl-terminal hydrolase CYLD
+LOC145860863	down	-3.37651	-1.11367	uncharacterized LOC145860863
+LOC106576753	down	-3.37421	-1.82465	voltage-gated potassium channel regulatory subunit KCNG3
+LOC106599620	down	-3.36736	-1.10023	uncharacterized LOC106599620
+LOC106613844	down	-3.36348	-1.28222	A disintegrin and metalloproteinase with thrombospondin motifs 10
+LOC106566378	down	-3.35936	-1.34235	uncharacterized LOC106566378
+foxq1a	down	-3.35836	-1.22797	forkhead box Q1a
+LOC106594502	down	-3.34821	-1.2302	uncharacterized LOC106594502
+LOC106597308	down	-3.34815	-1.1577	CCN family member 2
+LOC106601824	down	-3.34321	-1.14904	parvalbumin, thymic CPV3
+LOC106568544	down	-3.33987	-2.03791	netrin receptor DCC
+LOC106596943	down	-3.33849	-1.54585	uncharacterized LOC106596943
+LOC106560985	down	-3.33752	-1.3712	DENN domain-containing protein 2A
+LOC106600442	down	-3.33704	-1.28936	uncharacterized LOC106600442
+LOC106597522	down	-3.33545	-1.23818	guanylate-binding protein 3
+LOC123726743	down	-3.33541	-1.37898	uncharacterized LOC123726743
+irf1b	down	-3.33435	-1.03254	interferon regulatory factor 1b
+LOC106564393	down	-3.33198	-1.49719	uncharacterized LOC106564393
+LOC106577625	down	-3.32842	-1.10499	multiple PDZ domain protein
+ccr6	down	-3.32701	-1.20115	C-C chemokine receptor type 6
+LOC106562282	down	-3.32628	-1.07378	uncharacterized LOC106562282
+LOC106613606	down	-3.32468	-1.24729	uncharacterized LOC106613606
+LOC106575617	down	-3.32019	-1.36214	uncharacterized LOC106575617
+LOC106582502	down	-3.31531	-1.382	guanylate-binding protein 7
+LOC106602581	down	-3.30885	-1.03586	lectin
+LOC106612094	down	-3.28729	-1.23044	vascular endothelial growth factor A-A
+LOC106573142	down	-3.28439	-1.0669	centrosomal protein of 290 kDa-like
+LOC106574411	down	-3.28409	-1.03951	rho GTPase-activating protein 6
+LOC106587730	down	-3.28284	-1.21449	membrane progestin receptor gamma-B
+sspn	down	-3.27678	-1.38436	sarcospan (Kras oncogene-associated gene)
+LOC106566949	down	-3.27477	-1.08834	agrin
+cspg4	down	-3.27177	-1.06005	chondroitin sulfate proteoglycan 4
+tmc4	down	-3.26718	-1.00398	transmembrane channel-like 4
+unc5cb	down	-3.26714	-1.01609	unc-5 netrin receptor Cb
+LOC106603270	down	-3.2457	-1.11722	T-box transcription factor TBX2b
+LOC106604032	down	-3.24314	-1.00394	uncharacterized LOC106604032
+LOC106613309	down	-3.24117	-1.06839	P2Y purinoceptor 13
+si:ch211-122l24.6	down	-3.23593	-1.16984	calcium-binding protein J
+cdo1	down	-3.2345	-1.46982	cysteine dioxygenase type 1
+b3glt	down	-3.22851	-1.33517	Beta-1,3-glucosyltransferase
+LOC106582048	down	-3.22194	-1.25101	T-cell surface antigen CD2
+LOC106606238	down	-3.22142	-1.18589	uncharacterized LOC106606238
+col2a1b	down	-3.22001	-1.45618	collagen, type II, alpha 1b
+LOC123731450	down	-3.21489	-1.26254	transmembrane protease serine 9
+LOC145876419	down	-3.21312	-1.24567	uncharacterized LOC145876419
+LOC106589938	down	-3.20961	-1.36538	pantothenate kinase 1
+fbln5	down	-3.20388	-1.10814	fibulin 5
+LOC145879785	down	-3.19319	-1.26786	uncharacterized LOC145879785
+LOC106587783	down	-3.19239	-1.07589	keratin, type I cytoskeletal 13
+LOC145877386	down	-3.19048	-1.04197	uncharacterized LOC145877386
+LOC106564870	down	-3.18713	-1.30547	UPF0450 protein C17orf58 homolog
+LOC106573697	down	-3.18592	-1.20285	WAP four-disulfide core domain protein 1
+LOC145865969	down	-3.18364	-1.69656	NLR family CARD domain-containing protein 3-like
+LOC145879606	down	-3.18285	-1.3636	tumor necrosis factor receptor superfamily member 11B
+LOC106578255	down	-3.18192	-1.05314	histone H1.0-B
+LOC106588214	down	-3.17861	-1.09921	uncharacterized LOC106588214
+LOC145879790	down	-3.17701	-1.03895	uncharacterized LOC145879790
+bgnb	down	-3.17603	-1.00381	biglycan b
+LOC106593727	down	-3.17316	-1.03875	MHC class II regulatory factor RFX1
+LOC145860098	down	-3.17214	-1.35638	uncharacterized LOC145860098
+nkx31	down	-3.17015	-1.02966	Homeobox protein Nkx-3.1
+dmtn	down	-3.16878	-1.1971	dematin actin binding protein
+LOC145875766	down	-3.16862	-1.02227	uncharacterized LOC145875766
+st3gal2	down	-3.16499	-1.51038	ST3 beta-galactoside alpha-2,3-sialyltransferase 2
+LOC106595248	down	-3.1644	-1.13632	ZP domain-containing protein
+LOC106587514	down	-3.15934	-1.24541	synaptotagmin-7
+LOC106601523	down	-3.15871	-1.24093	uncharacterized LOC106601523
+LOC106584000	down	-3.15761	-1.66312	uncharacterized LOC106584000
+vit	down	-3.15595	-1.0353	vitrin
+LOC106577247	down	-3.15242	-1.17375	storkhead-box protein 1
+LOC106589534	down	-3.1512	-1.03637	ral guanine nucleotide dissociation stimulator-like 1
+LOC145877161	down	-3.14943	-1.12954	tripartite motif-containing protein 16-like
+dhh	down	-3.14898	-1.35377	desert hedgehog signaling molecule
+LOC106608331	down	-3.14714	-1.00512	sodium/calcium exchanger 1
+LOC106592472	down	-3.14578	-1.57829	globoside alpha-1,3-N-acetylgalactosaminyltransferase 1
+LOC106562077	down	-3.14018	-1.32446	Fc receptor-like protein 5
+LOC145867129	down	-3.13709	-1.05349	uncharacterized LOC145867129
+hif1al2	down	-3.13059	-1.2553	hypoxia inducible factor 1 subunit alpha, like 2
+LOC106568183	down	-3.12676	-1.60121	netrin receptor UNC5C
+LOC106613575	down	-3.12662	-1.2157	ephrin-A2
+LOC106602710	down	-3.12575	-1.13757	neuromedin-K receptor
+ces3	down	-3.12456	-1.87456	carboxylesterase 3
+myo7ba	down	-3.11777	-1.32357	myosin VIIBa
+LOC106594497	down	-3.10986	-1.38864	HERV-H LTR-associating protein 2
+LOC106576205	down	-3.1038	-1.09045	filamin-C
+LOC145865549	down	-3.0931	-1.38271	uncharacterized LOC145865549
+LOC106566740	down	-3.08233	-1.14249	SS18L1 subunit of BAF chromatin remodeling complex
+LOC106596609	down	-3.08162	-1.17115	uncharacterized LOC106596609
+LOC106579296	down	-3.07787	-1.02986	rho GTPase-activating protein 44
+LOC106584619	down	-3.07761	-1.16867	protein inscuteable homolog
+LOC106608786	down	-3.07273	-1.12424	thyroid receptor-interacting protein 6
+LOC106571295	down	-3.07161	-1.01227	ankyrin repeat domain-containing protein 6
+LOC145862576	down	-3.07113	-1.4485	uncharacterized LOC145862576
+ddn1	down	-3.06931	-1.14527	Duodenase-1
+LOC106603312	down	-3.06432	-1.35385	uncharacterized LOC106603312
+LOC106601408	down	-3.04766	-1.26088	neuronal pentraxin-1
+wnt7bb	down	-3.04537	-1.20908	wingless-type MMTV integration site family, member 7Bb
+LOC106581866	down	-3.04306	-1.20565	twist2
+LOC145867108	down	-3.0362	-1.30422	uncharacterized LOC145867108
+mppe1	down	-3.03353	-1.01081	metallophosphoesterase 1
+LOC106592114	down	-3.02995	-1.04265	high affinity cAMP-specific and IBMX-insensitive 3',5'-cyclic phosphodiesterase 8A
+LOC106569208	down	-3.02649	-1.07146	collagen alpha-1(XV) chain
+LOC106612672	down	-3.02394	-1.56248	bone morphogenetic protein 5
+LOC106585475	down	-3.02216	-1.64528	citron rho-interacting kinase
+diras1b	down	-3.01998	-1.34588	DIRAS family, GTP-binding RAS-like 1b
+LOC106605193	down	-3.01965	-1.18324	thrombospondin type-1 domain-containing protein 7A
+LOC106566900	down	-3.01917	-1.00588	protein-glutamine gamma-glutamyltransferase 5
+r1441	down	-3.01772	-1.18282	Probable E3 ubiquitin-protein ligase RNF144A-A
+frem1a	down	-3.01612	-1.18741	Fras1 related extracellular matrix 1a
+LOC106584947	down	-3.01296	-1.2171	chemerin-like receptor 1
+LOC123739076	down	-3.0075	-1.24899	guanylate-binding protein 1
+epha4b	down	-3.00051	-1.49898	eph receptor A4b
+LOC106584138	down	-2.99917	-1.34009	discoidin domain-containing receptor 2
+LOC145876417	down	-2.99852	-1.6237	uncharacterized LOC145876417
+LOC106604914	down	-2.9965	-1.24527	uncharacterized LOC106604914
+LOC145878625	down	-2.99587	-1.31326	uncharacterized LOC145878625
+LOC106568907	down	-2.99051	-1.24813	olfactomedin-like protein 2B
+cq067	down	-2.98877	-1.558	CQ067 protein
+si:ch211-284e13.9	down	-2.98506	-1.00088	uncharacterized si:ch211-284e13.9
+LOC106561379	down	-2.98454	-1.18853	pyrin
+LOC145875885	down	-2.98036	-1.097	uncharacterized LOC145875885
+LOC145863961	down	-2.9763	-1.5473	zymogen granule membrane protein 16-like
+LOC145861830	down	-2.97312	-1.50196	uncharacterized LOC145861830
+LOC145875753	down	-2.97096	-1.38121	uncharacterized LOC145875753
+LOC100195997	down	-2.96906	-1.20072	matrix Gla protein
+fbln7	down	-2.96709	-1.17344	fibulin 7
+LOC145881533	down	-2.96312	-1.17405	uncharacterized LOC145881533
+LOC145875870	down	-2.95883	-1.00582	deoxynucleoside triphosphate triphosphohydrolase SAMHD1-like
+LOC106603626	down	-2.95856	-1.34953	frizzled-9
+LOC145879521	down	-2.94287	-1.13026	uncharacterized LOC145879521
+LOC106603141	down	-2.93921	-1.03598	potassium channel subfamily K member 4
+LOC106597037	down	-2.93845	-1.00349	putative E3 ubiquitin-protein ligase UBR7
+LOC106606377	down	-2.93811	-1.50389	NLR family CARD domain-containing protein 3
+LOC106566362	down	-2.93248	-1.09285	G-protein coupled receptor 61-like
+cah12	down	-2.93081	-1.00301	Carbonic anhydrase 12
+ccl20a.3	down	-2.93007	-1.10392	chemokine (C-C motif) ligand 20a, duplicate 3
+LOC106590644	down	-2.91627	-1.0682	rho GTPase-activating protein 29
+LOC100136589	down	-2.9103	-1.01753	metallothionein A
+LOC106567039	down	-2.90491	-1.1142	glycoprotein-N-acetylgalactosamine 3-beta-galactosyltransferase 1-B
+LOC106602975	down	-2.90461	-1.10452	uncharacterized LOC106602975
+LOC106570530	down	-2.89278	-1.30572	protein PALS2
+LOC106565807	down	-2.88887	-1.08263	inositol hexakisphosphate kinase 2

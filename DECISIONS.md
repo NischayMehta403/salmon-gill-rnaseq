@@ -580,6 +580,17 @@ pushed **before** any phase-2 result was computed; the commit that adds them is 
     tanks as the unit: counts are summed over the two fish of each tank and stimulation
     group, and the three tanks per origin are compared. This is an empirical illustration of
     pseudo-replication, not a pre-registered test.
+  - *Shrinkage of per-gene components (2026-11-13, before any variance component was
+    computed).* A site or tank mean square has two or four degrees of freedom per gene. For
+    the power calculation, which needs a non-negative component for every gene, the site,
+    tank and residual mean squares are first moderated towards their genome-wide
+    distribution (the scaled inverse chi-square prior of limma's `squeezeVar`), and the
+    component is then truncated at zero. The genome-wide means and medians of the ladder use
+    the raw, untruncated estimates, as stated above.
+  - *Baseline groups for the study level:* PGD 1 (E-MTAB-8855), Control (PRJNA1244153), 0 dpi
+    (GSE179972), naive (GSE166760), fresh-water control (PRJNA816922), fresh water
+    (E-MTAB-8276), the two control groups (PRJNA852873) and fresh-water vehicle samples
+    (PRJNA1116796).
 
 ### D-026 · A gill-lesion signature and its replication in other studies (2026-11-13) · Active
 - **Question.** Phase 1 found agreement between damaged gills in Scotland and Chile, and
@@ -608,6 +619,17 @@ pushed **before** any phase-2 result was computed; the commit that adds them is 
 - **Limit stated in advance.** The signature and the Chilean targets were chosen after
   phase 1 had shown pathway-level agreement between damaged gills. Only PRJNA552604 is a
   dataset that had not been analysed in any form.
+- **Outcome and additions (2026-11-13).**
+  - The three predicted replications were observed, and the module score followed severity
+    in PRJNA552604 as predicted.
+  - **The negative controls failed.** Five of the seven contrasts in which no replication
+    was expected also met the criterion (one reversed; one gave no fgsea p-value for the down
+    set and is reported as not estimable). So the criterion of this entry does not show that
+    the signature is specific to lesions. This is reported as it stands.
+  - *Added after the test, as a description of effect size:* for each contrast, the share of
+    signature genes with the expected sign, the numbers of signature genes significant with
+    the expected and with the opposite sign, and the correlation of Wald statistics with the
+    discovery contrast over all genes (`results/lesion_signature/replication.tsv`).
 
 ### D-027 · Outcome of the record verification (2026-11-13) · Active
 - **Result.** 33 of 33 claims about the records were confirmed

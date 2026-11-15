@@ -1,0 +1,9 @@
+sites_per_region	fish_per_site	scenario	site_mean_test_simulated	site_mean_test_formula	naive_test_simulated	naive_test_formula
+3	6	no difference	0.00093	0.001	0.00946	0.009197720759007339
+3	6	2-fold difference	0.08731	0.0871752233283741	0.88806	
+6	6	no difference	0.00098	0.001	0.00999	0.009650438321737025
+6	6	2-fold difference	0.80491	0.8059400763643937	0.99847	
+10	6	no difference	0.00085	0.001	0.00967	0.009828407626677475
+10	6	2-fold difference	0.99803	0.9980918809533132	1.0	
+3	12	no difference	0.00094	0.001	0.03343	0.033167996278764114
+3	12	2-fold difference	0.13436	0.13595162553512632	0.99344	

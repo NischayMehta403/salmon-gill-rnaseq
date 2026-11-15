@@ -1,0 +1,165 @@
+gene_id	set	stat	log2FC_apeglm	product	replicated_in_PRJNA1244153:CGDdt_vs_CGDndt	log2FC_PRJNA1244153:CGDdt_vs_CGDndt	replicated_in_PRJNA1244153:CGDdt_vs_Control	log2FC_PRJNA1244153:CGDdt_vs_Control
+LOC100136453	up	11.6484	4.93444	cathelicidin	True	3.83079	True	3.97621
+LOC106577847	up	10.8789	3.88708	cytosolic phospholipase A2 gamma	True	2.75965	True	2.55306
+LOC106588495	up	8.80638	8.73703	uncharacterized LOC106588495	True	4.627	True	6.6792
+LOC106602268	up	8.70821	4.26693	hydroperoxide isomerase ALOXE3	True	1.60776	True	1.39107
+loxe3	up	8.53321	3.26633	Epidermis-type lipoxygenase 3	True	0.939967	False	0.359483
+LOC106583642	up	8.0079	1.24415	thioredoxin reductase 1, cytoplasmic	True	0.775838	True	1.09311
+soat1	up	7.62463	3.16818	sterol O-acyltransferase 1	True	2.13051	True	1.68137
+LOC123724000	up	7.51651	7.93418	uncharacterized LOC123724000	True	4.96037	True	6.26375
+col4a4	down	-7.37987	-1.6246	collagen, type IV, alpha 4	True	-0.753533	False	-0.294244
+LOC145864302	up	6.87665	13.375	uncharacterized LOC145864302	True	6.26287	True	7.48476
+col4a3	down	-6.86925	-1.73359	collagen, type IV, alpha 3	True	-0.731624	False	-0.15207
+LOC106575629	up	6.83613	3.99989	intermediate filament protein ON3	True	2.06818	False	0.334158
+LOC106576485	up	6.81935	6.21728	uncharacterized LOC106576485	True	3.93246	True	4.75742
+LOC106572756	up	6.71985	2.95515	keratin, type I cytoskeletal 18	True	1.20157	True	0.957709
+LOC106613249	up	6.67515	4.35116	pentraxin-related protein PTX3	True	3.03484	True	2.97166
+asal	up	6.46854	6.35167	Mannose-specific lectin	True	4.62053	True	4.80132
+LOC123724069	down	-6.42307	-3.29853	uncharacterized LOC123724069	True	-1.44507	True	-1.69516
+LOC106600998	up	6.21496	2.49459	integrin beta-3	True	1.52024	True	1.21457
+LOC106608552	up	6.19548	2.88332	protein S100-P	True	1.38964	False	0.821677
+cdh26.2	up	6.18759	2.82447	cadherin 26, tandem duplicate 2	True	1.0198	False	0.528584
+LOC106570825	up	5.97931	4.72121	uncharacterized LOC106570825	True	1.80162	False	1.02381
+LOC106574136	down	-5.91362	-1.5019	uncharacterized LOC106574136	True	-0.922821	True	-0.851393
+LOC106568399	up	5.86768	1.67163	integrin alpha-2	True	1.80397	True	1.7289
+LOC106571364	down	-5.80933	-1.40889	uncharacterized LOC106571364	False	-0.423629	True	-1.33278
+LOC106611645	up	5.80796	1.19118	beta-1,4-galactosyltransferase 1	True	0.735534	True	0.71638
+LOC106577817	up	5.79727	1.64101	thioredoxin b	True	3.15122	True	2.97309
+LOC106563443	up	5.57262	4.64164	leucine-rich repeat neuronal protein 4	True	1.75542	True	2.95491
+LOC106563402	up	5.55007	6.67024	uncharacterized LOC106563402	True	4.93727	True	5.9143
+LOC106595512	up	5.54114	2.855	traf2 and NCK-interacting protein kinase	False	0.670742	True	1.18621
+LOC106562059	up	5.53241	1.37224	piezo-type mechanosensitive ion channel component 1	False	0.412927	True	0.738205
+LOC106588557	down	-5.4774	-2.66824	E3 ubiquitin-protein ligase TRIM39-like	True	-1.13965	True	-1.35191
+agr2	up	5.42549	1.82845	anterior gradient 2	True	1.07846	False	0.637544
+LOC106611950	up	5.40774	1.64304	gastrotropin	True	0.972309	True	1.01119
+itga6a	down	-5.37843	-1.51055	integrin, alpha 6a	True	-1.19747	False	-0.864111
+LOC106583167	up	5.36868	2.12078	class E basic helix-loop-helix protein 40	True	1.01895	True	0.906481
+LOC106566304	down	-5.3483	-2.10026	laminin subunit alpha-5	True	-0.829912	False	-0.175303
+sal	down	-5.21604	-1.3683	Rhamnose-binding lectin	True	-1.4461	True	-2.16793
+LOC106603768	up	5.1955	2.58683	CMP-N-acetylneuraminate-beta-galactosamide-alpha-2,3-sialyltransferase 4	True	1.28962	True	1.44367
+LOC106584756	down	-5.1785	-2.21685	zymogen granule membrane protein 16	False	-0.218023	True	-1.68561
+LOC145864301	up	5.17472	9.59037	uncharacterized LOC145864301	True	5.36448	True	6.48337
+LOC106585763	up	5.16072	3.13252	uncharacterized LOC106585763	True	1.05216	True	2.07267
+mmp9	up	5.15396	4.10561	matrix metallopeptidase 9	True	3.29272	True	3.13881
+LOC106591807	up	5.14948	9.49049	uncharacterized LOC106591807	True	5.89582	True	7.05507
+mmp13	up	5.04916	2.11171	Collagenase 3	True	2.16219	True	2.37638
+LOC106572638	down	-4.97167	-1.01541	uncharacterized LOC106572638	False	-0.287089	True	-0.871947
+LOC106564147	down	-4.96498	-1.34847	uncharacterized LOC106564147	True	-1.42733	True	-1.573
+LOC106611397	up	4.95205	5.54549	uncharacterized LOC106611397	True	3.00547	False	2.80488
+LOC106582403	up	4.95006	1.91395	rho-related GTP-binding protein RhoE	True	1.43003	True	1.85983
+LOC106607986	up	4.94301	1.55663	uronyl 2-sulfotransferase	True	1.90272	True	1.87089
+LOC106607345	up	4.91662	2.4212	uncharacterized LOC106607345	False	0.796168	True	1.09124
+LOC106582148	up	4.91256	1.34778	cystathionine beta-synthase-like protein	False	0.254409	True	0.757814
+s10ag	up	4.88666	1.36661	S100-A16	True	1.0831	False	0.408752
+LOC106570358	up	4.85953	1.46747	unconventional myosin-Ig	False	0.227156	True	0.754932
+LOC106612985	down	-4.8052	-1.48009	secreted frizzled-related protein 5	True	-1.35082	True	-0.927798
+LOC106582236	down	-4.78677	-1.70046	guanylate-binding protein 3-like	False	-0.712397	True	-1.26002
+LOC106602224	down	-4.77871	-2.20071	uncharacterized LOC106602224	False	-0.789347	True	-1.3755
+LOC123733260	down	-4.71241	-1.9876	uncharacterized LOC123733260	True	-1.31644	False	-0.534926
+LOC106569443	up	4.70603	1.9159	matrix metalloproteinase-14	True	2.0086	True	1.99211
+LOC106562604	down	-4.68305	-3.2807	uncharacterized LOC106562604	True	-1.92411	True	-1.49314
+LOC100380740	up	4.68068	2.44747	perilipin-2	True	1.44961	True	2.83028
+LOC106584206	down	-4.66236	-1.18314	uncharacterized LOC106584206	True	-1.01119	True	-1.06461
+LOC106605297	up	4.65494	1.33732	protein rapunzel	False	0.599808	True	0.682271
+LOC106572351	down	-4.64474	-1.25118	specifically androgen-regulated gene protein	True	-1.01937	True	-1.10347
+eno1a	up	4.64091	1.4443	enolase 1a, (alpha)	False	0.358083	True	0.799122
+abcf2a	up	4.62954	1.00187	ATP-binding cassette, sub-family F (GCN20), member 2a	False	0.230194	True	0.713862
+LOC106575639	up	4.57628	4.39235	keratin, type I cytoskeletal 18	True	1.65002	False	1.0909
+si:rp71-17i16.5	down	-4.57394	-1.43131	phosphatidylinositol 4,5-bisphosphate 3-kinase catalytic subunit gamma isoform	False	-0.750155	True	-0.931583
+LOC145859151	down	-4.57145	-2.74742	CUB and zona pellucida-like domain-containing protein 1	False	-1.03859	True	-1.47086
+LOC106569874	up	4.52752	1.03589	protein S100-A13	False	0.770459	True	0.969193
+LOC106579784	down	-4.51763	-2.56313	somatostatin-2	True	-1.59398	False	-0.245678
+LOC106608954	up	4.50146	1.56869	eukaryotic initiation factor 4A-I	False	0.457536	True	1.08293
+LOC106607876	down	-4.50017	-1.0092	adhesion G protein-coupled receptor F4	True	-1.02398	True	-0.915593
+LOC123723662	up	4.49358	1.03998	glyceraldehyde-3-phosphate dehydrogenase	False	0.0563903	True	0.822689
+LOC106609123	up	4.43435	1.07466	L-lactate dehydrogenase B chain	True	0.662814	True	0.621887
+LOC106570315	up	4.43023	1.54286	scinderin	True	0.980826	True	0.767471
+LOC106573786	down	-4.42755	-1.11724	nuclear factor 7, brain	True	-0.848875	True	-1.0787
+LOC106590291	down	-4.41106	-1.32774	zinc finger CCHC domain-containing protein 2	False	-0.575104	True	-0.702803
+LOC106606431	up	4.36163	1.49947	metalloproteinase inhibitor 2	True	1.62328	True	1.48401
+LOC106590177	up	4.31834	1.27603	nuclear receptor-binding protein 2	False	0.665296	True	0.882929
+LOC106595778	down	-4.31648	-1.34631	CD276 antigen	False	-0.789486	True	-1.69357
+dcam	up	4.3044	1.1123	S-adenosylmethionine decarboxylase proenzyme	False	0.246331	True	1.04651
+LOC106567845	down	-4.29623	-1.39347	arf-GAP with Rho-GAP domain, ANK repeat and PH domain-containing protein 1	False	-0.261689	True	-1.2721
+ckba	up	4.2702	2.83175	creatine kinase, brain a	True	2.2035	False	1.33126
+LOC106566972	up	4.25368	1.19968	keratin, type I cytoskeletal 18	True	1.17567	True	0.903306
+LOC106569427	up	4.25284	1.25724	protein arginine N-methyltransferase 5	False	0.359306	True	1.06094
+LOC123731532	down	-4.24662	-1.2583	HERV-H LTR-associating protein 2	True	-1.13061	True	-1.4449
+LOC106584347	down	-4.23773	-1.1485	leucine-rich repeat-containing protein 24	True	-1.04721	True	-1.04881
+ankk1	down	-4.23583	-1.38279	ankyrin repeat and kinase domain containing 1	True	-1.24964	True	-1.31647
+LOC123740017	down	-4.23483	-1.07561	uncharacterized LOC123740017	True	-1.30924	True	-1.22426
+LOC106568020	up	4.23269	1.24278	phosphoglycerate kinase	True	0.998388	True	1.33028
+LOC106596196	up	4.22336	2.04982	macrophage mannose receptor 1	True	4.23645	True	5.2217
+LOC106604807	down	-4.19916	-1.35851	cytochrome P450 1B1	True	-1.16059	True	-0.981445
+LOC106604029	down	-4.19816	-1.44893	integrin beta-like protein E	True	-1.1042	False	-0.673858
+timp2	up	4.19247	1.43767	Metalloproteinase inhibitor 2	True	2.22488	True	1.70407
+LOC106569515	down	-4.16623	-1.3355	GRAM domain-containing protein 2A	True	-1.47405	True	-1.32038
+LOC106582198	down	-4.1608	-1.08097	guanylate-binding protein 2-like	False	-0.448369	True	-0.798563
+LOC106578955	up	4.15064	1.00747	phosphatidylcholine:ceramide cholinephosphotransferase 1	True	1.49285	True	1.00673
+LOC106606415	up	4.11587	1.72678	glycogen synthase 1 (muscle)	False	0.293573	True	1.29277
+LOC106594400	down	-4.11184	-1.22353	ferric reductase 1	True	-1.52538	True	-0.894812
+LOC106612827	up	4.1006	1.07137	T-complex protein 1 subunit zeta	False	0.595436	True	0.821793
+sept5a	up	4.09861	1.48107	septin 5a	True	1.53047	False	0.463929
+LOC106588483	up	4.09677	8.31749	uncharacterized LOC106588483	True	4.7619	True	6.44524
+tgm2	up	4.08955	1.99661	transglutaminase 2, C polypeptide	True	1.86236	True	1.59412
+LOC106606746	down	-4.0395	-1.41011	interferon-induced protein 44	False	-0.701344	True	-0.935244
+LOC106564722	up	4.0234	4.96622	uncharacterized LOC106564722	True	3.40655	True	2.94495
+LOC106564935	down	-4.02181	-1.37712	uncharacterized LOC106564935	True	-1.21575	True	-1.2538
+LOC106589265	up	4.00927	1.93291	disintegrin and metalloproteinase domain-containing protein 8	True	1.4248	True	1.51185
+ly6d	down	-3.98253	-1.27618	lymphocyte antigen 6 family member D	False	-0.729855	True	-0.798174
+LOC106602208	down	-3.98089	-1.12363	uncharacterized LOC106602208	True	-1.39584	True	-1.49149
+LOC106581219	up	3.98002	3.57601	collagenase 3	True	5.88549	True	5.54897
+LOC106613110	up	3.93052	1.86715	collagenase 3	True	3.93445	False	2.8088
+LOC106592611	down	-3.89983	-1.40741	GTPase IMAP family member 7	True	-0.680698	True	-0.666898
+LOC106583351	up	3.88749	1.5199	triosephosphate isomerase B	True	1.108	True	1.69642
+LOC106566665	down	-3.87487	-1.43553	intermediate filament protein ON3	True	-1.35018	True	-1.38601
+dtx3la	down	-3.86334	-1.32835	deltex E3 ubiquitin ligase 3L a	False	-0.73019	True	-1.0331
+nrg4	down	-3.84368	-1.65431	neuregulin 4	False	-0.422397	True	-1.05639
+LOC106599432	down	-3.8434	-1.07891	uncharacterized LOC106599432	True	-0.906419	True	-1.07921
+kcrt	up	3.8221	1.60233	Creatine kinase, testis isozyme	True	2.03134	True	2.05028
+LOC123731456	down	-3.7777	-1.35821	uncharacterized LOC123731456	True	-1.9362	False	-0.153314
+LOC106607078	down	-3.77408	-1.18353	ral guanine nucleotide dissociation stimulator-like 1	True	-0.956324	True	-1.53835
+LOC106610795	up	3.75378	1.14601	glutaminyl-peptide cyclotransferase	True	1.33556	True	1.03065
+asns	up	3.74069	1.16139	asparagine synthetase	False	0.707919	True	1.45001
+LOC106560392	down	-3.74058	-1.10912	uncharacterized LOC106560392	True	-1.52088	False	-0.381737
+LOC106562250	down	-3.64654	-1.37069	ammonium transporter Rh type C	True	-1.46339	True	-1.51715
+LOC106563802	up	3.64187	1.09924	leukemia inhibitory factor receptor	False	0.836667	True	0.888241
+1433b	up	3.6243	1.32994	14-3-3 protein beta/alpha	False	0.384599	True	0.819403
+LOC123729551	down	-3.57454	-1.46399	uncharacterized LOC123729551	False	-0.813512	True	-1.91398
+pkdcca	down	-3.56658	-1.27829	protein kinase domain containing, cytoplasmic a	True	-0.884788	False	-0.429248
+LOC106611028	down	-3.54122	-1.00288	endothelial PAS domain-containing protein 1	True	-0.905487	True	-1.11104
+LOC106583323	down	-3.52391	-1.01668	protein FAM219A	False	-0.482597	True	-0.608592
+LOC106606280	down	-3.48528	-1.22014	NLR family CARD domain-containing protein 3	False	-0.795644	True	-1.2947
+srk2	down	-3.4837	-1.10211	Tyrosine-protein kinase SRK2	True	-1.08047	True	-1.04783
+chsy1	up	3.481	1.27069	chondroitin sulfate synthase 1	True	1.13984	True	1.00716
+LOC106567335	up	3.46273	1.34176	zinc finger protein 395	True	1.26886	False	0.571623
+LOC106575038	up	3.43834	2.09309	C5a anaphylatoxin chemotactic receptor 1	False	-0.0072175	True	0.923948
+LOC100136446	up	3.42768	1.40965	C type lectin receptor A	True	1.9059	True	1.53901
+LOC123735234	down	-3.4152	-1.15882	stonustoxin subunit beta-like	False	-0.349399	True	-3.36274
+gng12a	up	3.40633	1.13605	guanine nucleotide binding protein (G protein), gamma 12a	True	0.861846	True	0.6393
+LOC106580774	down	-3.38367	-1.25707	tubulin-specific chaperone cofactor E-like protein	False	-0.998915	True	-1.46158
+LOC106582893	down	-3.38343	-1.08586	ubiquitin carboxyl-terminal hydrolase CYLD	True	-1.52388	True	-0.82323
+LOC106609935	up	3.33872	2.316	annexin A2-A	False	0.33813	True	1.33798
+LOC106596943	down	-3.33849	-1.54585	uncharacterized LOC106596943	False	-0.284401	True	-0.984761
+LOC106600442	down	-3.33704	-1.28936	uncharacterized LOC106600442	False	-1.01097	True	-1.71322
+LOC106563569	up	3.33252	1.32273	CD276 antigen homolog	True	0.978421	True	1.58655
+LOC106564393	down	-3.33198	-1.49719	uncharacterized LOC106564393	True	-1.06445	True	-1.23782
+LOC106575617	down	-3.32019	-1.36214	uncharacterized LOC106575617	True	-1.30302	True	-1.04956
+LOC106604032	down	-3.24314	-1.00394	uncharacterized LOC106604032	True	-0.779716	True	-1.27282
+LOC123731450	down	-3.21489	-1.26254	transmembrane protease serine 9	False	-0.470162	True	-0.843947
+glipr2	up	3.19509	1.04937	GLI pathogenesis-related 2	True	1.0551	False	0.446584
+LOC106582581	up	3.17637	1.40546	collagen alpha-2(VI) chain	True	3.18417	True	3.20471
+LOC106595248	down	-3.1644	-1.13632	ZP domain-containing protein	True	-1.18037	True	-1.17149
+LOC106587514	down	-3.15934	-1.24541	synaptotagmin-7	True	-1.84363	False	-1.2884
+LOC106589534	down	-3.1512	-1.03637	ral guanine nucleotide dissociation stimulator-like 1	False	-0.665873	True	-0.770552
+LOC106608331	down	-3.14714	-1.00512	sodium/calcium exchanger 1	False	-0.884106	True	-0.989758
+LOC145867129	down	-3.13709	-1.05349	uncharacterized LOC145867129	False	-0.885451	True	-1.39385
+LOC106594497	down	-3.10986	-1.38864	HERV-H LTR-associating protein 2	True	-0.958503	True	-1.24139
+LOC106570099	up	3.09787	1.36611	ictacalcin	False	1.25244	True	2.16828
+LOC106596609	down	-3.08162	-1.17115	uncharacterized LOC106596609	True	-1.47265	True	-1.24306
+LOC106563151	up	3.06385	1.02979	interleukin-6 receptor subunit beta	True	1.30622	True	1.22018
+LOC106613631	up	3.0426	1.25216	ras-related protein Rab-3A	True	1.36871	True	1.18004
+LOC106564853	up	3.01361	1.6878	eosinophil peroxidase	False	0.165133	True	2.04723
+LOC106596213	up	3.00393	1.68324	macrophage mannose receptor 1	True	3.61854	True	2.68068
+c7b	up	2.99805	1.35508	complement component 7b	True	2.23242	True	2.85398
+LOC145878625	down	-2.99587	-1.31326	uncharacterized LOC145878625	True	-0.929098	True	-2.21944
