@@ -392,6 +392,10 @@ pushed **before** any phase-2 result was computed; the commit that adds them is 
   file 1) but do not name them, so their exclusions cannot be reproduced. The read-QC and
   tissue-identity flags of phase 1 apply.
 - **Known confounder.** Susceptible fish were lighter (409 g against 543 g; paper, Results).
+- **Exploratory addition (2026-11-15, after its results were seen).** The Hallmark profile of
+  susceptible vs resistant fish is correlated with all 24 phase-1 contrasts
+  (`results/synthesis/exploratory_PRJNA552604_hallmark_concordance.tsv`). This is outside the
+  role fixed above and is reported as exploratory.
 - **Role.** Used in D-023 and D-026 only. It is not added to the D-011 theme pairs, the
   aliasing check, the merged PCA or the background of cross-study pairs, so that the phase-1
   synthesis numbers stay as reported. All of its fish are infected, so it has no

@@ -104,3 +104,21 @@ needed.
   and to use the standard NCBI FTP reference route. This is a network-policy setting, not a
   compute cost.
 - **Paywalled publications**, for datasets whose papers are not open access (C08 = 0 or 1).
+
+## 8. Phase 2 (measured, 4 vCPU)
+
+| Step | Wall time | Notes |
+|---|---|---|
+| Record verification (`sgr.records`) | about 2 min | 33 claims, 132 labels, 38 BioProjects; network-bound |
+| PRJNA552604 through the pipeline | about 25 min | 23 runs at 6 M spots |
+| Ohnologue map | about 7 min | DIAMOND self 251 s, against pike 145 s; MCScanX 4 s |
+| Ohnologue separability | about 6 min | 2 × 3 designs of simulated reads (12.3 M reads), Salmon on 2 threads |
+| Ohnologue responses | about 1 min | 10,000 permutations per test |
+| Genotype discovery panel | median 265 s per run | 36 runs at 300 Mb, two jobs of two threads |
+| Genotype counting | median 173 s per run | 223 runs at 150 Mb; four jobs of one thread from 2026-11-22 |
+| Lesion signature, variance ladder, tank-unit check | under 2 min each | |
+
+Peak disk use of the genotype step is about 1 GB per running job (temporary FASTQ) plus the
+36 discovery-panel alignments (3.4 GB), which are kept so that the counting step can re-use
+them. Wherever the session's machine restarted, every step resumed from its last finished
+run.

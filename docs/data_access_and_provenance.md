@@ -46,26 +46,28 @@ route below to be used.
   keeps one record per sequence: the first defline carrying taxid 8030. Accessions of
   identical copies are therefore represented by their first member. Salmon would merge
   identical sequences in any case.
-- The RefSeq annotation release is not stated in the database. Transcript version suffixes
-  (for example `XM_014123019.3`) show that these are current RefSeq models, and the seed
-  studies' reference assembly is Ssal_v3.1 (GCF_905237065.1 / GCA_905237065.2) **[VERIFY
-  release name via NCBI once accessible]**.
+- The RefSeq annotation release is not stated in the database. Phase 2 identified it by
+  comparing the extracted records with the official transcript files on the NCBI FTP site
+  (D-027; `data/reference/refseq_release_check.json`): 96,336 of the 96,661 records are
+  identical, by accession, version and sequence, to release GCF_965601325.2-RS_2026_09 on the
+  assembly fSalSal1, against 5,901 for the Ssal_v3.1 release. The 20,387 accessions of that
+  release that are not in the extract are all exact sequence duplicates of extracted records.
 - The decoder was validated against NCBI `blastdbcmd` (tests/test_blastdb.py and D-004).
 
 ## 3. Reproducing in an unrestricted environment (standard route)
 
 If NCBI and EBI hosts are reachable, the simpler, standard sources are:
 
-1. **Reference:** download from NCBI FTP the RefSeq files for GCF_905237065.1: the RNA FASTA
-   (`GCF_905237065.1_Ssal_v3.1_rna.fna.gz`), the GTF and the genome. Build a decoy-aware
+1. **Reference:** download from NCBI FTP the RefSeq files of the release used here,
+   GCF_965601325.2 (fSalSal1): the RNA FASTA, the GTF and the genome. Build a decoy-aware
    Salmon index (transcripts plus genome decoys). Use the GTF for transcript-to-gene mapping
    instead of title parsing.
 2. **Reads:** `prefetch` + `fasterq-dump` (sra-tools), or ENA FASTQ URLs from the ENA portal
    `filereport` endpoint.
 3. **Metadata checks:** read GEO series (GSE166760, GSE179972, GSE166686, GSE293344) and the
-   ArrayExpress SDRF for E-MTAB-8855 and E-MTAB-8276. Confirm the sample labels recovered here
-   by read-count matching, and the GSE ↔ BioProject links marked [VERIFY] in
-   `config/dataset_curation.yaml`.
+   ArrayExpress SDRF for E-MTAB-8855 and E-MTAB-8276. This was done in phase 2
+   (`python -m sgr.records`; `data/metadata/record_verification/`): every label recovered
+   here by read-count matching or from SRA attributes was confirmed.
 4. **Gene annotation for enrichment:** NCBI `gene2go` or Ensembl BioMart orthologues can
    replace the DIAMOND route (D-004, `src/sgr/orthology.py`).
 
@@ -79,3 +81,20 @@ retains only recent BLAST snapshots, which is why the extraction manifests are c
 - PMC open-access articles read here carry CC BY licences (recorded per article). Only short
   evidence snippets are stored in this repository; full texts are not redistributed.
 - No raw reads, FASTQ or alignment files are committed (`.gitignore`).
+
+## Phase 2 sources (from 2026-11-13)
+
+The owner approved a cloud environment that can reach NCBI and EBI (D-020). Phase 2 used:
+
+| Source | Used for | Record of what was read |
+|---|---|---|
+| GEO series and sample records (SOFT text) | labels, sites, links of GSE179972, GSE166760, GSE293344, GSE166686 | `data/metadata/record_verification/` |
+| GEO supplementary file `GSE179972_all_counts_gill.txt.gz` | the authors' own counts (liver check) | `GSE179972_author_counts_panels.tsv` |
+| ArrayExpress SDRF and IDF (BioStudies file server) | labels and design of E-MTAB-8855, E-MTAB-8276 | `label_checks.tsv`, `record_claims.tsv` |
+| NCBI E-utilities (BioProject, PubMed) | titles, publication links, citations | `bioprojects.tsv`, `docs/references_verification.tsv` |
+| University of Aberdeen repository (hdl:2164/23801) | Lorgen-Ritchie et al. 2024 (CC BY version of record) | `record_claims.tsv` |
+| Dryad API | link of PRJNA816922 to Monette & Velotta 2022 | `record_claims.tsv` |
+| NCBI FTP: GCF_965601325.2, GCF_905237065.1, GCF_011004845.1 | release check, Ss4R map, pike outgroup, mitochondrial genome NC_001960.1 | `data/reference/ncbi_files.tsv` (MD5) |
+| PMC open access (AWS) | Culbert et al. 2025, Robledo et al. 2020 Additional file 3 | `record_claims.tsv`, `data/curated/sample_maps/` |
+
+Full records are cached under `work/records/` and are not committed.

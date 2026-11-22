@@ -1,7 +1,8 @@
 # Atlantic salmon gill RNA-seq: cross-region feasibility study
 
-> AI-assisted project (Claude Code), see `DECISIONS.md` D-007. Items that still need a human
-> check are marked **[VERIFY]**. Nothing here has been peer reviewed.
+> AI-assisted project (Claude Code), see `DECISIONS.md` D-007. The records were verified against
+> GEO, ArrayExpress and PubMed in phase 2; open items are listed in `HANDOFF.md` §3. Nothing here
+> has been peer reviewed.
 
 **Question.** Can public *Salmo salar* gill RNA-seq data from different aquaculture regions be
 compared? If so, how? This repository holds everything needed to repeat the answer:
@@ -20,6 +21,7 @@ decisions for the repository owner are in `HANDOFF.md`.
 | You want to… | Read |
 |---|---|
 | Get a summary of what was done, found and left open | `COMPLETION_REPORT.md` |
+| Read the main results | `docs/feasibility_report.md` (phase 1), `docs/phase2_report.md` (phase 2) |
 | Know what data exist and which are usable | `docs/screening_report.md`, `data/curated/dataset_catalogue.tsv` |
 | See the background literature | `docs/literature_review.md` (references checked in `docs/references_verification.tsv`) |
 | Understand the methods and their limits | `docs/methods_and_limitations.md` |
@@ -145,6 +147,54 @@ figures 5-10:
 
 ```bash
 PY=/path/to/envs/sgr-py/bin/python workflow/collect_results.sh
+```
+
+### 7. Phase 2 (`docs/phase2_report.md`)
+
+A fifth environment holds the genotyping and synteny tools:
+
+```bash
+micromamba create -y -n sgr-geno -f envs/lock/sgr-geno.linux-64.explicit.txt
+```
+
+Phase 2 needs NCBI and EBI hosts (`docs/data_access_and_provenance.md`, "Phase 2 sources").
+Record verification, the authors' matrix and the reference release check (minutes):
+
+```bash
+PYTHONPATH=src python -m sgr.records --claims config/record_claims.yaml --projects data/curated/inventory/gill_candidate_projects.tsv --sheet-dir data/curated/sample_sheets --cache-dir work/records/cache --out-dir data/metadata/record_verification
+```
+
+```bash
+PYTHONPATH=src python -m sgr.external_checks authors-matrix --feature-table work/reference/ncbi/fSalSal1_feature_table.txt.gz --tx2gene work/reference/Salmo_salar_refseq_rna.tx2gene.tsv --markers config/tissue_markers.yaml --cache-dir work/records/cache --out data/metadata/record_verification/GSE179972_author_counts_panels.tsv
+```
+
+The ninth dataset runs through step 5 (`workflow/run_staged.sh ... PRJNA552604`). Then the
+ohnologues (about 15 min) and the genotypes (hours; 259 runs):
+
+```bash
+BIO=/path/to/envs/sgr-bio/bin GENO=/path/to/envs/sgr-geno/bin PY=/path/to/envs/sgr-py/bin/python workflow/run_ohnologues.sh
+```
+
+```bash
+BIO=/path/to/envs/sgr-bio/bin GENO=/path/to/envs/sgr-geno/bin PY=/path/to/envs/sgr-py/bin/python JOBS=4 THREADS=1 workflow/run_genotypes.sh
+```
+
+The lesion signature, variance components, tank-unit check and figures 11-14 (minutes):
+
+```bash
+PYTHONPATH=src python -m sgr.lesion_signature --tx2gene work/reference/Salmo_salar_refseq_rna.tx2gene.tsv --rscript /path/to/envs/sgr-r/bin/Rscript
+```
+
+```bash
+PYTHONPATH=src python -m sgr.variance_ladder
+```
+
+```bash
+PYTHONPATH=src python -m sgr.tank_unit --rscript /path/to/envs/sgr-r/bin/Rscript
+```
+
+```bash
+PYTHONPATH=src python -m sgr.phase2_figures
 ```
 
 ## Ground rules this project follows

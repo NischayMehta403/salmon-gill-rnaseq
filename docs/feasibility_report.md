@@ -1,7 +1,14 @@
 # Comparative feasibility analysis of public Atlantic salmon gill RNA-seq datasets across aquaculture regions
 
-*Draft for internal review, 2026-10-28. AI-assisted (Claude Code; DECISIONS.md D-007). Not peer
-reviewed, not submitted. Every number below comes from a committed table under `results/`.*
+*Draft for internal review, 2026-10-28; records updated 2026-11-15. AI-assisted (Claude Code;
+DECISIONS.md D-007). Not peer reviewed, not submitted. Every number below comes from a committed
+table under `results/`.*
+
+> **Phase-2 update.** The repository records behind this report were checked against GEO,
+> ArrayExpress, PubMed and the papers on 2026-11-13 (D-027). Every sample label used here was
+> confirmed, so no phase-1 number changes. Statements that relied on unverified sources are
+> updated below. The follow-up analyses (genetic provenance, duplicated genes, a lesion
+> signature, variance components and power) are reported in `docs/phase2_report.md`.
 
 ## Abstract
 
@@ -126,7 +133,7 @@ Geographic evidence is sparse (Figure 3):
 - **21** carry no usable geographic evidence.
 
 Seven regions can be named with some evidence: Norway, Scotland, Ireland, Canada, Australia
-(Tasmanian stock), the USA and Chile (second-hand only).
+(Tasmanian stock), the USA and Chile.
 
 ### 3.2 Screening
 
@@ -225,8 +232,9 @@ reports, with top genes, top pathways and curator notes, are in `results/reports
   are lower.
 - **Acute stressor.** 2,630 DEGs in fresh water and 2,117 in seawater. In fresh water the
   TNF-α/NF-κB, IL-6/JAK/STAT3 and p53 pathways are up.
-- **Replication.** None: the publication link is unconfirmed ([VERIFY]) and no published
-  counts were compared.
+- **Replication.** None. The publication (Monette & Velotta 2022) was identified in phase 2,
+  but its full text could not be reached, so no published counts were compared. Its abstract
+  confirms that the seawater exposure was a 24 h tolerance test.
 
 **Norway: seawater challenge after a short-day-then-continuous-light regime (E-MTAB-8276;
 35 runs).**
@@ -274,15 +282,15 @@ per group).**
   fish gives only 13. Group explains 95% of the variance of PC1. In damaged tissue, MYC and
   E2F targets, G2M checkpoint, epithelial–mesenchymal transition and coagulation pathways
   are up: a proliferation and tissue-remodelling signal.
-- **Published markers.** The study summary (seen only through search summaries of the GEO
-  record [VERIFY]) names mmp9, ccl19 and il8 as up in damaged tissue. Here, mmp9 (log2FC 3.2)
+- **Published markers.** The GEO series summary (Vidal et al. 2025) names mmp9, ccl19 and il8
+  as key genes of damaged tissue. Here, mmp9 (log2FC 3.2)
   and ccl19a.1 (log2FC 2.4) are up, both padj < 1e-10. The il8 genes are below 13 TPM and are
   removed by the count pre-filter, so they are not tested.
 - **Power.** With three fish per group and about 4–5 M non-rRNA reads per run, absent effects
   are not evidence of no effect.
 
-**Scotland [VERIFY]: freshwater RAS or open-loch rearing, then poly I:C two weeks after
-seawater transfer (PRJNA852873; 24 fish).**
+**Scotland: freshwater RAS or open-loch rearing, then poly I:C two weeks after seawater
+transfer (PRJNA852873; 24 fish; region confirmed in phase 2, D-027).**
 - **Poly I:C dominates.** Stimulation explains 85% of the variance of PC1. It gives 3,476 DEGs
   in RAS-reared and 3,988 in loch-reared fish. Interferon-α/γ, TNF-α/NF-κB, IL-6/JAK/STAT3
   and inflammatory-response pathways are up in both.
@@ -306,8 +314,10 @@ exploratory, D-019; 16 fish).**
   interferon responses are lower.
 - **Peptides.** Urocortin-3 and CRF-a, compared with vehicle within the same fish (16 pairs),
   change no gene at padj < 0.05.
-- **Context.** No publication was found. How long the seawater fish had been in seawater is
-  not recorded, and every sample was incubated ex vivo before RNA extraction.
+- **Context.** The study is published (Culbert et al. 2025, identified in phase 2). Every
+  sample is a gill filament explant cultured for 24 h in the same medium before RNA
+  extraction, so the seawater contrast compares explants of seawater- and freshwater-acclimated
+  fish, not gills taken straight from the fish.
 
 **Known seawater biology is recovered in the USA and Norway, but not in the Canadian
 explants** (`results/synthesis/theme_marker_genes.tsv`).
@@ -510,8 +520,8 @@ need:
 
 See `docs/methods_and_limitations.md` §10. The main ones:
 - **Region is aliased with study** in every dataset.
-- **Geographic evidence is weak**, especially for PRJNA852873 ("Scotland" from team notes
-  only) and Chile (second-hand summary).
+- **Geographic evidence is weak for most public data** (21 of 38 projects have none). For
+  the reprocessed datasets it was confirmed in phase 2 (D-027).
 - **Theme pairs are only partly matched** by stage, timing, tissue sample and protocol.
 - **Reads were capped at 6 M spots.**
 - **The reference has no genome decoys.**
@@ -520,9 +530,9 @@ See `docs/methods_and_limitations.md` §10. The main ones:
 - **Several analyses were added after results were seen** (D-013 and D-015 to D-018, the
   marker genes and the theme-pair variants), and so was the Canadian dataset (D-019). They
   are labelled as such and are not confirmatory.
-- **Records were not verified from this environment.** GEO, ENA and ArrayExpress pages, and
-  the full texts of Lorgen-Ritchie et al. 2024 and the GSE293344 study, could not be opened
-  ([VERIFY] items in `HANDOFF.md`).
+- **Records were verified only in phase 2.** The phase-1 analyses were run from SRA
+  attributes and published tables. The GEO, ArrayExpress and PubMed records checked on
+  2026-11-13 confirmed every label (D-027).
 - **The analysis is AI-curated** and has not been double-checked by a person.
 
 ## 6. Conclusions
@@ -551,8 +561,8 @@ See `docs/methods_and_limitations.md` §10. The main ones:
 - **Code and record.** Code, configuration, environment locks and the full decision record
   are in this repository (branch `claude/ecstatic-keller-90rc1m`).
 - **AI use.** The analysis, curation and writing were done by an AI assistant (Claude Code)
-  working autonomously. Every curated judgement is recorded with its evidence. Items that
-  still need a human check are marked [VERIFY].
+  working autonomously. Every curated judgement is recorded with its evidence. The few items
+  that still need a human check are listed in `HANDOFF.md` §3.
 - **Data quality.** The GSE179972 tissue-identity finding has not been communicated to the
   authors or to GEO. That is the repository owner's decision (`HANDOFF.md` §4).
 
@@ -570,6 +580,6 @@ cited here:
 - Love et al. 2014 (DESeq2);
 - Patro et al. 2017 (Salmon);
 - Korotkevich et al. (fgsea) †;
-- Lorgen-Ritchie et al. 2024 †.
+- Lorgen-Ritchie et al. 2024 (verified in phase 2 against the University of Aberdeen copy).
 
 † = not verified against a primary record from this environment.

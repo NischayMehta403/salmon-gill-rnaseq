@@ -232,11 +232,12 @@ Design notes:
      limited to whether similar biological contrasts give similar pathway directions.
 2. **Geographic evidence is weak for most public data.**
    - 21 of the 38 gill projects have none.
-   - Among the reprocessed datasets, PRJNA852873's "Scotland" comes from team notes only.
-   - Chile (GSE293344) rests on a second-hand view of the GEO record.
+   - For the reprocessed datasets, region was confirmed against the papers and the GEO
+     records in phase 2 (D-027).
 3. **Biological contrasts are only partly matched.** The two seawater contrasts differ:
    - E-MTAB-8276 is a 24 h challenge.
-   - The duration in PRJNA816922 is not recorded.
+   - PRJNA816922 is also a 24 h test (abstract of Monette & Velotta 2022), but the fish,
+     stage and protocol differ.
 
    The AGD pair compares a whole-arch time course with lesion biopsies. The gill disease pair
    compares a PGD score with damaged vs non-damaged tissue.
@@ -278,7 +279,8 @@ Design notes:
 9. **Metadata verification.**
    - GEO, ENA and ArrayExpress pages were not accessible. Labels come from SRA attributes and
      published tables.
-   - Items marked [VERIFY] need a human check.
+   - Labels were checked against GEO and ArrayExpress in phase 2: 132 of 132 identical
+     (D-027). The remaining open items are in `HANDOFF.md` §3.
    - Curation and scoring were done by an AI assistant and have not been double-scored.
 10. **Snapshot dependence.** The SRA metadata and BLAST snapshots are pinned. Newer
     submissions and newer annotation releases are not included.
@@ -296,11 +298,39 @@ Design notes:
     exploratory (D-019). Only the three theme pairs and the four D-012 analyses were fixed in
     advance.
 
+## 10a. Phase-2 methods (D-020 to D-027)
+
+Each analysis was specified in `DECISIONS.md` before it was run; results are in
+`docs/phase2_report.md`.
+
+| Analysis | Code | Inputs | Key settings |
+|---|---|---|---|
+| Record verification | `src/sgr/records.py`, `config/record_claims.yaml` | GEO, ArrayExpress, BioProject, PubMed, Dryad, PMC, Aberdeen repository | a claim is confirmed only if its regular expression matches the named record; labels compared sample by sample |
+| Authors' matrix and reference release | `src/sgr/external_checks.py` | GEO supplementary counts of GSE179972; RefSeq RNA files of two releases | liver and gill panels of D-013; accession, version and MD5 |
+| Ninth dataset | `config/analyses/PRJNA552604.yaml` | Robledo et al. 2020 Additional file 3 | design `~ condition`; not part of the phase-1 synthesis |
+| Genotypes | `workflow/run_genotypes.sh`, `src/sgr/genotype.py` | 259 runs, AWS SRA mirror | bwa-mem2 to one transcript per gene plus NC_001960.1; MAPQ ≥ 30; 300 Mb per panel run, 150 Mb otherwise; depth ≥ 8; KING-robust kinship |
+| Ss4R ohnologues | `workflow/run_ohnologues.sh`, `src/sgr/ohnologues.py` | RefSeq proteins and feature tables of fSalSal1 and pike fEsoLuc1 | DIAMOND `--sensitive`, E ≤ 1e-10; MCScanX defaults; separability ≤ 5% cross-assignment in three simulated designs; 10,000 label-swap permutations |
+| Lesion signature | `src/sgr/lesion_signature.py`, `config/lesion_signature.yaml`, `workflow/scripts/fgsea_signature.R` | phase-1 DESeq2 tables | adjusted p < 0.05 and \|apeglm log2FC\| ≥ 1, at most 500 genes per set; BH over all sets and contrasts |
+| Variance ladder and power | `src/sgr/variance_ladder.py`, `config/variance_ladder.yaml` | phase-1 gene counts | method-of-moments components; limma-type moderation (Smyth 2004); power of a site-mean t-test, checked by simulation |
+| Tank as unit | `src/sgr/tank_unit.py`, `workflow/scripts/deseq2_counts.R` | PRJNA852873 counts | counts summed over the two fish of each tank and group |
+
+**Phase-2 limitations** (in addition to §10):
+13. **Few units for variance components.** Three farms and six tanks. Single-gene components
+    are noisy, so only genome-wide summaries are interpreted.
+14. **Ohnologue inference.** Bulk RNA cannot separate regulatory from cell-type divergence.
+    The most similar pairs are the least separable (74% at ≥ 99.5% protein identity).
+15. **Lesion signature.** It passes the replication criterion in most negative controls, so
+    it is not lesion-specific.
+16. **RNA-seq genotypes.** Allele-specific expression, RNA editing and paralogue errors
+    affect calls; the reference is European, so reference bias is expected.
+
 ## 11. Software references
 
 Titles and citations below are taken from the PMC records matched by DOI
-(`docs/references_verification.tsv`). ✓ means the DOI matches the PMC record; † means the
-reference could not be checked from this environment, so only its DOI is given.
+(`docs/references_verification.tsv`). ✓ means the DOI matches the PMC record or, in phase 2,
+a PubMed record; † means the reference could not be checked, so only its DOI is given.
+Phase-2 software (bwa-mem2, SAMtools/BCFtools, MCScanX, KING-robust kinship) is cited in
+`docs/phase2_report.md`.
 
 - ✓ Camacho et al. 2009. BLAST+: architecture and applications. *BMC Bioinformatics*
   10:421. doi:10.1186/1471-2105-10-421 (PMC2803857).

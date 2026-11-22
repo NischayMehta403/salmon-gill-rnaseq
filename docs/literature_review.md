@@ -70,17 +70,18 @@ AGD is caused by *Neoparamoeba* (*Paramoeba*) *perurans*. It was first described
   pairs). Integration with histopathology revealed shared inflammation and tissue-repair
   programmes. Site, however, is confounded with freshwater hatchery, sampling date
   (October 2017 to March 2018) and water temperature (13.4–13.9 °C vs 5.7 °C) (§5).
-- **Chile (secondary evidence): GSE293344 / PRJNA1244153.** Complex gill disease: damaged vs
-  non-damaged gill tissue vs healthy controls (n = 3 each). The farm location (open sea cages,
-  Aysén Region) comes from a summary of the GEO record, not the record itself **[VERIFY]**.
+- **Chile: GSE293344 / PRJNA1244153; Vidal et al. 2025.** Complex gill disease: damaged vs
+  non-damaged gill tissue vs healthy controls (n = 3 each), from an open sea-cage farm in the
+  Aysén Region (GEO series record, read in phase 2).
 - **Canada: Emam et al. 2022.** Gill damage after environmental insults in a field setting.
   This study used a 44K microarray, not RNA-seq, so it is outside the RNA-seq inventory.
 
 ### 3.3 Viral infection and immune stimulation
-- **Scotland (rearing history): Lorgen-Ritchie et al. 2024†, PRJNA852873.** Post-smolts
-  reared in freshwater RAS or in an open loch, injected with poly I:C (a viral mimic) or
-  control, two weeks after seawater transfer. The repository design matches the paper
-  exactly. The accession could not be confirmed in its text, which is not in PMC open access.
+- **Scotland (rearing history): Lorgen-Ritchie et al. 2024, PRJNA852873.** Post-smolts from a
+  commercial Scottish supplier, reared in freshwater RAS or in an open loch, injected with
+  poly I:C (a viral mimic) or control two weeks after seawater transfer at Machrihanish. The
+  paper states the accession (University of Aberdeen copy, read in phase 2). It also states
+  three tanks per freshwater origin, so tanks are nested in rearing origin.
 - **Australia (pilchard orthomyxovirus).** Samsing et al. 2020 profiled head kidney and liver
   of post-smolts challenged with POMV in Tasmania (PRJNA659597, not gill). A gill POMV
   time course exists as PRJNA814764. Its record names no location, and its link to the same
@@ -98,9 +99,11 @@ AGD is caused by *Neoparamoeba* (*Paramoeba*) *perurans*. It was first described
   salinity shock. The gill samples' treatment labels are not in the SRA records.
 - **USA: PRJNA816922.** Stock from the USDA National Cold Water Marine Aquaculture Center
   (BioSample record). Freshwater vs seawater crossed with an acute handling stressor.
-  Probable publication: Monette & Velotta 2022 **[VERIFY]**.
-- **Canada: PRJNA1116796.** LaHave River stock, freshwater vs seawater crossed with
-  stress-axis peptides (urocortin-3, CRF-a).
+  Publication: Monette & Velotta 2022 (J Exp Biol), linked through the BioProject title and
+  the Dryad record; the seawater exposure was a 24 h tolerance test.
+- **Canada: PRJNA1116796; Culbert et al. 2025.** LaHave River stock. Gill filaments of
+  freshwater- and seawater-acclimated fish, cultured for 24 h with stress-axis peptides
+  (urocortin-3, CRF-a) or vehicle.
 
 ### 3.5 Other environmental and husbandry contrasts
 Heatwave and hypoxia × infection (PRJNA1234164, Norway); LPS × chronic or acute stress in fry
@@ -151,7 +154,7 @@ per se.
 
 Most of the original analyses used ICSASG_v2 (GCF_000233375.1; Lien et al. 2016): Król,
 Talbot, Botwright and Robledo. Lorgen-Ritchie et al. used Ssal_v3.1 (GCA_905237065.2, per
-the team's notes). Gene models and identifiers differ between assemblies and annotation
+the paper's methods). Gene models and identifiers differ between assemblies and annotation
 releases (O'Leary et al. 2016), so published gene lists cannot be merged directly. This
 project therefore re-quantifies the raw reads of every analysed dataset against a single
 reference: the current RefSeq *S. salar* transcriptome, quantified with Salmon (Patro et al.

@@ -89,11 +89,12 @@ raw data. Scores are shown in Figure 2 (`results/figures/fig2_screening_scores.p
 | Chile | 1 | 0 | 1 | 0 | 0 |
 | Unknown | 20 | 0 | 0 | 0 | 20 |
 
-**Two attributions need a human check.**
-- **PRJNA852873 is listed as "Scotland" from the team's notes only** (confidence *none*).
-  Nothing in the SRA record or in the full text available here confirms it **[VERIFY]**.
-- **GSE293344 is listed as "Chile" (Aysén Region)** from a secondary rendering of the GEO
-  record, because GEO could not be opened here, so its confidence is *medium* **[VERIFY]**.
+**Two attributions were confirmed in phase 2** (D-027; the table above shows the phase-1
+scores, the catalogue the current ones).
+- **PRJNA852873 is Scottish.** Lorgen-Ritchie et al. 2024 state a commercial Scottish supplier
+  and the Machrihanish laboratory, and give the accession. C02 rose from 0 to 3.
+- **GSE293344 is Chilean (Aysén Region).** The GEO series record states the farm and region.
+  C02 rose from 2 to 3.
 
 ### 3.3 Eligible datasets (classes C1 and C2)
 
@@ -162,7 +163,7 @@ similar biological questions in different regions:
 | Amoebic gill disease | Ireland: GSE179972 (challenge time course, 30) | Australia: GSE166760 (lesion vs distal vs naive, 11) |
 | Multifactorial / complex gill disease | Scotland: E-MTAB-8855 (3 farms × PGD score, 44) | Chile: GSE293344 (damaged vs non-damaged vs healthy, 9) |
 | Seawater exposure of smolts | USA: PRJNA816922 (FW/SW × stress, 35) | Norway: E-MTAB-8276 SP->LL arm (FW vs 24 h SW, 35; D-010) |
-| Rearing environment | Scotland [VERIFY]: PRJNA852873 (RAS vs loch × poly I:C, 24) | – |
+| Rearing environment | Scotland: PRJNA852873 (RAS vs loch × poly I:C, 24) | – |
 
 **Added later (exploratory; D-019).** PRJNA1116796 (Canada; FW/SW juveniles, gill samples
 treated ex vivo with vehicle or peptides; 48 runs) was reprocessed after the seven-dataset
@@ -195,11 +196,12 @@ analysed.
   only in non-tissue fields were excluded on purpose.
 - **Single curator.** The judged criteria were scored by one curator, an AI assistant, from
   records and open full texts. They have not been double-scored by a person. Every judgment is
-  recorded with its evidence in `config/dataset_curation.yaml`, and the open points are marked
-  [VERIFY].
-- **Pages not opened.** GEO, ENA and ArrayExpress pages could not be opened. Publications
-  were found through PMC open access, so a paywalled paper that cites a dataset may have been
-  missed (C08 = 0 does not mean no paper exists).
+  recorded with its evidence in `config/dataset_curation.yaml`; the open points are listed in
+  `HANDOFF.md` §3.
+- **Pages opened late.** GEO, ENA and ArrayExpress pages could be opened only in phase 2. They
+  confirmed the records of the reprocessed datasets (D-027). For the others, publications were
+  found through PMC open access and PubMed links, so a paper that cites a dataset without a
+  database link may have been missed (C08 = 0 does not mean no paper exists).
 - **Region is not geography.** Even C02 = 3 records where the fish were reared or sampled. It
   says nothing about the genetic origin of the stock, which often crosses borders (for
   example, GSE166760's Tasmanian stock was imported from Canada).
