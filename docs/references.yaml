@@ -1,8 +1,9 @@
 # Reference list for the project documents. Each entry is checked by
 #   python -m sgr.citations --references docs/references.yaml --out docs/references_verification.tsv
-# "verified" means the DOI matches the PubMed Central record of that PMCID. Entries without
-# a PMCID are not verifiable in this session (no access to Crossref/doi.org) and are marked
-# as such in the documents.
+#     --pubmed-cache work/records/cache
+# "verified" means the DOI matches the PubMed Central record of that PMCID or, for entries
+# that PMC open access does not hold, a PubMed record with that DOI. Entries found in neither
+# are marked as not verified in the documents.
 
 # --- datasets' primary publications
 botwright2021: {citation: "Botwright NA, Mohamed AR, Slinger J, Lima PC, Wynne JW. Host-parasite interaction of Atlantic salmon (Salmo salar) and the ectoparasite Neoparamoeba perurans in amoebic gill disease. Front Immunol. 2021;12:672700.", doi: 10.3389/fimmu.2021.672700, pmcid: PMC8202022}
@@ -43,3 +44,29 @@ korotkevich2016fgsea: {citation: "Korotkevich G, Sukhov V, Budin N, Shpak B, Art
 liberzon2015: {citation: "Liberzon A, Birger C, Thorvaldsdóttir H, Ghandi M, Mesirov JP, Tamayo P. The Molecular Signatures Database (MSigDB) hallmark gene set collection. Cell Syst. 2015;1:417-425.", doi: 10.1016/j.cels.2015.12.004, pmcid: PMC4707969}
 buchfink2021: {citation: "Buchfink B, Reuter K, Drost HG. Sensitive protein alignments at tree-of-life scale using DIAMOND. Nat Methods. 2021;18:366-368.", doi: 10.1038/s41592-021-01101-x, pmcid: PMC8026399}
 molder2021: {citation: "Mölder F, Jablonski KP, Letcher B, et al. Sustainable data analysis with Snakemake. F1000Res. 2021;10:33.", doi: 10.12688/f1000research.29032.3, pmcid: PMC8114187, note: "version 3 (2025) is the version held in PMC"}
+
+# --- phase 2: dataset publications identified through the repository records (D-027)
+monette2022: {citation: "Monette MY, Velotta JP. Network analysis reveals that acute stress exacerbates gene regulatory responses of the gill to seawater in Atlantic salmon. J Exp Biol. 2022;225(8):jeb242424.", doi: 10.1242/jeb.242424}
+culbert2025: {citation: "Culbert BM, Mossington E, McCormick SD, Bernier NJ. Regulation and function of the gill corticotropin-releasing factor system during osmoregulatory disturbances in Atlantic salmon. J Exp Biol. 2025;228(2):jeb248168.", doi: 10.1242/jeb.248168, pmcid: PMC11832130}
+vidal2025: {citation: "Vidal M, Santillán-Araneda MJ, Rivera A, et al. Modulation of immune response and tissue repair mechanisms in the gill filaments of Atlantic salmon (Salmo salar) affected by complex gill disease (CGD) in a marine open sea-cage environment. Fish Shellfish Immunol. 2025;166:110605.", doi: 10.1016/j.fsi.2025.110605}
+
+# --- phase 2: stock origins and lineages
+kijas2018: {citation: "Kijas J, McWilliam S, Naval Sanchez M, et al. Evolution of sex determination loci in Atlantic salmon. Sci Rep. 2018;8:5664.", doi: 10.1038/s41598-018-23984-1, pmcid: PMC5884791}
+bradbury2022: {citation: "Bradbury IR, Lehnert SJ, Kess T, et al. Genomic evidence of recent European introgression into North American farmed and wild Atlantic salmon. Evol Appl. 2022;15:1436-1448.", doi: 10.1111/eva.13454, pmcid: PMC9488674}
+barria2018: {citation: "Barria A, López ME, Yoshida G, Carvalheiro R, Lhorente JP, Yáñez JM. Population genomic structure and genome-wide linkage disequilibrium in farmed Atlantic salmon (Salmo salar L.) using dense SNP genotypes. Front Genet. 2018;9:649.", doi: 10.3389/fgene.2018.00649, pmcid: PMC6302115}
+
+# --- phase 2: whole-genome duplication
+robertson2017: {citation: "Robertson FM, Gundappa MK, Grammes F, et al. Lineage-specific rediploidization is a mechanism to explain time-lags between genome duplication and evolutionary diversification. Genome Biol. 2017;18:111.", doi: 10.1186/s13059-017-1241-z, pmcid: PMC5470254}
+varadharajan2018: {citation: "Varadharajan S, Sandve SR, Gillard GB, et al. The grayling genome reveals selection on gene expression regulation after whole-genome duplication. Genome Biol Evol. 2018;10:2785-2800.", doi: 10.1093/gbe/evy201, pmcid: PMC6200313}
+gillard2021: {citation: "Gillard GB, Grønvold L, Røsæg LL, et al. Comparative regulomics supports pervasive selection on gene dosage following whole genome duplication. Genome Biol. 2021;22:103.", doi: 10.1186/s13059-021-02323-0, pmcid: PMC8042706}
+grimholt2020: {citation: "Grimholt U, Fosse JH, Sundaram AYM. Selective stimulation of duplicated Atlantic salmon MHC pathway genes by interferon-gamma. Front Immunol. 2020;11:571650.", doi: 10.3389/fimmu.2020.571650, pmcid: PMC7573153}
+dalziel2014: {citation: "Dalziel AC, Bittman J, Mandic M, Ou M, Schulte PM. Origins and functional diversification of salinity-responsive Na+,K+ ATPase α1 paralogs in salmonids. Mol Ecol. 2014;23:3483-3503.", doi: 10.1111/mec.12828}
+
+# --- phase 2: methods
+manichaikul2010: {citation: "Manichaikul A, Mychaleckyj JC, Rich SS, Daly K, Sale M, Chen WM. Robust relationship inference in genome-wide association studies. Bioinformatics. 2010;26:2867-2873.", doi: 10.1093/bioinformatics/btq559, pmcid: PMC3025716}
+wang2012mcscanx: {citation: "Wang Y, Tang H, Debarry JD, et al. MCScanX: a toolkit for detection and evolutionary analysis of gene synteny and collinearity. Nucleic Acids Res. 2012;40:e49.", doi: 10.1093/nar/gkr1293, pmcid: PMC3326336}
+danecek2021: {citation: "Danecek P, Bonfield JK, Liddle J, et al. Twelve years of SAMtools and BCFtools. Gigascience. 2021;10:giab008.", doi: 10.1093/gigascience/giab008, pmcid: PMC7931819}
+vasimuddin2019: {citation: "Vasimuddin M, Misra S, Li H, Aluru S. Efficient architecture-aware acceleration of BWA-MEM for multicore systems. IEEE International Parallel and Distributed Processing Symposium (IPDPS). 2019:314-324.", doi: 10.1109/IPDPS.2019.00041}
+lazic2010: {citation: "Lazic SE. The problem of pseudoreplication in neuroscientific studies: is it affecting your analysis? BMC Neurosci. 2010;11:5.", doi: 10.1186/1471-2202-11-5, pmcid: PMC2817684}
+smyth2004: {citation: "Smyth GK. Linear models and empirical Bayes methods for assessing differential expression in microarray experiments. Stat Appl Genet Mol Biol. 2004;3:Article3.", doi: 10.2202/1544-6115.1027}
+wu2012camera: {citation: "Wu D, Smyth GK. Camera: a competitive gene set test accounting for inter-gene correlation. Nucleic Acids Res. 2012;40:e133.", doi: 10.1093/nar/gks461, pmcid: PMC3458527}
