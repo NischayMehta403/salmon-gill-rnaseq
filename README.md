@@ -12,9 +12,11 @@ compared? If so, how? This repository holds everything needed to repeat the answ
 - within-study differential expression;
 - a cross-study comparison that does not mistake study effects for geography.
 
-**Status:** analyses complete (see `TASKS.md`). The results, discussion and conclusions are
-in `docs/feasibility_report.md`, a draft for internal review. Open verification items and
-decisions for the repository owner are in `HANDOFF.md`.
+**Status:** phase 1 and phase 2 complete (see `TASKS.md`). Phase 1 (`docs/feasibility_report.md`)
+answers the feasibility question. Phase 2 (`docs/phase2_report.md`) verifies the records,
+genotypes every run for lineage and sample identity, tests whether duplicated genes respond
+reproducibly, tests a gill-lesion signature, and sizes a regional study. Both are drafts for
+internal review. Open items and decisions for the repository owner are in `HANDOFF.md`.
 
 ## Where to start
 
@@ -177,6 +179,12 @@ BIO=/path/to/envs/sgr-bio/bin GENO=/path/to/envs/sgr-geno/bin PY=/path/to/envs/s
 
 ```bash
 BIO=/path/to/envs/sgr-bio/bin GENO=/path/to/envs/sgr-geno/bin PY=/path/to/envs/sgr-py/bin/python JOBS=4 THREADS=1 workflow/run_genotypes.sh
+```
+
+The effect of the genotype-flagged duplicates on the differential expression (about 7 min):
+
+```bash
+R=/path/to/envs/sgr-r/bin PY=/path/to/envs/sgr-py/bin/python JOBS=4 workflow/run_duplicate_check.sh
 ```
 
 The lesion signature, variance components, tank-unit check and figures 11-14 (minutes):

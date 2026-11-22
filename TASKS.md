@@ -59,7 +59,8 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` to do · `[!]` blocked (reason 
 ## 8 · Open (needs the repository owner or wider network access)
 - [x] [VERIFY] items in `HANDOFF.md` §3: resolved in phase 2 (D-027), except those listed
       there
-- [ ] Decide whether to report the GSE179972 liver runs to the authors or GEO (`HANDOFF.md` §4)
+- [ ] Decide whether to report the GSE179972 findings (liver runs, duplicated control) and the
+      PRJNA552604 pair to the authors or the repositories (`HANDOFF.md` §4)
 - [ ] Choose a licence
 - [ ] Decide whether to merge pull request #3 into the default branch
 
@@ -70,7 +71,9 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` to do · `[!]` blocked (reason 
 - [x] Ss4R ohnologue map, separability, co-response and reproducibility of copy differences (D-024)
 - [x] Lesion signature: replication, severity, negative controls (D-026)
 - [x] Variance ladder, power, pseudo-replication, tank-unit reanalysis (D-025)
-- [ ] Genetic provenance and sample identity (D-023): counting running
-- [x] Figures 11-13; figure 14 after the genotypes
+- [x] Genetic provenance and sample identity (D-023): lineage, identity, sensitivity analyses,
+      exploratory Fst; outcome in D-028
+- [x] Effect of the genotype-flagged duplicates on the differential expression (leave-one-out)
+- [x] Figures 11-14
 - [x] Unit tests for the phase-2 modules (`tests/test_phase2.py`)
-- [ ] Phase-2 report §3.3 (genotypes), completion report, handoff, pull-request description
+- [x] Phase-2 report §3.3 (genotypes), completion report, handoff, pull-request description

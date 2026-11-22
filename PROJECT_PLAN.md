@@ -67,6 +67,9 @@ goes deeper on what the same data can still show. Each analysis is specified in
 | Variance components and power | How many sites and fish would a regional study need? | D-025 |
 | Lesion signature | Does a local gill-lesion programme replicate across diseases and regions? | D-026 |
 
+All six were run; the outcomes are in D-027 (records), D-028 (genotypes) and
+`docs/phase2_report.md`.
+
 ## Out of scope / requires authorisation
 Merging to the default branch, journal submission, creating new repositories, paid compute,
 and changing the cloud environment's network settings.

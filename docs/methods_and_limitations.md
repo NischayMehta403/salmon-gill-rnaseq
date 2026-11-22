@@ -298,7 +298,7 @@ Design notes:
     exploratory (D-019). Only the three theme pairs and the four D-012 analyses were fixed in
     advance.
 
-## 10a. Phase-2 methods (D-020 to D-027)
+## 10a. Phase-2 methods (D-020 to D-028)
 
 Each analysis was specified in `DECISIONS.md` before it was run; results are in
 `docs/phase2_report.md`.
@@ -308,7 +308,8 @@ Each analysis was specified in `DECISIONS.md` before it was run; results are in
 | Record verification | `src/sgr/records.py`, `config/record_claims.yaml` | GEO, ArrayExpress, BioProject, PubMed, Dryad, PMC, Aberdeen repository | a claim is confirmed only if its regular expression matches the named record; labels compared sample by sample |
 | Authors' matrix and reference release | `src/sgr/external_checks.py` | GEO supplementary counts of GSE179972; RefSeq RNA files of two releases | liver and gill panels of D-013; accession, version and MD5 |
 | Ninth dataset | `config/analyses/PRJNA552604.yaml` | Robledo et al. 2020 Additional file 3 | design `~ condition`; not part of the phase-1 synthesis |
-| Genotypes | `workflow/run_genotypes.sh`, `src/sgr/genotype.py` | 259 runs, AWS SRA mirror | bwa-mem2 to one transcript per gene plus NC_001960.1; MAPQ ≥ 30; 300 Mb per panel run, 150 Mb otherwise; depth ≥ 8; KING-robust kinship |
+| Genotypes | `workflow/run_genotypes.sh`, `src/sgr/genotype.py` | 259 runs, AWS SRA mirror | bwa-mem2 to one transcript per gene plus NC_001960.1; MAPQ ≥ 30; 300 Mb per panel run, 150 Mb otherwise; depth ≥ 8; KING-robust kinship; post hoc: dataset-specific site sets (call rate ≥ 0.5 in the dataset), labelled duplicates as positive controls, exploratory Hudson's Fst |
+| Duplicate check | `workflow/run_duplicate_check.sh`, `src/sgr/duplicate_check.py` | phase-1 DESeq2 specifications | each fish of the affected group left out in turn; significant genes and Spearman ρ of apeglm fold changes against the primary analysis |
 | Ss4R ohnologues | `workflow/run_ohnologues.sh`, `src/sgr/ohnologues.py` | RefSeq proteins and feature tables of fSalSal1 and pike fEsoLuc1 | DIAMOND `--sensitive`, E ≤ 1e-10; MCScanX defaults; separability ≤ 5% cross-assignment in three simulated designs; 10,000 label-swap permutations |
 | Lesion signature | `src/sgr/lesion_signature.py`, `config/lesion_signature.yaml`, `workflow/scripts/fgsea_signature.R` | phase-1 DESeq2 tables | adjusted p < 0.05 and \|apeglm log2FC\| ≥ 1, at most 500 genes per set; BH over all sets and contrasts |
 | Variance ladder and power | `src/sgr/variance_ladder.py`, `config/variance_ladder.yaml` | phase-1 gene counts | method-of-moments components; limma-type moderation (Smyth 2004); power of a site-mean t-test, checked by simulation |
@@ -322,7 +323,17 @@ Each analysis was specified in `DECISIONS.md` before it was run; results are in
 15. **Lesion signature.** It passes the replication criterion in most negative controls, so
     it is not lesion-specific.
 16. **RNA-seq genotypes.** Allele-specific expression, RNA editing and paralogue errors
-    affect calls; the reference is European, so reference bias is expected.
+    affect calls; the reference is European, so reference bias is expected (homozygous
+    non-reference calls are three to four times as common in North American runs). The
+    pre-registered site filter kept 246 sites; two identity questions were answered only on
+    dataset-specific sites chosen after the primary results (D-023, deviations). There is no
+    external reference panel, and the Fst values are exploratory.
+17. **Sample identity.** The genotypes found label errors that the repository records share
+    (D-028): two GSE179972 controls are one fish, and its four liver-profile runs are from
+    4 dpi fish. Phase-1 results were kept, because leaving out a copy of the duplicate
+    changes them within the range seen when another control is left out, and the fold
+    changes do not move. The fish of E-MTAB-8276 are a
+    sibship, so its responses may be specific to one family.
 
 ## 11. Software references
 

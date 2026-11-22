@@ -1,41 +1,38 @@
 # Handoff
 
 > For whoever continues this project, whether a person or a new AI session. Last updated:
-> 2026-10-29. Read this with `TASKS.md` (what is done) and `DECISIONS.md` (why).
-> `COMPLETION_REPORT.md` summarises the whole project.
+> 2026-11-22, at the end of phase 2. Read this with `TASKS.md` (what is done) and
+> `DECISIONS.md` (why). `COMPLETION_REPORT.md` summarises the whole project.
 
 ## 1. Where things stand
 
 Everything below is done and committed. Nothing is running.
 
-- **Discovery and screening.**
-  - Discovery: 38 gill BioProjects in the SRA snapshot.
-  - Screening: rubric, catalogue, log, shortlist and figures 1–4.
-  - Literature review: 28 of 32 references verified.
-- **Reprocessing of 8 datasets.** Seven main datasets (188 runs, 184 analysed), plus
-  PRJNA1116796 from Canada (48 runs), added later as an exploratory extension (D-019).
-  - QC, tissue-identity and library-profile checks.
-  - Within-study DE and enrichment.
-  - Replication checks and nine sensitivity analyses.
-  - Outputs: `results/qc/`, `results/de/`, `results/enrichment/`, `results/reports/`.
-- **Cross-study synthesis.**
-  - Aliasing check, merged PCA, theme pairs and their robustness, seawater marker genes:
-    `results/synthesis/`.
-  - Figures 5–10.
-- **Reports.**
-  - `docs/feasibility_report.md`: full draft with results, discussion and conclusions.
-  - Screening, methods and limitations, compute and provenance reports.
-- **Tests.** 51 unit tests, a BLAST round-trip test and a synthetic end-to-end test. All pass
-  when the tool paths are set (README step 3).
-- **Headline findings.**
-  - Region is not estimable.
-  - Four GSE179972 "gill" runs are liver (D-013).
-  - PRJNA816922 is a 3'-end library (D-015).
-  - The three theme pairs give agreement (gill damage), day-dependent agreement (seawater)
-    and strong disagreement (AGD). See `docs/feasibility_report.md` §3.6.
-  - The Canadian seawater gills lack the ionocyte switch seen in the USA and Norway. Only
-    lower interferon and allograft-rejection signatures and higher mTORC1 signalling are
-    shared by all three seawater datasets.
+**Phase 1** (`docs/feasibility_report.md`, D-001 to D-019).
+- Discovery and screening: 38 gill BioProjects in the SRA snapshot, a rubric, a catalogue
+  and a shortlist.
+- Eight datasets reprocessed (236 runs), with QC, tissue and library checks, within-study
+  differential expression, enrichment, replication checks and sensitivity analyses.
+- Cross-study synthesis: region is not estimable, because region is aliased with study.
+
+**Phase 2** (`docs/phase2_report.md`, D-020 to D-028; analyses fixed in advance in commit
+`12de167`).
+- *Records.* 33 of 33 claims and 132 of 132 sample labels confirmed against GEO,
+  ArrayExpress, BioProject, PubMed and the papers (D-027). Most phase-1 [VERIFY] items are
+  closed.
+- *Ninth dataset.* PRJNA552604 (Scotland, AGD severity) processed and reported (D-022).
+- *Genotypes.* All 259 runs genotyped from the reads (D-023, outcome D-028):
+  - every dataset has a lineage; the Tasmanian fish are North American, the others
+    European; two of the three theme pairs cross the lineages;
+  - two GSE179972 controls are one fish, and its four liver-profile runs are 4 dpi fish;
+  - one Chilean fish gave a damaged and a non-damaged sample;
+  - the Norwegian fish are a sibship; one PRJNA552604 pair is unresolved;
+  - leaving out a copy of the duplicate changes the differential expression within the
+    range seen when another control is left out, and the fold changes do not move.
+- *Ss4R ohnologues* (D-024). 10,288 pairs mapped. Copy differences replicate between studies.
+- *Lesion signature* (D-026). It replicates, but also in five of seven negative controls.
+- *Variance and power* (D-025). A regional study needs four to six sites per region.
+- *Tests.* 82 automated tests pass with the tool paths set (README step 3).
 
 ## 2. If the cloud session was lost
 
@@ -56,36 +53,16 @@ After a container reset it is gone. To rebuild:
 Committed results under `results/` stay valid. A re-run should reproduce them up to
 floating-point noise, except where the reference changes.
 
-## 3. Open verification items ([VERIFY])
+## 3. Open items
 
-These need access this session did not have: NCBI and EBI web pages, or paywalled papers.
-Most important first:
+Most phase-1 [VERIFY] items were closed in phase 2 (D-027). What remains:
 
-| Item | Where it matters | How to check |
+| Item | Where it matters | How to close it |
 |---|---|---|
-| PRJNA852873 region ("Scotland" from team notes only) | rearing-environment dataset; region label in all figures | Methods of Lorgen-Ritchie et al. 2024 (Fish Shellfish Immunol 150:109653) |
-| GSE293344 ↔ PRJNA1244153 link; Aysén Region site; publication status | Chile is represented only by this dataset | GEO record GSE293344 |
-| PRJNA816922 publication (Monette & Velotta 2022?) and duration of seawater exposure | USA half of the seawater theme pair | Dryad doi:10.5061/dryad.c2fqz61b3 and the paper |
-| Sample labels recovered from SRA attributes or by read-count matching | all analysed datasets | GEO series matrices and the ArrayExpress SDRF (E-MTAB-8855, E-MTAB-8276) |
-| Is S44 the site C library that Król et al. 2020 removed? | E-MTAB-8855 sensitivity analysis (D-016) | the paper's supplementary data or the authors |
-| PRJNA816922 library protocol (3'-end by read positions; D-015) | count model of the USA dataset | the paper's methods |
-| GSE166686 ↔ PRJNA701613 (single-nucleus data) | qualitative reference only | GEO record |
-| Remaining [VERIFY] notes in `config/dataset_curation.yaml` (20 entries) | catalogue fields | as noted in each entry |
-
-To open those pages from a cloud session, the repository owner can add these hosts to the
-environment's allowed network domains (claude.ai environment settings → Network access):
-
-- `*.ncbi.nlm.nih.gov`: GEO, BioProject, PMC, PubMed;
-- `www.ebi.ac.uk`: ENA and ArrayExpress/BioStudies;
-- `aura.abdn.ac.uk`: the University of Aberdeen copy of Lorgen-Ritchie et al. 2024;
-- `www.omicsdi.org`: dataset summaries for GEO and ArrayExpress records.
-
-On 2026-10-28 an attempt to read the Lorgen-Ritchie et al. 2024 methods (via `aura.abdn.ac.uk`
-and `openpolar.no`) and the GEO record GSE293344 (via NCBI and OmicsDI) failed. None of those
-hosts resolves from this session, so the PRJNA852873 and GSE293344 items above stay [VERIFY].
-Search-engine snippets recorded earlier confirm only the PRJNA852873 study design (parr reared in
-RAS or an open loch system, then moved to a common marine environment). They do not give a
-location or the accession.
+| Library kit of PRJNA816922 (3'-end by read positions; D-015) | count model of the USA dataset | Methods of Monette & Velotta 2022; the journal host (`journals.biologists.com`) is not on the allowed list |
+| PRJNA552604, runs F468G and F558G (D-028) | one susceptible fish may be counted twice, or one library may mix two fish | ask the authors (Robledo et al. 2020) whether the two libraries share RNA |
+| Eight [VERIFY] notes on six datasets that were not reprocessed | catalogue fields only | `config/dataset_curation.yaml`, as noted in each entry |
+| Three references not verified (Foyle 2020, Korotkevich fgsea preprint, Vasimuddin 2019) | citations only | `docs/references_verification.tsv` |
 
 ## 4. Decisions that need the repository owner
 
@@ -94,18 +71,26 @@ location or the accession.
    (https://github.com/NischayMehta403/Portfolio/pull/3), from branch
    `claude/ecstatic-keller-90rc1m`. It is open and nothing has been merged into the default
    branch. Merging is your decision.
-3. **Scientific judgement.**
-   - Should PRJNA852873 stay labelled "Scotland" until verified? It is currently marked
-     [VERIFY] and kept out of any regional statement.
+3. **Data-quality findings.** Nothing has been sent to anyone. Whether to tell the authors or
+   the repository curators is your call. The evidence is written so that it can be shared as
+   it is:
+   - GSE179972 (Talbot et al. 2021): four runs labelled 7 dpi gill (SRR15110223-SRR15110226)
+     are liver-profile libraries, in the authors' own count matrix too (D-013, D-027), and
+     their genotypes match four 4 dpi fish (D-028). Runs SRR15110213 and SRR15110214,
+     labelled as two control fish, are one fish (D-028). Evidence:
+     `results/qc/GSE179972/tissue_identity.tsv`,
+     `data/metadata/record_verification/GSE179972_author_counts_panels.tsv`,
+     `results/genotype/flagged_pairs.tsv`.
+   - PRJNA552604 (Robledo et al. 2020): F468G and F558G (D-028).
+4. **Scientific judgement.**
+   - The primary GSE179972 analysis keeps both runs of the duplicated control, because the
+     leave-one-out check shows a small effect. A stricter reading would drop one and re-run
+     the downstream syntheses.
    - Should the eligible datasets that were not reprocessed be added? Costs are in
      `docs/compute_requirements.md` §6.
-4. **Publication.** No manuscript has been submitted and no external commitment has been
-   made. `docs/feasibility_report.md` is a draft for internal review.
-5. **GSE179972 data-quality issue.** Four runs labelled 7 dpi gill (SRR15110223-SRR15110226)
-   have a liver expression profile (DECISIONS.md D-013;
-   `results/qc/GSE179972/tissue_identity.tsv`). Whether to tell the authors (Talbot et al.
-   2021) or the GEO curators is your call. Nothing has been sent. The evidence table and D-013
-   are written so that they can be shared as they are.
+5. **Publication.** No manuscript has been submitted and no external commitment has been
+   made. `docs/feasibility_report.md` and `docs/phase2_report.md` are drafts for internal
+   review.
 
 ## 5. Practical notes
 

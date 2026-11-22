@@ -116,6 +116,8 @@ needed.
 | Ohnologue responses | about 1 min | 10,000 permutations per test |
 | Genotype discovery panel | median 265 s per run | 36 runs at 300 Mb, two jobs of two threads |
 | Genotype counting | median 173 s per run | 223 runs at 150 Mb; four jobs of one thread from 2026-11-22 |
+| Genotype analysis (`run_genotypes.sh analyse`) | about 1.5 min | 259 runs × 52,193 sites, with the sensitivity analyses and Fst |
+| Duplicate check (`run_duplicate_check.sh`) | about 7 min | 18 DESeq2 runs (6 for GSE179972, 12 for PRJNA552604), four at a time |
 | Lesion signature, variance ladder, tank-unit check | under 2 min each | |
 
 Peak disk use of the genotype step is about 1 GB per running job (temporary FASTQ) plus the

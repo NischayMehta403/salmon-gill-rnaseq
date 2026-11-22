@@ -5,10 +5,14 @@ DECISIONS.md D-007). Not peer reviewed, not submitted. Every number below comes 
 table under `results/`.*
 
 > **Phase-2 update.** The repository records behind this report were checked against GEO,
-> ArrayExpress, PubMed and the papers on 2026-11-13 (D-027). Every sample label used here was
-> confirmed, so no phase-1 number changes. Statements that relied on unverified sources are
-> updated below. The follow-up analyses (genetic provenance, duplicated genes, a lesion
-> signature, variance components and power) are reported in `docs/phase2_report.md`.
+> ArrayExpress, PubMed and the papers on 2026-11-13 (D-027). Every sample label used here
+> matches its record, so no phase-1 number changes. Statements that relied on unverified
+> sources are updated below. Genotypes from the reads (D-028) add three facts: the AGD and
+> seawater theme pairs also compare the two continental lineages of Atlantic salmon; two
+> GSE179972 controls are one fish, with a small effect on its contrasts; and the four
+> excluded liver-profile runs come from 4 dpi fish. The follow-up analyses (genetic
+> provenance, duplicated genes, a lesion signature, variance components and power) are
+> reported in `docs/phase2_report.md`.
 
 ## Abstract
 

@@ -733,8 +733,9 @@ pushed **before** any phase-2 result was computed; the commit that adds them is 
   - GSE166760 (Tasmania) is North American-like (ancestry index 0.85-0.93). The four
     datasets predicted European are European-like (dataset medians 0.11-0.17).
     PRJNA1244153 (Chile, no prediction) is European-like (0.04-0.10).
-  - No run is intermediate: the highest European-like index is 0.26 and the lowest North
-    American-like one 0.80.
+  - No run is a hybrid. Two European runs score 0.26 on the 23 diagnostic sites, just
+    inside the intermediate band; on the 111 sensitivity sites they score 0.15 and 0.17, and
+    every European run is at most 0.20 and every North American run at least 0.89.
   - The mitochondrial clade agrees with the nuclear call in all 252 runs that have a clade;
     seven PRJNA1244153 runs cover too little of the mitochondrial core.
   - On the 3,037 sites of the sensitivity analysis the calls are the same, and the two
@@ -796,3 +797,5 @@ pushed **before** any phase-2 result was computed; the commit that adds them is 
     not.
   - The GSE179972 and PRJNA552604 findings join the evidence that the owner may send to the
     data curators (`HANDOFF.md`).
+- **Correction to D-027.** The open notes in `config/dataset_curation.yaml` are eight, on six
+  datasets that were not reprocessed, not five.
