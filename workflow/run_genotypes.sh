@@ -7,7 +7,8 @@
 #   discover   call candidate SNPs jointly on the panel
 #   count      allele counts at the candidate sites, and along the mitochondrial genome,
 #              for every run
-#   analyse    genotypes, lineage PCA, ancestry index, kinship, mitochondrial clades
+#   analyse    genotypes, lineage PCA, ancestry index, kinship, mitochondrial clades, and the
+#              sensitivity analyses on dataset-specific site sets (D-023, deviations)
 #
 # Safe to re-run: finished runs are skipped. Steps can be named to run a subset.
 # Usage: BIO=<dir of fastq-dump, fastp> GENO=<dir of bwa-mem2, samtools, bcftools> PY=<python>
@@ -109,7 +110,8 @@ step_analyse() {
   PYTHONPATH=src "$PY" -m sgr.genotype analyse --runs results/genotype/run_list.tsv \
     --sites results/genotype/candidate_sites.tsv.gz --counts-dir $W/counts \
     --sheet-dir data/curated/sample_sheets --reference-json $W/ref/reference.json \
-    --out-dir results/genotype
+    --out-dir results/genotype --tpm-dir results/de \
+    --synthesis config/synthesis.yaml
 }
 
 for s in "${STEPS[@]}"; do

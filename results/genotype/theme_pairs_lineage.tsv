@@ -1,0 +1,4 @@
+theme	dataset_a	label_a	lineage_a	dataset_b	label_b	lineage_b	pair	fst
+amoebic gill disease	GSE179972	Ireland · AGD challenge (GSE179972)	European	GSE166760	Australia · AGD lesions (GSE166760)	North American	cross-lineage	0.490155128329666
+multifactorial / complex gill disease	E-MTAB-8855	Scotland · PGD-scored farms (E-MTAB-8855)	European	PRJNA1244153	Chile · complex gill disease (GSE293344)	European	same lineage	0.1779506398689002
+seawater exposure of smolts	PRJNA816922	USA · smolts FW/SW x stress (PRJNA816922)	North American	E-MTAB-8276	Norway · 24 h seawater challenge (E-MTAB-8276)	European	cross-lineage	0.5705575785763918

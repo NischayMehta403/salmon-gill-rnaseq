@@ -1,0 +1,74 @@
+{
+ "runs": 259,
+ "candidate_sites": 52193,
+ "sites_passing_filters": 246,
+ "sites_removed_for_heterozygosity": 6739,
+ "pca_explained_variance": [
+  0.2947,
+  0.056,
+  0.042,
+  0.0343,
+  0.0328,
+  0.0291
+ ],
+ "lineage_component": "PC1",
+ "diagnostic_sites": 23,
+ "mito_core_positions": 4117,
+ "mito_core_variable_positions": 52,
+ "mito_differences_per_kb_within_clades_median": 0.4898359179496765,
+ "mito_differences_per_kb_between_clades_median": 8.27087116241455,
+ "cross_dataset_pairs_enough_sites": 26868,
+ "sensitivity": {
+  "min_call": 0.5,
+  "identity_sites_per_dataset": {
+   "PRJNA1116796": 4752,
+   "GSE166760": 3385,
+   "PRJNA1244153": 1729,
+   "PRJNA816922": 4887,
+   "E-MTAB-8276": 5021,
+   "E-MTAB-8855": 5289,
+   "GSE179972": 4938,
+   "PRJNA852873": 4836,
+   "PRJNA552604": 4653
+  },
+  "labelled_same_fish_pairs": {
+   "primary": {
+    "pairs": 51,
+    "kinship_min": 0.42500001192092896,
+    "kinship_max": 0.5,
+    "discordance_max": 0.027777791023254395
+   },
+   "sensitivity": {
+    "pairs": 51,
+    "kinship_min": 0.42725881934165955,
+    "kinship_max": 0.4745057225227356,
+    "discordance_max": 0.034137725830078125
+   }
+  },
+  "flagged_pairs": 33,
+  "flagged_pairs_within_labelled_pair_range": 5,
+  "cross_dataset_same_individual_pairs": 0,
+  "cross_dataset_pairs_enough_sites": 29092,
+  "cross_dataset_pairs": 29092,
+  "lineage_sites": 3037,
+  "lineage_diagnostic_sites": 111,
+  "lineage_pca_explained_variance": [
+   0.2292,
+   0.0448,
+   0.0374,
+   0.0349,
+   0.0326,
+   0.0272
+  ],
+  "lineage_component": "PC1",
+  "lineage_calls_agree": true,
+  "ancestry_index_correlation": 0.9963433438439685
+ },
+ "exploratory_fst": {
+  "genetic_individuals": 218,
+  "fst_min": 0.0946638990446977,
+  "fst_max": 0.5734435989842239
+ },
+ "theme_pairs_cross_lineage": 2,
+ "theme_pairs": 3
+}

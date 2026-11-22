@@ -3,7 +3,8 @@
 Reads are aligned to one transcript per gene plus the mitochondrial genome
 (workflow/scripts/genotype_run.sh). This module builds that reference, lists the runs, and
 turns allele counts at candidate sites into genotypes, a lineage PCA, an ancestry index,
-KING-robust kinship and mitochondrial haplotypes. Every threshold is the one fixed in D-023.
+KING-robust kinship and mitochondrial haplotypes. Every threshold is the one fixed in D-023;
+the sensitivity analyses added afterwards are marked as such.
 
 Genotype codes: 0 homozygous reference, 1 heterozygous, 2 homozygous alternative, -1 missing.
 """
@@ -335,8 +336,234 @@ def separating_component(scores: np.ndarray, dataset: np.ndarray, max_pc: int = 
     return None
 
 
+def relation(kinship: np.ndarray, shared: np.ndarray, min_sites: int = 200) -> np.ndarray:
+    """Relationship class of a pair from its kinship and number of shared sites (H-G3)."""
+    return np.select([np.asarray(shared) < min_sites, np.asarray(kinship) >= SAME,
+                      np.asarray(kinship) >= FIRST_DEGREE],
+                     ["too few sites", "same individual", "first-degree"], "other")
+
+
+def pair_frame(g: np.ndarray, runs: pd.DataFrame, rows: np.ndarray, expected: set[frozenset],
+               min_sites: int = 200) -> pd.DataFrame:
+    """Kinship, discordance and shared sites of every pair among ``rows`` of ``g``."""
+    sub = g[rows]
+    kin, n_shared = king_robust(sub)
+    disc = discordance(sub)
+    i, j = np.triu_indices(len(rows), 1)
+    ds, run, sid = (runs[c].to_numpy()[rows] for c in ("dataset", "run", "sample_id"))
+    pair = pd.DataFrame({"dataset_a": ds[i], "dataset_b": ds[j], "run_a": run[i], "run_b": run[j],
+                         "sample_a": sid[i], "sample_b": sid[j], "kinship": kin[i, j],
+                         "discordance": disc[i, j], "shared_sites": n_shared[i, j].astype(int)})
+    pair["labelled_same_fish"] = [frozenset((a, b)) in expected for a, b in zip(pair.run_a, pair.run_b)]
+    pair["enough_sites"] = pair.shared_sites >= min_sites
+    pair["relation"] = relation(pair.kinship, pair.shared_sites, min_sites)
+    return pair
+
+
+def identity_summary(within: pd.DataFrame) -> pd.DataFrame:
+    """One row per dataset: labelled same-fish pairs found, unexpected hits, kinship."""
+    tests = []
+    for ds, grp in within.groupby("dataset_a", sort=False):
+        lab, same = grp.labelled_same_fish, grp.relation == "same individual"
+        tests.append({"dataset": ds, "pairs": len(grp), "pairs_too_few_sites": int((~grp.enough_sites).sum()),
+                      "labelled_same_fish": int(lab.sum()),
+                      "labelled_same_and_called_same": int((lab & same).sum()),
+                      "labelled_different_but_called_same": int((~lab & same).sum()),
+                      "first_degree_pairs": int((grp.relation == "first-degree").sum()),
+                      "kinship_median": grp.kinship.median(),
+                      "kinship_same_fish_min": grp.kinship[lab].min() if lab.any() else np.nan,
+                      "kinship_other_max": grp.kinship[~lab].max()})
+    return pd.DataFrame(tests)
+
+
+def lineage_table(per_run: pd.DataFrame, index: str, pc: str | None) -> pd.DataFrame:
+    """Ancestry-index summary and call per dataset (H-G2)."""
+    rows = []
+    for ds, grp in per_run.groupby("dataset", sort=False):
+        role = ("anchor: North American" if ds in ANCHORS["north_american"] else
+                "anchor: European" if ds in ANCHORS["european"] else "predicted: " + PREDICTED.get(ds, "none"))
+        a = grp[index]
+        call = ("anchor" if role.startswith("anchor") else
+                "North American-like" if a.median() > 0.75 else
+                "European-like" if a.median() < 0.25 else "intermediate")
+        rows.append({"dataset": ds, "role": role, "runs": len(grp),
+                     "ancestry_index_median": a.median(), "ancestry_index_min": a.min(),
+                     "ancestry_index_max": a.max(), "call": call,
+                     "lineage_pc_median": np.nan if pc is None else grp[pc].median(),
+                     "lineage_pc_min": np.nan if pc is None else grp[pc].min(),
+                     "lineage_pc_max": np.nan if pc is None else grp[pc].max()})
+    return pd.DataFrame(rows)
+
+
+# ---------------------------------------------------------------------------- sensitivity analyses
+# Added after the pre-registered site filter left 246 of 52,193 candidate sites (D-023,
+# deviations). That filter asks for a call rate of 0.5 in every dataset at once, so the
+# dataset with the least gene coverage sets the sites for all of them, and 200 shared sites
+# is then out of reach for some pairs. Here each question uses the sites informative for it:
+# sites called in half the runs of the dataset (identity within a dataset), of both datasets
+# (identity across datasets) or of all runs (lineage). The paralogue filter, the genotype
+# rules and the relationship thresholds are those of D-023.
+
+SENSITIVITY_MIN_CALL = 0.5
+
+
+def identity_within_datasets(g: np.ndarray, runs: pd.DataFrame, expected: set[frozenset],
+                             keep: np.ndarray, min_call: float = SENSITIVITY_MIN_CALL,
+                             min_sites: int = 200) -> tuple[pd.DataFrame, dict[str, int]]:
+    """Within-dataset pairs, each dataset on its own sites: ``keep`` and called in at least
+    ``min_call`` of the dataset's runs. Returns (pairs, sites per dataset)."""
+    dataset = runs.dataset.to_numpy()
+    frames, n_sites = [], {}
+    for d in pd.unique(dataset):
+        rows = np.where(dataset == d)[0]
+        cols = keep & ((g[rows] >= 0).mean(0) >= min_call)
+        n_sites[d] = int(cols.sum())
+        frames.append(pair_frame(g[:, cols], runs, rows, expected, min_sites))
+    return pd.concat(frames, ignore_index=True), n_sites
+
+
+def identity_across_datasets(g: np.ndarray, runs: pd.DataFrame, keep: np.ndarray,
+                             min_call: float = SENSITIVITY_MIN_CALL, min_sites: int = 200) -> pd.DataFrame:
+    """Every run of one dataset against every run of another, on sites called in at least
+    ``min_call`` of the runs of both. One row per pair of datasets."""
+    dataset = runs.dataset.to_numpy()
+    names = list(pd.unique(dataset))
+    rows = []
+    for x, a in enumerate(names):
+        for b in names[x + 1:]:
+            ra, rb = np.where(dataset == a)[0], np.where(dataset == b)[0]
+            cols = keep & ((g[ra] >= 0).mean(0) >= min_call) & ((g[rb] >= 0).mean(0) >= min_call)
+            kin, n_shared = king_robust(g[np.ix_(np.r_[ra, rb], np.where(cols)[0])])
+            k, n = kin[:len(ra), len(ra):], n_shared[:len(ra), len(ra):]
+            ok = n >= min_sites
+            kv = k[ok]
+            rows.append({"dataset_a": a, "dataset_b": b, "sites": int(cols.sum()), "pairs": int(k.size),
+                         "pairs_enough_sites": int(ok.sum()),
+                         "kinship_median": float(np.median(kv)) if kv.size else np.nan,
+                         "kinship_max": float(kv.max()) if kv.size else np.nan,
+                         "first_degree_pairs": int(((kv >= FIRST_DEGREE) & (kv < SAME)).sum()),
+                         "same_individual_pairs": int((kv >= SAME).sum())})
+    return pd.DataFrame(rows)
+
+
+def ambiguous_share(ref: np.ndarray, alt: np.ndarray, keep: np.ndarray, min_depth: int = 8) -> np.ndarray:
+    """Per run, the share of sites with enough depth whose alternative fraction falls between
+    the genotype bands (0.10-0.25 or 0.75-0.90), so that no genotype is called. A library that
+    mixes two fish has more such sites."""
+    r, a = ref[:, keep].astype(np.float64), alt[:, keep].astype(np.float64)
+    depth = r + a
+    ok = depth >= min_depth
+    with np.errstate(divide="ignore", invalid="ignore"):
+        f = np.where(ok, a / np.maximum(depth, 1), np.nan)
+    gap = ok & (((f > 0.10) & (f < 0.25)) | ((f > 0.75) & (f < 0.90)))
+    return gap.sum(1) / np.maximum(ok.sum(1), 1)
+
+
+def expression_similarity(pairs: pd.DataFrame, tpm_dir: Path, min_tpm: float = 1.0) -> pd.DataFrame:
+    """Pearson correlation of log2(TPM + 1) between the two runs of each pair, over genes with
+    TPM > ``min_tpm`` in at least half of the dataset's samples, and its rank among all pairs
+    of samples in the dataset's primary analysis (1 = the most similar). Samples left out of
+    that analysis get no value."""
+    out = pairs[["dataset_a", "sample_a", "sample_b"]].copy()
+    out["expression_r"], out["expression_rank"], out["expression_pairs"] = np.nan, np.nan, np.nan
+    for ds, grp in pairs.groupby("dataset_a"):
+        path = Path(tpm_dir, ds, "gene_tpm.tsv.gz")
+        if not path.exists():
+            continue
+        tpm = pd.read_csv(path, sep="\t", index_col=0).select_dtypes("number")
+        expr = np.log2(tpm[(tpm > min_tpm).mean(axis=1) >= 0.5] + 1)
+        c = expr.corr()
+        upper = c.where(np.triu(np.ones(c.shape, dtype=bool), 1)).stack().dropna()
+        for idx, a, b in zip(grp.index, grp.sample_a, grp.sample_b):
+            if a in c.index and b in c.index:
+                r = c.loc[a, b]
+                out.loc[idx, ["expression_r", "expression_rank", "expression_pairs"]] = (
+                    r, int((upper > r).sum()) + 1, len(upper))
+    return out[["expression_r", "expression_rank", "expression_pairs"]]
+
+
+def genetic_individuals(runs: pd.DataFrame, pairs: pd.DataFrame, min_kinship: float) -> np.ndarray:
+    """One run per genetic individual: runs joined by a pair with kinship >= ``min_kinship``
+    form one individual, and its first run in ``runs`` is kept."""
+    parent = {r: r for r in runs.run}
+
+    def find(r):
+        while parent[r] != r:
+            parent[r] = parent[parent[r]]
+            r = parent[r]
+        return r
+
+    for a, b in zip(pairs.run_a[pairs.kinship >= min_kinship], pairs.run_b[pairs.kinship >= min_kinship]):
+        ra, rb = find(a), find(b)
+        if ra != rb:
+            parent[max(ra, rb, key=list(parent).index)] = min(ra, rb, key=list(parent).index)
+    roots = [find(r) for r in runs.run]
+    return np.array([r == root for r, root in zip(runs.run, roots)])
+
+
+def hudson_fst(g: np.ndarray, rows_a: np.ndarray, rows_b: np.ndarray) -> float:
+    """Hudson's Fst between two groups of runs, as a ratio of averages over sites (Bhatia et
+    al. 2013). Sites with fewer than two called alleles in either group are skipped."""
+    out = []
+    for rows in (rows_a, rows_b):
+        x = g[rows]
+        n = 2 * (x >= 0).sum(0)
+        out.append((np.where(x >= 0, x, 0).sum(0) / np.maximum(n, 1), n))
+    (pa, na), (pb, nb) = out
+    ok = (na >= 2) & (nb >= 2)
+    pa, pb, na, nb = pa[ok], pb[ok], na[ok], nb[ok]
+    num = (pa - pb) ** 2 - pa * (1 - pa) / (na - 1) - pb * (1 - pb) / (nb - 1)
+    den = pa * (1 - pb) + pb * (1 - pa)
+    return float(num.sum() / den.sum()) if den.sum() > 0 else np.nan
+
+
+def fst_table(g: np.ndarray, runs: pd.DataFrame, keep: np.ndarray, individual: np.ndarray,
+              min_call: float = SENSITIVITY_MIN_CALL) -> pd.DataFrame:
+    """Hudson's Fst for every pair of datasets, one run per genetic individual, on sites in
+    ``keep`` called in at least ``min_call`` of those runs in both datasets (exploratory)."""
+    dataset = runs.dataset.to_numpy()
+    names = list(pd.unique(dataset))
+    rows = []
+    for x, a in enumerate(names):
+        for b in names[x + 1:]:
+            ra = np.where((dataset == a) & individual)[0]
+            rb = np.where((dataset == b) & individual)[0]
+            cols = keep & ((g[ra] >= 0).mean(0) >= min_call) & ((g[rb] >= 0).mean(0) >= min_call)
+            sub = g[:, cols]
+            rows.append({"dataset_a": a, "dataset_b": b, "individuals_a": len(ra), "individuals_b": len(rb),
+                         "sites": int(cols.sum()), "fst": hudson_fst(sub, ra, rb)})
+    return pd.DataFrame(rows)
+
+
+def lineage_of(lineage: pd.DataFrame) -> dict[str, str]:
+    """Lineage per dataset: the stock named in the record for an anchor, else the genotype call."""
+    out = {}
+    for r in lineage.itertuples():
+        if r.role.startswith("anchor"):
+            out[r.dataset] = r.role.split(": ", 1)[1]
+        else:
+            out[r.dataset] = {"North American-like": "North American", "European-like": "European"}.get(r.call, r.call)
+    return out
+
+
+def theme_pair_lineage(synthesis: dict, lineage: pd.DataFrame, fst: pd.DataFrame) -> pd.DataFrame:
+    """Each D-011 theme pair annotated as same-lineage or cross-lineage (D-023, use of the
+    result), with the Fst between its two datasets."""
+    lin = lineage_of(lineage)
+    label = {d["id"]: d["label"] for d in synthesis["datasets"]}
+    f = {frozenset((r.dataset_a, r.dataset_b)): r.fst for r in fst.itertuples()}
+    rows = []
+    for t in synthesis["theme_pairs"]:
+        a, b = (x.split(":")[0] for x in (t["a"], t["b"]))
+        rows.append({"theme": t["theme"], "dataset_a": a, "label_a": label.get(a, a), "lineage_a": lin.get(a),
+                     "dataset_b": b, "label_b": label.get(b, b), "lineage_b": lin.get(b),
+                     "pair": "same lineage" if lin.get(a) == lin.get(b) else "cross-lineage",
+                     "fst": f.get(frozenset((a, b)), np.nan)})
+    return pd.DataFrame(rows)
+
+
 def analyse(run_table: Path, sites_file: Path, counts_dir: Path, sheet_dir: Path, ref_json: Path,
-            out_dir: Path) -> dict:
+            out_dir: Path, tpm_dir: Path | None = None, synthesis: Path | None = None) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     runs = pd.read_csv(run_table, sep="\t")
     runs = runs[[Path(counts_dir, f"{r}.sites.tsv").exists() for r in runs.run]].reset_index(drop=True)
@@ -358,10 +585,12 @@ def analyse(run_table: Path, sites_file: Path, counts_dir: Path, sheet_dir: Path
 
     # per-run statistics
     called = gp >= 0
+    not_paralogue = (sf.het_fraction <= 0.7).to_numpy()
     per_run = runs[["dataset", "sample_id", "run", "spots", "panel"]].copy()
     per_run["sites_called"] = called.sum(1)
     per_run["het_rate"] = (gp == 1).sum(1) / np.maximum(called.sum(1), 1)
     per_run["hom_alt_rate"] = (gp == 2).sum(1) / np.maximum(called.sum(1), 1)
+    per_run["ambiguous_share"] = ambiguous_share(ref, alt, not_paralogue)
 
     # H-G1: lineage PCA
     fit = one_fish_per_run(runs, sheets)
@@ -404,57 +633,97 @@ def analyse(run_table: Path, sites_file: Path, counts_dir: Path, sheet_dir: Path
                  ).to_csv(out_dir / "mito_pairs.tsv.gz", sep="\t", index=False)
 
     # lineage per dataset
-    rows = []
-    for ds, grp in per_run.groupby("dataset", sort=False):
-        role = ("anchor: North American" if ds in ANCHORS["north_american"] else
-                "anchor: European" if ds in ANCHORS["european"] else "predicted: " + PREDICTED.get(ds, "none"))
-        a = grp.ancestry_index
-        call = ("anchor" if role.startswith("anchor") else
-                "North American-like" if a.median() > 0.75 else
-                "European-like" if a.median() < 0.25 else "intermediate")
-        rows.append({"dataset": ds, "role": role, "runs": len(grp),
-                     "ancestry_index_median": a.median(), "ancestry_index_min": a.min(),
-                     "ancestry_index_max": a.max(), "call": call,
-                     "lineage_pc_median": np.nan if sep is None else grp[f"PC{sep + 1}"].median(),
-                     "lineage_pc_min": np.nan if sep is None else grp[f"PC{sep + 1}"].min(),
-                     "lineage_pc_max": np.nan if sep is None else grp[f"PC{sep + 1}"].max(),
-                     "hom_alt_rate_median": grp.hom_alt_rate.median(),
-                     "het_rate_median": grp.het_rate.median(),
-                     "mito_clades": ";".join(f"{k}:{v}" for k, v in
-                                             grp.mito_clade.value_counts().sort_index().items()),
-                     "mito_haplotypes": int(grp.mito_haplotype[grp.mito_haplotype > 0].nunique())})
-    pd.DataFrame(rows).to_csv(out_dir / "lineage_by_dataset.tsv", sep="\t", index=False)
+    pc = None if sep is None else f"PC{sep + 1}"
+    lineage = lineage_table(per_run, "ancestry_index", pc)
+    extra = per_run.groupby("dataset", sort=False).agg(
+        hom_alt_rate_median=("hom_alt_rate", "median"), het_rate_median=("het_rate", "median"),
+        mito_clades=("mito_clade", lambda c: ";".join(f"{k}:{v}" for k, v in c.value_counts().sort_index().items())),
+        mito_haplotypes=("mito_haplotype", lambda h: int(h[h > 0].nunique())))
+    lineage.merge(extra, left_on="dataset", right_index=True).to_csv(
+        out_dir / "lineage_by_dataset.tsv", sep="\t", index=False)
 
     # H-G3: identity
-    kin, n_shared = king_robust(gp)
-    disc = discordance(gp)
     expected = expected_same_fish(runs, sheets)
-    run_arr, sid = runs.run.to_numpy(), runs.sample_id.to_numpy()
-    pair = pd.DataFrame({"dataset_a": dataset[i], "dataset_b": dataset[j], "run_a": run_arr[i],
-                         "run_b": run_arr[j], "sample_a": sid[i], "sample_b": sid[j],
-                         "kinship": kin[i, j], "discordance": disc[i, j],
-                         "shared_sites": n_shared[i, j].astype(int)})
-    pair["labelled_same_fish"] = [frozenset((a, b)) in expected for a, b in zip(pair.run_a, pair.run_b)]
-    pair["enough_sites"] = pair.shared_sites >= 200
-    pair["relation"] = np.select(
-        [~pair.enough_sites, pair.kinship >= SAME, pair.kinship >= FIRST_DEGREE],
-        ["too few sites", "same individual", "first-degree"], "other")
+    pair = pair_frame(gp, runs, np.arange(len(runs)), expected)
     within = pair[pair.dataset_a == pair.dataset_b]
     within.to_csv(out_dir / "kinship_within_dataset.tsv.gz", sep="\t", index=False)
     across_same = pair[(pair.dataset_a != pair.dataset_b) & (pair.relation == "same individual")]
     across_same.to_csv(out_dir / "kinship_same_individual_across_datasets.tsv", sep="\t", index=False)
-    tests = []
-    for ds, grp in within.groupby("dataset_a", sort=False):
-        lab, same = grp.labelled_same_fish, grp.relation == "same individual"
-        tests.append({"dataset": ds, "pairs": len(grp), "pairs_too_few_sites": int((~grp.enough_sites).sum()),
-                      "labelled_same_fish": int(lab.sum()),
-                      "labelled_same_and_called_same": int((lab & same).sum()),
-                      "labelled_different_but_called_same": int((~lab & same).sum()),
-                      "first_degree_pairs": int((grp.relation == "first-degree").sum()),
-                      "kinship_median": grp.kinship.median(),
-                      "kinship_same_fish_min": grp.kinship[lab].min() if lab.any() else np.nan,
-                      "kinship_other_max": grp.kinship[~lab].max()})
-    pd.DataFrame(tests).to_csv(out_dir / "identity_by_dataset.tsv", sep="\t", index=False)
+    summary["cross_dataset_pairs_enough_sites"] = int(((pair.dataset_a != pair.dataset_b) & pair.enough_sites).sum())
+    identity_summary(within).to_csv(out_dir / "identity_by_dataset.tsv", sep="\t", index=False)
+
+    # sensitivity analyses (post hoc; see the section header above)
+    sens = {"min_call": SENSITIVITY_MIN_CALL}
+    within_s, n_sites = identity_within_datasets(g, runs, expected, not_paralogue)
+    sens["identity_sites_per_dataset"] = n_sites
+    within_s.to_csv(out_dir / "sensitivity_kinship_within_dataset.tsv.gz", sep="\t", index=False)
+    identity_summary(within_s).assign(sites=lambda t: t.dataset.map(n_sites)).to_csv(
+        out_dir / "sensitivity_identity_by_dataset.tsv", sep="\t", index=False)
+    controls = {}
+    for name, frame in (("primary", within), ("sensitivity", within_s)):
+        lab = frame[frame.labelled_same_fish]
+        controls[name] = {"pairs": int(len(lab)), "kinship_min": float(lab.kinship.min()),
+                          "kinship_max": float(lab.kinship.max()),
+                          "discordance_max": float(lab.discordance.max())}
+    sens["labelled_same_fish_pairs"] = controls
+    keys = ["run_a", "run_b"]
+    cols = ["kinship", "discordance", "shared_sites", "relation"]
+    merged = within[["dataset_a", "sample_a", "sample_b", *keys, "labelled_same_fish", *cols]].merge(
+        within_s[keys + cols], on=keys, suffixes=("_primary", "_sensitivity"))
+    flagged = merged[~merged.labelled_same_fish & ((merged.relation_primary == "same individual")
+                                                   | (merged.relation_sensitivity == "same individual"))].copy()
+    c = controls["sensitivity"]
+    flagged["within_labelled_pair_range"] = ((flagged.kinship_sensitivity >= c["kinship_min"])
+                                             & (flagged.discordance_sensitivity <= c["discordance_max"]))
+    if tpm_dir is not None and len(flagged):
+        flagged = pd.concat([flagged, expression_similarity(flagged, tpm_dir)], axis=1)
+    flagged.drop(columns="labelled_same_fish").rename(columns={"dataset_a": "dataset"}).to_csv(
+        out_dir / "flagged_pairs.tsv", sep="\t", index=False)
+    sens["flagged_pairs"] = int(len(flagged))
+    sens["flagged_pairs_within_labelled_pair_range"] = int(flagged.within_labelled_pair_range.sum())
+
+    across = identity_across_datasets(g, runs, not_paralogue)
+    across.to_csv(out_dir / "sensitivity_across_datasets.tsv", sep="\t", index=False)
+    sens["cross_dataset_same_individual_pairs"] = int(across.same_individual_pairs.sum())
+    sens["cross_dataset_pairs_enough_sites"] = int(across.pairs_enough_sites.sum())
+    sens["cross_dataset_pairs"] = int(across.pairs.sum())
+
+    af = alt_frequency(g)
+    lin_sites = not_paralogue & ((g >= 0).mean(0) >= SENSITIVITY_MIN_CALL) & (af > 0) & (af < 1)
+    gl = g[:, lin_sites]
+    scores_s, evr_s = pca(gl, fit)
+    sep_s = separating_component(scores_s, dataset)
+    idx_s, diag_s = ancestry_index(gl, na_rows, eu_rows)
+    pr = per_run[["dataset", "run"]].copy()
+    pr["ancestry_index"] = idx_s
+    pc_s = None
+    if sep_s is not None:
+        pc_s = f"PC{sep_s + 1}"
+        pr[pc_s] = scores_s[:, sep_s]
+    per_run["ancestry_index_sensitivity"] = idx_s
+    lin_s = lineage_table(pr, "ancestry_index", pc_s)
+    lin_s.to_csv(out_dir / "sensitivity_lineage_by_dataset.tsv", sep="\t", index=False)
+    sens.update({"lineage_sites": int(lin_sites.sum()), "lineage_diagnostic_sites": int(diag_s.sum()),
+                 "lineage_pca_explained_variance": [round(float(v), 4) for v in evr_s],
+                 "lineage_component": pc_s,
+                 "lineage_calls_agree": bool((lin_s.call.to_numpy() == lineage.call.to_numpy()).all()),
+                 "ancestry_index_correlation": float(np.corrcoef(idx, idx_s)[0, 1])})
+    summary["sensitivity"] = sens
+
+    # exploratory: genetic distance between the fish of each pair of datasets
+    individual = genetic_individuals(runs, within_s, controls["sensitivity"]["kinship_min"])
+    per_run["genetic_individual"] = individual.astype(int)
+    fst = fst_table(g, runs, not_paralogue, individual)
+    fst.to_csv(out_dir / "exploratory_fst.tsv", sep="\t", index=False)
+    summary["exploratory_fst"] = {"genetic_individuals": int(individual.sum()),
+                                  "fst_min": float(fst.fst.min()), "fst_max": float(fst.fst.max())}
+    if synthesis is not None:
+        import yaml
+        pairs_lin = theme_pair_lineage(yaml.safe_load(Path(synthesis).read_text()), lineage, fst)
+        pairs_lin.to_csv(out_dir / "theme_pairs_lineage.tsv", sep="\t", index=False)
+        summary["theme_pairs_cross_lineage"] = int((pairs_lin.pair == "cross-lineage").sum())
+        summary["theme_pairs"] = int(len(pairs_lin))
+
     per_run.to_csv(out_dir / "runs.tsv", sep="\t", index=False)
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=1))
     return summary
@@ -482,6 +751,8 @@ def main(argv=None) -> int:
     a.add_argument("--sheet-dir", type=Path, required=True)
     a.add_argument("--reference-json", type=Path, required=True)
     a.add_argument("--out-dir", type=Path, required=True)
+    a.add_argument("--tpm-dir", type=Path, help="results/de: expression similarity of flagged pairs")
+    a.add_argument("--synthesis", type=Path, help="config/synthesis.yaml: lineage of each theme pair")
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     if args.cmd == "reference":
@@ -496,7 +767,7 @@ def main(argv=None) -> int:
         log.info("%d runs, %d in the discovery panel", len(t), int(t.panel.sum()))
     else:
         log.info("summary: %s", analyse(args.runs, args.sites, args.counts_dir, args.sheet_dir,
-                                        args.reference_json, args.out_dir))
+                                        args.reference_json, args.out_dir, args.tpm_dir, args.synthesis))
     return 0
 
 

@@ -175,27 +175,34 @@ def variance(results: Path, out: Path) -> None:
 
 
 def genotypes(results: Path, synth: dict, out: Path) -> None:
-    """Figure 14. (a) Genotype PCA. (b) Ancestry index by dataset. (c) Kinship within datasets."""
+    """Figure 14. (a) Genotype PCA. (b) Ancestry index by dataset. (c) Sample identity:
+    kinship against genotype discordance for every pair of runs within a dataset. (d) Fst
+    between the fish of each pair of datasets (exploratory)."""
+    from sgr.figures import SEQUENTIAL
     d = results / "genotype"
     runs = pd.read_csv(d / "runs.tsv", sep="\t")
-    kin = pd.read_csv(d / "kinship_within_dataset.tsv.gz", sep="\t")
     summ = json.loads((d / "summary.json").read_text())
     short = {**_short(synth), "PRJNA552604": "Scotland AGD"}
-    names = {"E-MTAB-8855": "Scotland PGD", "PRJNA852873": "Scotland RAS/loch"}
+    names = {"E-MTAB-8855": "Scotland PGD", "PRJNA852873": "Scotland RAS/loch",
+             "PRJNA816922": "USA (Maine)", "PRJNA1116796": "Canada (N. Scotia)", "GSE166760": "Australia (Tas.)"}
     order = list(dict.fromkeys(runs.dataset))
     colour = {ds: CAT[i % len(CAT)] for i, ds in enumerate(order)}
     marker = {ds: ["o", "s", "^"][i // len(CAT)] for i, ds in enumerate(order)}
     lab = {ds: names.get(ds, short.get(ds, ds)) for ds in order}
 
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=(13, 4.3), gridspec_kw={"width_ratios": [1.1, 1, 0.9]})
+    fig, ((a, b), (c, e)) = plt.subplots(2, 2, figsize=(12.5, 9.6))
     for ds in order:
         m = runs[runs.dataset == ds]
-        a.scatter(m.PC1, m.PC2, s=22, color=colour[ds], marker=marker[ds], edgecolor="white", linewidth=0.5, label=lab[ds])
+        a.scatter(m.PC1, m.PC2, s=22, color=colour[ds], marker=marker[ds], edgecolor="white", linewidth=0.5,
+                  label=lab[ds])
     evr = summ["pca_explained_variance"]
     a.set_xlabel(f"PC1 ({evr[0]:.0%} of variance)")
     a.set_ylabel(f"PC2 ({evr[1]:.0%})")
-    a.legend(fontsize=7, loc="best", ncol=2, handletextpad=0.2, columnspacing=0.8)
-    a.set_title(f"a  Genotypes at {summ['sites_passing_filters']:,} sites", loc="left")
+    a.legend(fontsize=7.5, loc="upper center", ncol=3, handletextpad=0.2, columnspacing=0.8)
+    a.set_ylim(a.get_ylim()[0], a.get_ylim()[1] + 0.35 * (a.get_ylim()[1] - a.get_ylim()[0]))
+    a.text(0.02, 0.02, "North American lineage", transform=a.transAxes, fontsize=8, color=INK2)
+    a.text(0.98, 0.02, "European lineage", transform=a.transAxes, fontsize=8, color=INK2, ha="right")
+    a.set_title(f"a  Genotypes at {summ['sites_passing_filters']:,} sites (pre-registered filter)", loc="left")
 
     pos = {ds: i for i, ds in enumerate(order[::-1])}
     rng = np.random.default_rng(0)
@@ -208,24 +215,62 @@ def genotypes(results: Path, synth: dict, out: Path) -> None:
     b.set_yticks(list(pos.values()))
     b.set_yticklabels([lab[ds] for ds in pos], fontsize=8)
     b.set_xlim(-0.03, 1.03)
-    b.set_xlabel("North American-type alleles at diagnostic sites")
-    b.set_title(f"b  Ancestry index ({summ['diagnostic_sites']:,} sites)", loc="left")
+    b.set_xlabel("Share of North American-type alleles at diagnostic sites")
+    b.set_title(f"b  Ancestry index ({summ['diagnostic_sites']} diagnostic sites)", loc="left")
 
-    k = kin[kin.enough_sites]
-    bins = np.linspace(min(-0.3, k.kinship.min()), 0.5, 41)
-    c.hist(k.kinship[~k.labelled_same_fish], bins=bins, color=NEUTRAL, edgecolor="white", linewidth=0.4,
-           label="different fish (labels)")
-    c.hist(k.kinship[k.labelled_same_fish], bins=bins, color=CAT[0], edgecolor="white", linewidth=0.4,
-           label="same fish (labels)")
-    c.axvline(0.354, color=INK, lw=1)
-    c.set_yscale("log")
+    pairs = pd.read_csv(d / "sensitivity_kinship_within_dataset.tsv.gz", sep="\t")
+    flagged = pd.read_csv(d / "flagged_pairs.tsv", sep="\t")
+    sens = flagged[flagged.relation_sensitivity == "same individual"]
+    lab_pairs = pairs[pairs.labelled_same_fish]
+    other = pairs[~pairs.labelled_same_fish]
+    c.scatter(other.kinship, other.discordance, s=5, color=NEUTRAL, linewidth=0, label="other pairs")
+    c.scatter(lab_pairs.kinship, lab_pairs.discordance, s=16, color=CAT[0], edgecolor="white", linewidth=0.4,
+              label="labelled as one fish (positive controls)")
+    groups = [("GSE179972", lambda f: f.sample_a.str.startswith("d04") & f.sample_b.str.startswith("d07"),
+               "Ireland: liver-profile run = 4 dpi fish", CAT[1]),
+              ("GSE179972", lambda f: f.sample_a.str.startswith("d00"), "Ireland: two 0 dpi controls", CAT[3]),
+              ("PRJNA1244153", lambda f: f.dataset == "PRJNA1244153", "Chile: damaged + non-damaged", CAT[2]),
+              ("PRJNA552604", lambda f: f.dataset == "PRJNA552604", "Scotland AGD: F468 and F558", CAT[6]),
+              ("E-MTAB-8276", lambda f: f.dataset == "E-MTAB-8276", "Norway: close relatives", CAT[4])]
+    for ds, rule, text, col in groups:
+        m = sens[(sens.dataset == ds) & rule(sens)]
+        c.scatter(m.kinship_sensitivity, m.discordance_sensitivity, s=34, color=col, marker="D",
+                  edgecolor=INK, linewidth=0.5, label=f"{text} ({len(m)})", zorder=3)
+    c.axvline(0.354, color=INK, lw=0.9, ls=(0, (4, 3)))
+    c.text(0.36, 0.995, "same\nindividual", transform=c.get_xaxis_transform(), fontsize=7.5, color=INK2,
+           va="top")
     c.set_xlabel("KING-robust kinship")
-    c.set_ylabel("Pairs of runs within a dataset")
-    c.legend(fontsize=7.5, loc="upper center")
-    c.set_title("c  Sample identity", loc="left")
+    c.set_ylabel("Genotype discordance")
+    c.legend(fontsize=7, loc="lower left", frameon=True, framealpha=0.95, edgecolor="none")
+    c.set_title("c  Sample identity within datasets (dataset-specific sites)", loc="left")
+
+    fst = pd.read_csv(d / "exploratory_fst.tsv", sep="\t")
+    ids = order
+    mat = pd.DataFrame(np.nan, index=ids, columns=ids)
+    for r in fst.itertuples():
+        mat.loc[r.dataset_a, r.dataset_b] = mat.loc[r.dataset_b, r.dataset_a] = r.fst
+    lin = runs.groupby("dataset", sort=False).ancestry_index.median()
+    ids = sorted(ids, key=lambda x: (-lin[x], x))
+    mat = mat.loc[ids, ids]
+    im = e.imshow(mat.to_numpy(dtype=float), cmap=SEQUENTIAL, vmin=0, vmax=0.6)
+    for i in range(len(ids)):
+        for j in range(len(ids)):
+            v = mat.iat[i, j]
+            if np.isfinite(v):
+                e.text(j, i, f"{v:.2f}", ha="center", va="center", fontsize=7,
+                       color="white" if v > 0.35 else INK)
+    e.set_xticks(range(len(ids)))
+    e.set_xticklabels([lab[x] for x in ids], rotation=40, ha="right", fontsize=7.5)
+    e.set_yticks(range(len(ids)))
+    e.set_yticklabels([lab[x] for x in ids], fontsize=7.5)
+    e.grid(False)
+    cb = fig.colorbar(im, ax=e, fraction=0.045, pad=0.02)
+    cb.set_label("Hudson's Fst", fontsize=8)
+    e.set_title("d  Genetic distance between studies (exploratory)", loc="left")
     fig.tight_layout()
     save(fig, out / "fig14_genotypes.png",
-         runs[["dataset", "sample_id", "run", "sites_called", "PC1", "PC2", "ancestry_index", "mito_clade"]])
+         runs[["dataset", "sample_id", "run", "sites_called", "PC1", "PC2", "ancestry_index",
+               "ancestry_index_sensitivity", "mito_clade", "genetic_individual"]])
 
 
 def main(argv=None) -> int:

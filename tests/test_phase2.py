@@ -1,4 +1,4 @@
-"""Unit tests for the phase-2 modules: genotypes, ohnologues, record checks."""
+"""Unit tests for the phase-2 modules: genotypes, duplicate check, ohnologues, record checks."""
 import gzip
 import hashlib
 
@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from sgr import external_checks, genotype, ohnologues, records
+from sgr import duplicate_check, external_checks, genotype, ohnologues, records
 
 
 # ---------------------------------------------------------------------------- genotype
@@ -68,6 +68,101 @@ def test_pca_and_ancestry_separate_two_lineages():
     idx, diag = genotype.ancestry_index(g, [np.arange(12, 20), np.arange(20, 28)], np.arange(12))
     assert 500 <= diag.sum() <= 700
     assert idx[28:32].min() > 0.9 and idx[32:].max() < 0.1
+
+
+def _two_dataset_panel(rng, n_sites=600, per_dataset=6):
+    """Dataset A is called only at the first half of the sites and dataset B only at the
+    second half, so no site passes a call-rate filter applied to both datasets at once."""
+    p = rng.uniform(0.1, 0.9, n_sites)
+    g = np.array([_person(p, rng) for _ in range(2 * per_dataset)], dtype=np.int8)
+    g[1] = g[0]                                   # A: runs 0 and 1 are one fish
+    g[:per_dataset, n_sites // 2:] = -1
+    g[per_dataset:, :n_sites // 2] = -1
+    runs = pd.DataFrame({"dataset": ["A"] * per_dataset + ["B"] * per_dataset,
+                         "run": [f"R{i}" for i in range(2 * per_dataset)],
+                         "sample_id": [f"S{i}" for i in range(2 * per_dataset)]})
+    return g, runs
+
+
+def test_identity_within_datasets_uses_each_datasets_own_sites():
+    rng = np.random.default_rng(5)
+    g, runs = _two_dataset_panel(rng)
+    assert not genotype.site_filter(g, runs.dataset.to_numpy())["pass"].any()
+    keep = np.ones(g.shape[1], dtype=bool)
+    pairs, n_sites = genotype.identity_within_datasets(g, runs, set(), keep)
+    assert n_sites == {"A": 300, "B": 300}
+    assert len(pairs) == 2 * 15 and (pairs.shared_sites == 300).all()
+    same = pairs[pairs.relation == "same individual"]
+    assert same[["run_a", "run_b"]].values.tolist() == [["R0", "R1"]]
+    assert not same.labelled_same_fish.any()
+    labelled, _ = genotype.identity_within_datasets(g, runs, {frozenset(("R0", "R1"))}, keep)
+    assert labelled.labelled_same_fish.sum() == 1
+
+
+def test_identity_across_datasets_finds_one_fish_in_two_studies():
+    rng = np.random.default_rng(6)
+    p = rng.uniform(0.1, 0.9, 800)
+    g = np.array([_person(p, rng) for _ in range(10)], dtype=np.int8)
+    g[7] = g[2]                                   # run 2 of A is run 7 of B
+    g[7, :100] = -1
+    runs = pd.DataFrame({"dataset": ["A"] * 5 + ["B"] * 5, "run": [f"R{i}" for i in range(10)],
+                         "sample_id": [f"S{i}" for i in range(10)]})
+    t = genotype.identity_across_datasets(g, runs, np.ones(800, dtype=bool))
+    row = t.iloc[0]
+    assert (row.dataset_a, row.dataset_b, row.pairs, row.pairs_enough_sites) == ("A", "B", 25, 25)
+    assert row.same_individual_pairs == 1 and row.kinship_max == pytest.approx(0.5)
+
+
+def test_genetic_individuals_joins_chains_of_duplicates():
+    runs = pd.DataFrame({"run": ["r1", "r2", "r3", "r4"]})
+    pairs = pd.DataFrame({"run_a": ["r1", "r2", "r3"], "run_b": ["r2", "r3", "r4"],
+                          "kinship": [0.48, 0.45, 0.10]})
+    assert genotype.genetic_individuals(runs, pairs, 0.43).tolist() == [True, False, False, True]
+
+
+def test_hudson_fst_limits():
+    rng = np.random.default_rng(7)
+    p = rng.uniform(0.1, 0.9, 20000)
+    g = np.array([_person(p, rng) for _ in range(60)], dtype=np.int8)
+    assert abs(genotype.hudson_fst(g, np.arange(30), np.arange(30, 60))) < 0.01
+    fixed = np.vstack([np.zeros((5, 50)), np.full((5, 50), 2)]).astype(np.int8)
+    assert genotype.hudson_fst(fixed, np.arange(5), np.arange(5, 10)) == pytest.approx(1.0)
+
+
+def test_ambiguous_share_counts_fractions_between_the_bands():
+    ref = np.array([[20, 10, 15, 2, 9]])
+    alt = np.array([[0, 10, 4, 6, 1]])          # 0, 0.5, 0.21 (gap), depth 8 at 0.75 (edge), 0.1 (edge)
+    share = genotype.ambiguous_share(ref, alt, np.ones(5, dtype=bool))
+    assert share.tolist() == [pytest.approx(1 / 5)]
+
+
+def test_theme_pairs_are_marked_same_or_cross_lineage():
+    lineage = pd.DataFrame({"dataset": ["A", "B", "C"],
+                            "role": ["anchor: European", "predicted: european", "predicted: none"],
+                            "call": ["anchor", "European-like", "North American-like"]})
+    synth = {"datasets": [{"id": "A", "label": "a"}, {"id": "B", "label": "b"}, {"id": "C", "label": "c"}],
+             "theme_pairs": [{"theme": "t1", "a": "A:x", "b": "B:y"}, {"theme": "t2", "a": "A:x", "b": "C:z"}]}
+    fst = pd.DataFrame({"dataset_a": ["A", "A"], "dataset_b": ["B", "C"], "fst": [0.1, 0.5]})
+    t = genotype.theme_pair_lineage(synth, lineage, fst)
+    assert t.pair.tolist() == ["same lineage", "cross-lineage"]
+    assert t.lineage_b.tolist() == ["European", "North American"] and t.fst.tolist() == [0.1, 0.5]
+
+
+def test_leave_one_out_variants_and_comparison(tmp_path):
+    sheet = tmp_path / "sheet.tsv"
+    pd.DataFrame({"sample_id": ["c1", "c2", "c3", "t1", "x1"], "group": ["C", "C", "C", "T", "C"]}
+                 ).to_csv(sheet, sep="\t", index=False)
+    spec = {"id": "D", "sample_sheet": str(sheet), "exclude_samples": ["x1"]}
+    assert duplicate_check.variants(spec, "group", "C") == ["c1", "c2", "c3"]
+    v = duplicate_check.variant_spec(spec, "c2")
+    assert v["id"] == "D_drop_c2" and v["exclude_samples"] == ["x1", "c2"] and spec["exclude_samples"] == ["x1"]
+    primary = pd.DataFrame({"gene_id": list("abcd"), "padj": [0.01, 0.02, 0.5, 0.9],
+                            "log2FC_apeglm": [2.0, 1.0, 0.1, -0.5]})
+    variant = pd.DataFrame({"gene_id": list("abce"), "padj": [0.01, 0.2, 0.03, 0.9],
+                            "log2FC_apeglm": [1.8, 0.9, 0.2, 3.0]})
+    c = duplicate_check.compare_tables(primary, variant)
+    assert (c["degs"], c["degs_primary"], c["shared_degs"]) == (2, 2, 1)
+    assert c["share_primary_retained"] == 0.5 and c["spearman_lfc"] == pytest.approx(1.0)
 
 
 def test_mito_consensus_and_clades(tmp_path):

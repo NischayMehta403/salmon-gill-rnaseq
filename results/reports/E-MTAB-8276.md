@@ -8,6 +8,7 @@ Design: `~ day + salinity`; sample sheet `data/curated/sample_sheets/E-MTAB-8276
 
 - Several genes are on or off between fish (0 CPM in some, more than 100 CPM in others), on every sampling day. Examples are SAMHD1-like, NLRC3-like and psmb9a loci. The pattern looks like genetic presence/absence or haplotype variation in the population, not sample handling.
 - Three day 110 freshwater fish (T6_SPLL_FW1, FW4, FW6) share one such genotype at several loci and form their own cluster on PC2. They are not excluded. In the by-day sensitivity analysis they make up half of the day 110 FW group.
+- Genotypes (D-028): the fish form a sibship. 584 of the 595 pairs fall in the first-degree kinship range (median 0.28). Haplotypes segregating within a family fit the on/off genes noted above.
 
 ## Read QC and quantification
 

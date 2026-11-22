@@ -7,6 +7,9 @@ GSE179972:
     (D-013). The 7 dpi contrast rests on two fish and is indicative only."
   - "Only 0 dpi fish were sequenced as controls, so each dpi-vs-0 contrast also contains the
     effect of time in the trial."
+  - "Genotypes (D-028): d00_F4 and d00_F5 are one fish, so the 0 dpi control group holds five
+    fish, not six. The four liver-profile runs come from four of the 4 dpi fish (d07_F2-F5
+    match d04_F1-F4, in order), so they are not extra 7 dpi fish."
 
 PRJNA816922:
   - "3'-end library (results/qc/position_bias.tsv): counted without tximport's length offset
@@ -19,6 +22,9 @@ E-MTAB-8276:
   - "Three day 110 freshwater fish (T6_SPLL_FW1, FW4, FW6) share one such genotype at several
     loci and form their own cluster on PC2. They are not excluded. In the by-day sensitivity
     analysis they make up half of the day 110 FW group."
+  - "Genotypes (D-028): the fish form a sibship. 584 of the 595 pairs fall in the first-degree
+    kinship range (median 0.28). Haplotypes segregating within a family fit the on/off genes
+    noted above."
 
 E-MTAB-8855:
   - "Site is a composite of marine farm, freshwater hatchery, sampling date and water
@@ -29,8 +35,11 @@ E-MTAB-8855:
 
 PRJNA1244153:
   - "34-65% of reads fall on rRNA (median 45%), which suggests incomplete rRNA depletion. With
-    the 6 M-spot cap, about 4-5 M reads per run remain for genes. Three fish per group, so power
+    the 6 M-spot cap, about 4-5 M reads per run remain for genes. Three runs per group, so power
     is low."
+  - "Genotypes (D-028): one fish gave both a damaged (GSM8880602) and a non-damaged (GSM8880604)
+    run, so the six runs from affected fish come from five fish. The damaged-vs-non-damaged
+    contrast is therefore partly paired; the contrasts with the control fish are not affected."
   - "The GEO series summary names mmp9, ccl19 and il8 as key genes of damaged against
     non-damaged tissue. Here mmp9 (log2FC 3.2) and ccl19a.1 (log2FC 2.4) are up
     in damaged tissue vs healthy fish. The il8 genes are below 13 TPM and are removed by the
@@ -75,3 +84,7 @@ PRJNA552604:
     the response is consistent with the Australian lesion signature (D-026). Susceptible fish
     were lighter, so severity and size cannot be separated."
   - "The authors removed outliers after a PCA without naming them; all 23 runs are kept here."
+  - "Genotypes (D-028): F468G and F558G are closer than any other pair of different fish in the
+    project (kinship 0.39) and have the most similar expression profiles of the dataset. F558G
+    may hold RNA from two fish. Leaving either out does not change the result, but the number of
+    significant genes depends on single fish: 2 to 184 when one susceptible fish is left out."

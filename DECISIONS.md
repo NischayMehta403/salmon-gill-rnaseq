@@ -475,6 +475,46 @@ pushed **before** any phase-2 result was computed; the commit that adds them is 
     (`results/genotype/run_list.tsv`). Read lengths differ three-fold between datasets, so a
     fixed number of spots would have given them unequal coverage.
   - *Target genes.* 4,275 genes, 9.6 Mb.
+  - *Sequence outside the panel (2026-11-15, before any genotype was computed).* The 223 runs
+    outside the discovery panel were read to 150 Mb, not 300 Mb, to halve the run time on the
+    four available cores; the 36 panel runs kept 300 Mb. One run with no read length or spot
+    count in its record (E-MTAB-8855 S8) took the dataset's median read length and was not
+    capped.
+  - *Mitochondrial clades (2026-11-22, when the code was written, before the analysis
+    step).* Runs are compared on core positions: positions with a consensus in at least 90%
+    of the runs. A run with a consensus at fewer than 100 positions is set aside before the
+    core is defined, and a run with a consensus at fewer than 80% of the core gets no clade.
+    Two clades come from average linkage on differences per kb; runs with no difference on
+    the core share a haplotype.
+  - *Outcome of the site filter (2026-11-22).* 246 of the 52,193 candidate sites passed;
+    6,739 were removed as fixed heterozygotes. The rule "call rate ≥ 0.5 in every dataset"
+    is set by the dataset with the least gene coverage: PRJNA1244153, whose reads are
+    34-65% rRNA, and the four liver-profile runs of GSE179972. With 246 sites, 30 of the 36
+    PRJNA1244153 pairs and all 110 pairs that involve a GSE179972 liver-profile run fell
+    below 200 shared sites, so two identity questions could not be answered.
+  - *Sensitivity analyses (2026-11-22, after the primary results were seen; post hoc).*
+    Each question was repeated on the sites informative for it. Identity within a dataset
+    uses the sites called in at least 50% of that dataset's runs (1,729-5,289 sites).
+    Identity across datasets uses the sites called in at least 50% of the runs of both
+    datasets. Lineage uses the sites called in at least 50% of all runs (3,037 sites, 111
+    diagnostic). The paralogue filter, the genotype rules and the thresholds are unchanged.
+    Both versions are reported, and the pre-registered one is the primary result.
+  - *Reading the identity calls (post hoc).* The 51 pairs labelled as one fish are positive
+    controls: they give the range of kinship and discordance of true duplicates (0.427-0.475
+    and at most 0.034 on the dataset-specific sites). Every unexpected pair is compared with
+    that range and with the similarity of the two expression profiles. For the flagged runs,
+    three signs of a library that mixes two fish are also reported: heterozygosity, the share
+    of allele fractions between the genotype bands, and the median kinship with the other
+    runs of the dataset. No threshold was fixed for them, so they are descriptive.
+  - *Effect on the differential expression (2026-11-22).* The check that D-023 asks for is
+    done by leaving out each fish of the group that holds the duplicated pair in turn
+    (`sgr.duplicate_check`). Leaving out a run always lowers power, so the variants that
+    leave out one run of the pair are compared with those that leave out another fish.
+  - *PRJNA1244153.* One damaged/non-damaged pair from the same fish was found, not three, so
+    the paired sensitivity analysis is not run.
+  - *Exploratory addition (post hoc).* Hudson's Fst between the fish of each pair of datasets,
+    with one run per genetic individual. Runs are joined into one individual when their
+    kinship is at least the lowest kinship of the labelled pairs (0.427).
 
 ### D-024 · Ss4R ohnologue pairs: co-response and its reproducibility across studies (2026-11-13) · Active
 - **Question.** The salmonid whole-genome duplication (Ss4R) left thousands of gene pairs.
@@ -685,3 +725,74 @@ pushed **before** any phase-2 result was computed; the commit that adds them is 
   - The library kit of PRJNA816922. The article is on a host that is not on the allowed list
     (`journals.biologists.com`). The 3'-end profile itself is measured (D-015).
   - Five notes on datasets that were not reprocessed (`config/dataset_curation.yaml`).
+
+### D-028 · Outcome of the genotype analysis (2026-11-22) · Active
+- **Lineage (H-G1, H-G2).** Both hypotheses hold (`results/genotype/`).
+  - PC1 (29% of the genotype variance) separates the anchors completely: North American
+    anchors −14.8 to −9.7, European anchor +5.5 to +6.6.
+  - GSE166760 (Tasmania) is North American-like (ancestry index 0.85-0.93). The four
+    datasets predicted European are European-like (dataset medians 0.11-0.17).
+    PRJNA1244153 (Chile, no prediction) is European-like (0.04-0.10).
+  - No run is intermediate: the highest European-like index is 0.26 and the lowest North
+    American-like one 0.80.
+  - The mitochondrial clade agrees with the nuclear call in all 252 runs that have a clade;
+    seven PRJNA1244153 runs cover too little of the mitochondrial core.
+  - On the 3,037 sites of the sensitivity analysis the calls are the same, and the two
+    ancestry indices correlate at r = 0.996.
+- **Identity (H-G3).**
+  - The PRJNA1116796 and GSE166760 predictions hold: 48 of 48 and 3 of 3 labelled pairs
+    are the same individual, and no other pair of those datasets is.
+  - The prediction that no other two runs are the same individual does not hold. The
+    pre-registered analysis calls 22 unexpected pairs; the dataset-specific sites call 14
+    (`flagged_pairs.tsv`). The 51 labelled pairs, the positive controls, have kinship
+    0.427-0.475 and discordance at most 0.034 on those sites. The 14 pairs are read as
+    follows.
+    - *GSE179972, d00_F4 and d00_F5: one fish.* Kinship 0.463, within the control range.
+      The two expression profiles are the most similar of the 325 pairs in the analysis.
+    - *GSE179972, the four liver-profile runs: four of the 4 dpi fish.* d07_F2 to d07_F5
+      match d04_F1 to d04_F4, in order (kinship 0.436-0.456). This answers the question that
+      D-023 left without a prediction. The pre-registered sites could not answer it.
+    - *PRJNA1244153: one fish in both disease groups.* The damaged run GSM8880602 and the
+      non-damaged run GSM8880604 come from one fish. The other four runs from affected
+      fish come from four different fish.
+    - *PRJNA552604, F468G and F558G: unresolved.* Kinship 0.394. That is above any
+      non-duplicate pair in this project, but below every labelled pair. Their expression
+      profiles are the most similar pair of the dataset. F558G also has the highest
+      heterozygosity and the highest median kinship with the other fish of its dataset.
+      This fits a library that holds RNA from fish 468 mixed with another fish's RNA. It
+      also fits a duplicate with a poorer library, and the data cannot tell these apart.
+    - *E-MTAB-8276, seven pairs: close relatives, not duplicates.* Every pair has lower
+      kinship (0.354-0.375) and higher discordance (0.057-0.067) than any labelled pair, and
+      six of the seven span two sampling days or two treatment groups. In all, 584 of the
+      595 pairs fall in the first-degree range, with median kinship 0.28: the fish form a
+      sibship.
+  - The pre-registered analysis also flagged PRJNA852873 A42 and A43 (0.361). On the
+    dataset-specific sites that pair is first-degree (0.308).
+  - No fish appears in two datasets: no cross-dataset pair is the same individual, in
+    either analysis (29,092 pairs). Thirteen pairs reach the first-degree range (at most
+    0.22). They involve three runs again and again, so they are not read as relatives.
+- **Effect on the differential expression** (`results/genotype/duplicate_de_check_summary.tsv`).
+  - *GSE179972.* Leaving out one copy of the duplicated control removes 9-27% of the
+    significant genes. Leaving out another control changes the count by −28% to +21%
+    (median per contrast −12% to +3%). Leaving out d00_F5 gives the fewest genes in three
+    of the four contrasts, the expected sign of a control group that looks more uniform than
+    it is. The effect is within what one fish can do, and the fold changes do not move
+    (Spearman ρ ≥ 0.987 against the primary analysis).
+  - *PRJNA552604.* Leaving out F468G or F558G leaves 5 or 3 significant genes, against 9.
+    Leaving out the other susceptible fish leaves 2 to 184. The nine genes of §3.2 are not
+    a stable result, and the flagged pair does not drive them.
+- **Decisions.**
+  - The primary analyses are not changed. The 0 dpi group of GSE179972 holds five fish, not
+    six, and its contrasts are slightly optimistic. Any new use of GSE179972 should leave out
+    d00_F4 or d00_F5.
+  - The four liver-profile runs stay excluded (D-013). They are not extra 7 dpi fish, so the
+    7 dpi contrast rests on two fish, as phase 1 assumed.
+  - PRJNA1244153: one pair is not enough for the paired analysis (D-023). The
+    damaged-vs-non-damaged contrast is partly paired, and the unpaired model is conservative
+    for it. The contrasts with the control fish are not affected.
+  - Theme pairs (`results/genotype/theme_pairs_lineage.tsv`): the AGD pair (Ireland,
+    European; Australia, North American) and the seawater pair (USA, North American; Norway,
+    European) cross the two lineages. The complex gill disease pair (Scotland, Chile) does
+    not.
+  - The GSE179972 and PRJNA552604 findings join the evidence that the owner may send to the
+    data curators (`HANDOFF.md`).
