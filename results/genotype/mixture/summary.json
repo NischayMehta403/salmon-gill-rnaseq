@@ -1,0 +1,14 @@
+{
+ "depth 20, PRJNA552604 F468G-F558G: SRR9642658 -> SRR9642629": "same fish with a second fish mixed in (alpha 0.225)",
+ "depth 20, PRJNA552604 F468G-F558G: SRR9642629 -> SRR9642658": "unresolved (alpha 0.030)",
+ "depth 20, PRJNA552604 F468G-F493G (different fish): SRR9642658 -> SRR9642652": "different fish (alpha 0.120)",
+ "depth 20, PRJNA552604 F468G-F493G (different fish): SRR9642652 -> SRR9642658": "different fish (alpha 0.190)",
+ "depth 20, GSE179972 d00_F4-d00_F5 (duplicate): SRR15110213 -> SRR15110214": "unresolved (alpha 0.030)",
+ "depth 20, GSE179972 d00_F4-d00_F5 (duplicate): SRR15110214 -> SRR15110213": "same fish with a second fish mixed in (alpha 0.035)",
+ "depth 50, PRJNA552604 F468G-F558G: SRR9642658 -> SRR9642629": "same fish with a second fish mixed in (alpha 0.220)",
+ "depth 50, PRJNA552604 F468G-F558G: SRR9642629 -> SRR9642658": "same fish, clean (alpha 0.025)",
+ "depth 50, PRJNA552604 F468G-F493G (different fish): SRR9642658 -> SRR9642652": "different fish (alpha 0.135)",
+ "depth 50, PRJNA552604 F468G-F493G (different fish): SRR9642652 -> SRR9642658": "different fish (alpha 0.200)",
+ "depth 50, GSE179972 d00_F4-d00_F5 (duplicate): SRR15110213 -> SRR15110214": "same fish, clean (alpha 0.025)",
+ "depth 50, GSE179972 d00_F4-d00_F5 (duplicate): SRR15110214 -> SRR15110213": "same fish, clean (alpha 0.025)"
+}

@@ -131,9 +131,11 @@ def classify(res: dict) -> str:
 
 
 def analyse(sites_file: Path, sites_table: Path, counts_dir: Path, pairs: list[tuple[str, str, str]],
-            calibration: tuple[str, str], out_dir: Path) -> pd.DataFrame:
+            calibration: tuple[str, str], out_dir: Path, depths: tuple[int, ...] = (20, 50)) -> pd.DataFrame:
     """``pairs``: (label, run X, run Y); each is tested in both directions. ``calibration``:
-    (run X, run Y) of two different fish, which sets the rates h and g."""
+    (run X, run Y) of two different fish, which sets the rates h and g. The first depth is the
+    one fixed in D-029; the others are a sensitivity analysis added after the results were seen
+    (D-031)."""
     sites = pd.read_csv(sites_file, sep="\t", header=None, names=["chrom", "pos", "ref", "alt"])
     keep = (pd.read_csv(sites_table, sep="\t").het_fraction <= 0.7).to_numpy()
     counts = {}
@@ -146,18 +148,22 @@ def analyse(sites_file: Path, sites_table: Path, counts_dir: Path, pairs: list[t
     h, g = calibrate(*informative(*load(calibration[0]), *load(calibration[1]), keep))
     log.info("calibration %s -> %s: h = %.3f, g = %.3f", *calibration, h, g)
     rows, fractions = [], []
-    for label, x, y in pairs:
-        for a, b in ((x, y), (y, x)):
-            k, n = informative(*load(a), *load(b), keep)
-            res = fit(k, n, h, g)
-            res.update({"pair": label, "x": a, "y": b, "call": classify(res)})
-            rows.append(res)
-            fractions.append(pd.DataFrame({"pair": label, "x": a, "y": b, "k": k.astype(int), "n": n.astype(int)}))
-            log.info("%s %s -> %s: %s", label, a, b, res["call"])
+    for depth in depths:
+        for label, x, y in pairs:
+            for a, b in ((x, y), (y, x)):
+                k, n = informative(*load(a), *load(b), keep, min_depth=depth)
+                res = fit(k, n, h, g)
+                res.update({"pair": label, "x": a, "y": b, "min_depth": depth, "call": classify(res),
+                            "status": "pre-registered (D-029)" if depth == depths[0] else "sensitivity (post hoc)"})
+                rows.append(res)
+                if depth == depths[0]:
+                    fractions.append(pd.DataFrame({"pair": label, "x": a, "y": b, "k": k.astype(int),
+                                                   "n": n.astype(int)}))
+                log.info("depth %d, %s %s -> %s: %s", depth, label, a, b, res["call"])
     out = pd.DataFrame(rows)
     out_dir.mkdir(parents=True, exist_ok=True)
     pd.concat(fractions).to_csv(out_dir / "informative_sites.tsv.gz", sep="\t", index=False)
-    cols = ["pair", "x", "y", "call", "sites", "alpha", "alpha_ci95", "error", "foreign_weight",
+    cols = ["status", "min_depth", "pair", "x", "y", "call", "sites", "alpha", "alpha_ci95", "error", "foreign_weight",
             "weight_same_fish", "weight_half", "weight_one", "h", "g", "share_reads_above_0.35",
             "log_likelihood"]
     out[cols].to_csv(out_dir / "mixture_tests.tsv", sep="\t", index=False)
@@ -177,7 +183,8 @@ def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     out = analyse(args.sites, args.site_table, args.counts_dir, [tuple(p) for p in args.pair],
                   tuple(args.calibration), args.out_dir)
-    summary = {r.pair + ": " + r.x + " -> " + r.y: r.call for r in out.itertuples()}
+    summary = {f"depth {r.min_depth}, {r.pair}: {r.x} -> {r.y}": f"{r.call} (alpha {r.alpha:.3f})"
+               for r in out.itertuples()}
     (args.out_dir / "summary.json").write_text(json.dumps(summary, indent=1))
     return 0
 

@@ -354,29 +354,38 @@ def cell_partition(results: Path, out: Path) -> None:
 
 
 def mixture(results: Path, out: Path) -> None:
-    """Figure 16. Reads of Y that carry the allele X lacks, at sites where X is homozygous."""
+    """Figure 16. Reads of Y that carry the allele X lacks, at sites where X is homozygous, with
+    the call at the pre-registered depth (>= 20) and at the post hoc depth (>= 50)."""
     d = results / "genotype" / "mixture"
     sites = pd.read_csv(d / "informative_sites.tsv.gz", sep="\t")
-    tests = pd.read_csv(d / "mixture_tests.tsv", sep="\t")
+    alltests = pd.read_csv(d / "mixture_tests.tsv", sep="\t")
+    first = alltests.min_depth.min()
+    tests = alltests[alltests.min_depth == first]
+    later = alltests[alltests.min_depth != first].set_index(["x", "y"])
     names = {"SRR9642658": "F468G", "SRR9642629": "F558G", "SRR9642652": "F493G",
              "SRR15110213": "d00_F4", "SRR15110214": "d00_F5"}
-    fig, axes = plt.subplots(2, 3, figsize=(12.5, 6.4), sharex=True)
+    colour = {"same fish, clean": CAT[0], "same fish with a second fish mixed in": CAT[1],
+              "different fish": NEUTRAL, "unresolved": AXIS}
+    fig, axes = plt.subplots(2, 3, figsize=(12.5, 6.6), sharex=True)
     bins = np.linspace(0, 1, 51)
     for ax, (_, t) in zip(axes.T.ravel(), tests.iterrows()):
         m = sites[(sites.x == t.x) & (sites.y == t.y)]
-        f = m.k / m.n
-        ax.hist(f, bins=bins, color=CAT[0] if "same" in t.call else CAT[1] if "mixed" in t.call else NEUTRAL,
-                edgecolor="white", linewidth=0.4)
+        ax.hist(m.k / m.n, bins=bins, color=colour.get(t.call, NEUTRAL), edgecolor="white", linewidth=0.4)
         ax.set_yscale("log")
-        ax.set_title(f"{names.get(t.x, t.x)} → {names.get(t.y, t.y)}: {t.call}", loc="left", fontsize=9)
-        ax.text(0.98, 0.95, f"α = {t.alpha:.3f}\nforeign weight {t.foreign_weight:.3f}\n{t.sites:,} sites",
-                transform=ax.transAxes, ha="right", va="top", fontsize=8, color=INK)
+        ax.set_title(f"{names.get(t.x, t.x)} → {names.get(t.y, t.y)}", loc="left", fontsize=9.5)
+        short = {"same fish with a second fish mixed in": "second fish mixed in"}
+        lines = [f"depth ≥ {first}: {short.get(t.call, t.call)}",
+                 f"α = {t.alpha:.3f}, foreign weight {t.foreign_weight:.3f}, {t.sites:,} sites"]
+        if (t.x, t.y) in later.index:
+            u = later.loc[(t.x, t.y)]
+            lines.append(f"depth ≥ {int(u.min_depth)} (post hoc): {short.get(u.call, u.call)}, α = {u.alpha:.3f}")
+        ax.text(0.98, 0.95, "\n".join(lines), transform=ax.transAxes, ha="right", va="top", fontsize=7.5, color=INK)
     for ax in axes[1]:
         ax.set_xlabel("Share of Y's reads with the allele X lacks")
     for ax in axes[:, 0]:
         ax.set_ylabel("Sites where X is homozygous")
     fig.tight_layout()
-    save(fig, out / "fig16_mixture_test.png", tests)
+    save(fig, out / "fig16_mixture_test.png", alltests)
 
 
 def main(argv=None) -> int:
