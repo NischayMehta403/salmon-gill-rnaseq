@@ -799,3 +799,117 @@ pushed **before** any phase-2 result was computed; the commit that adds them is 
     data curators (`HANDOFF.md`).
 - **Correction to D-027.** The open notes in `config/dataset_curation.yaml` are eight, on six
   datasets that were not reprocessed, not five.
+
+---
+
+## Phase 2b (from 2026-11-27)
+
+On 2026-11-27 the repository owner asked for the work to continue. Two analyses follow up
+open points of phase 2. As in phase 2, D-029 and D-030 were committed and pushed before any
+of their results was computed. Only the format of the input data was inspected beforehand:
+the gene names and the number of nuclei in GSE166686, and how many ohnologue pairs map to
+them.
+
+### D-029 · Deep genotypes for the unresolved PRJNA552604 pair (2026-11-27) · Active
+- **Question.** F468G and F558G have a kinship (0.39) above every pair of different fish but
+  below every labelled duplicate (D-028). Is F558G the same fish as F468G, a library that
+  mixes RNA from fish 468 with RNA from another fish, or a different fish?
+- **Runs and depth.** The first 6 M spots (2 × 150 bp, the phase-1 cap; D-008) of five runs,
+  instead of the 0.5 M of D-023:
+  - the pair: F468G (SRR9642658) and F558G (SRR9642629);
+  - a different fish of the same dataset, as a calibration: F493G (SRR9642652);
+  - the GSE179972 duplicate of D-028, as a calibration of a duplicate: d00_F4 (SRR15110213)
+    and d00_F5 (SRR15110214).
+- **Reads to counts.** As D-023: fastp, bwa-mem2 against one transcript per gene plus
+  NC_001960.1, MAPQ ≥ 30, allele depths at the 52,193 committed candidate sites
+  (`results/genotype/candidate_sites.tsv.gz`). The alignment regions are the transcripts
+  that carry candidate sites, because the target-gene TPM tables of D-023 are not committed.
+  Sites removed as paralogues in D-023 (heterozygous in more than 70% of calls) are left out.
+- **Test, for an ordered pair X → Y.** Sites where both runs have depth ≥ 20 and X is
+  homozygous (other-allele fraction ≤ 0.02). In Y, k of n reads carry the allele that X
+  lacks. Model: k ~ Binomial(n, p), where p is a mixture of five components with free
+  weights: e (sequencing error, 0 ≤ e ≤ 0.02), α/2 + e and α + e (a second fish Z, present at
+  share α ≤ 0.35, heterozygous or homozygous for the other allele), and 0.5 and 1 − e (Y is a
+  different fish, heterozygous or homozygous for the other allele). Fitted by maximum
+  likelihood; α gets a 95% profile-likelihood interval. The "foreign weight" is the weight of
+  the 0.5 and 1 − e components.
+- **Decision rules, per ordered pair.**
+  - *Different fish:* foreign weight ≥ 0.05.
+  - *Same fish, clean:* foreign weight < 0.02 and the upper limit of α below 0.03.
+  - *Same fish with a second fish mixed in:* foreign weight < 0.02 and the lower limit of α
+    above 0.03. Then α is the share of the second fish's RNA.
+  - Anything else is reported as unresolved.
+- **Expected calibrations.** d00_F4 ↔ d00_F5: same fish, clean, in both directions.
+  F468G → F493G: different fish. If a calibration fails, the pair is not interpreted.
+- **Predictions for the pair.** None is made; the three outcomes are equally open. If F558G
+  is a mixed library, the test in the other direction (F558G → F468G) should find F468G
+  clean.
+
+### D-030 · Do Ss4R copies divide the gill's cell types, and does that explain their responses? (2026-11-27) · Active
+- **Question.** D-024 found that the two copies of an Ss4R ohnologue pair mostly respond
+  alike, and that where they differ, the difference replicates between studies, most
+  strongly for seawater. Bulk RNA cannot tell whether a copy difference arises inside the
+  same cells (regulatory divergence) or because the copies are expressed in different cell
+  types whose proportions change (cell-type partitioning). A single-nucleus atlas of the
+  gill can.
+- **Data.** GSE166686 (West et al. 2021, PMC8129531): eight 10x Chromium v3 single-nucleus
+  libraries of gill, two fish at each of four states. T1: parr in fresh water under constant
+  light; T2: after eight weeks of short days; T3: after eight more weeks of constant light
+  (smolts, fresh water); T4: smolts 24 h after transfer to seawater. The deposited files are
+  gene × nucleus count matrices from Cell Ranger against ICSASG_v2 with the NCBI annotation
+  (`GSE166686_RAW.tar`, MD5 1ccf293f09badee905acde92af2fe2c4).
+- **Gene mapping.** ICSASG_v2 gene names are matched to the GTF of GCF_000233375.1 (Seurat
+  replaces "_" with "-"), and through NCBI GeneID to the fSalSal1 genes of D-024. A
+  fSalSal1 symbol with more than one GeneID is dropped.
+- **Nuclei and clusters** (scanpy, `envs/lock/sgr-sc.linux-64.explicit.txt`).
+  - Nuclei with fewer than 200 detected genes, or more than the 99.5th percentile, are
+    removed; genes detected in fewer than 10 nuclei are removed.
+  - Counts per 10,000, log1p; 2,000 highly variable genes (flavor "seurat", by sample); 30
+    principal components; Harmony on sample; 15 neighbours; Leiden at resolution 1.0, seed 0.
+  - Clusters with fewer than 50 nuclei are not used.
+  - Ionocyte (mitochondrion-rich cell) clusters are those whose mean marker score is at
+    least half that of the highest cluster. The markers are the seawater genes of D-011:
+    every gene whose RefSeq product is sodium/potassium-transporting ATPase subunit
+    alpha-1, cystic fibrosis transmembrane conductance regulator I or II, or solute carrier
+    family 12 member 2. The score of a nucleus is the mean z-scored log expression of the
+    markers.
+- **Profiles.** For each gene and cluster, the mean counts per 10,000 over the fresh-water
+  nuclei (T1-T3): μ(g, c). Cluster proportions per fish, π(c), averaged over the two fish
+  of a state.
+- **Eligible pairs.** Separable pairs of D-024 whose two copies both map, each with at least
+  50 UMIs and at least 20 nuclei with a count.
+- **H-C1, partitioning (descriptive).** The copy profile similarity of a pair is the Pearson
+  correlation of log(1 + μ) of its two copies across the clusters. The reliability of a gene
+  is the same correlation between its profiles in fish 1 and fish 2 of each state. A pair is
+  partitioned if its copy similarity is below the lower reliability of its two copies.
+  Reported: the share of partitioned pairs, with a bootstrap 95% interval.
+- **H-C2, partitioning and co-response.** Across eligible pairs, copy profile similarity is
+  positively associated with the bulk co-response of D-024 (the correlation of the two
+  copies' Wald statistics across 24 contrasts): partial Spearman correlation, controlling
+  for the snRNA mean expression of the pair and the protein identity of the copies,
+  ρ > 0 at p < 0.05.
+- **H-C3, composition predicts the seawater copy differences (main test).**
+  - The composition-only seawater response of a gene is
+    LFC_comp(g) = log2[Σ_c π_c(T4) μ(g, c) / Σ_c π_c(T3) μ(g, c)], with 0.01 added to each
+    sum. For a pair, Δ_comp = LFC_comp(copy A) − LFC_comp(copy B), as in D-024.
+  - Prediction: Δ_comp correlates positively with the bulk copy difference Δ of both
+    pre-specified seawater contrasts (PRJNA816922 SW_control_vs_FW_control and E-MTAB-8276
+    SW_vs_FW): Spearman ρ > 0 with a label-swap permutation p < 0.05 (10,000 permutations,
+    as in D-024), in each contrast.
+  - Specificity: of the 24 contrasts of D-024, the two seawater contrasts rank among the six
+    with the highest ρ(Δ_comp, Δ).
+  - Direction: of the seawater pairs whose copy difference replicated in D-024
+    (`results/ohnologues/replicated_divergent_pairs.tsv`, seawater, separable), more than
+    half have Δ_comp of the same sign as their bulk Δ (one-sided binomial p < 0.05).
+  - Positive control, first: across genes, LFC_comp correlates positively with the bulk
+    seawater log2 fold change in both contrasts. If it does not, H-C3 is not interpreted.
+- **Decomposition (descriptive).** The snRNA pseudo-bulk response of T4 against T3 (mean
+  counts per 10,000 over all nuclei of the state) is split into the composition part above
+  and a within-cluster remainder. Each part's Δ is correlated with the bulk Δ, and both are
+  set against the replication ceiling of D-024 (ρ = 0.35 between the two seawater studies).
+- **Limits stated in advance.** Nuclei, not cells: nuclear RNA differs from cytoplasmic RNA.
+  Two fish per state. Cell Ranger discards multi-mapped reads, so the most similar copies are
+  under-counted (hence the separable-pair restriction and the UMI threshold). The atlas fish
+  differ in stock and rearing from the bulk studies. T4 has fish 24 h after seawater
+  transfer, so T3 → T4 shares the duration of the two bulk seawater tests but not their
+  stocks.

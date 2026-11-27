@@ -1,0 +1,15 @@
+# Single-nucleus analysis for phase 2b (DECISIONS.md D-030): clustering of the GSE166686 gill
+# nuclei and cell-type profiles of Ss4R ohnologues.
+# Exact build: envs/lock/sgr-sc.linux-64.explicit.txt
+name: sgr-sc
+channels: [conda-forge, bioconda]
+dependencies:
+  - python=3.12
+  - scanpy=1.11.4
+  - anndata=0.12.2
+  - leidenalg=0.10.2
+  - python-igraph=0.11.9
+  - harmonypy=0.0.10
+  - scikit-learn=1.7.2
+  - pyyaml
+  - pytest
