@@ -1,8 +1,8 @@
 # Completion report
 
 > Close-out of the brief *Comparative feasibility analysis of public Atlantic salmon gill
-> RNA-seq datasets across aquaculture regions*, phases 1 and 2. Written on 2026-11-22 for the
-> repository owner. AI-assisted (Claude Code; `DECISIONS.md` D-007) and not peer reviewed.
+> RNA-seq datasets across aquaculture regions*, phases 1, 2 and 2b. Written on 2026-11-22 and
+> updated on 2026-11-27 for the repository owner. AI-assisted (Claude Code; `DECISIONS.md` D-007) and not peer reviewed.
 > Every number below comes from a committed file named next to it. This is a summary; the
 > details are in the linked files.
 
@@ -18,6 +18,9 @@
   that replicate between studies. A gill-damage programme replicates across diseases and
   regions, but is not lesion-specific. A regional study needs four to six farm sites per
   region, analysed at the site level.
+- *Phase 2b.* In a public single-nucleus atlas of the gill, the copies of nearly half of the
+  duplicated gene pairs sit in different cell types, and such pairs respond less alike in
+  bulk tissue. Deep genotypes show that one Scottish library is mostly another fish's RNA.
 
 The work is on branch `claude/ecstatic-keller-90rc1m`, in pull request #3
 (https://github.com/NischayMehta403/Portfolio/pull/3). The pull request is open, and nothing
@@ -52,7 +55,16 @@ has been merged into the default branch.
 | Variance components, power of a regional design, pseudo-replication and the tank-unit check | `results/variance/`, D-025 |
 | Phase-2 report and figures 11–14 | `docs/phase2_report.md`, `results/figures/fig11-fig14` |
 | Updated methods, provenance, compute notes, decision log, tasks, handoff | `docs/`, `DECISIONS.md`, `TASKS.md`, `HANDOFF.md` |
-| 82 automated tests (29 for phase 2) | `tests/` |
+| 90 automated tests (29 for phase 2, 8 for phase 2b) | `tests/` |
+
+**Phase 2b** (2026-11-27; D-029 to D-031, fixed in advance in commit `0905c5a`)
+
+| Item | Where |
+|---|---|
+| Fresh-container rebuild: environments, and the reference from the pinned snapshot (manifest identical to the committed one) | `envs/lock/`, D-031 |
+| Cell-type partitioning of Ss4R pairs in the GSE166686 gill atlas (19,610 nuclei) | `results/cell_partition/`, `workflow/run_cell_partition.sh`, D-030 |
+| Deep genotypes and a mixture test for the unresolved PRJNA552604 pair | `results/genotype/mixture/`, `workflow/run_mixture_check.sh`, D-029 |
+| Report sections 3.7–3.8, figures 15–16, a sixth environment (`sgr-sc`) | `docs/phase2_report.md`, `results/figures/fig15-fig16`, `envs/` |
 
 ## 2. Datasets and their suitability
 
@@ -104,7 +116,11 @@ three theme pairs fixed in advance.
 - variance components by the method of moments, limma-type moderation, power by numerical
   integration, both checked by simulation.
 
-**Environments.** Five conda environments, each with an exact lock file in `envs/lock/`:
+**Phase-2b steps:** single-nucleus clustering with scanpy, Harmony and Leiden; cell-type
+profiles of Ss4R copies and their split-half reliability; composition-predicted copy
+differences; and a binomial mixture model of allele reads for the deep genotypes.
+
+**Environments.** Six conda environments, each with an exact lock file in `envs/lock/`:
 
 | Environment | Main contents |
 |---|---|
@@ -113,6 +129,7 @@ three theme pairs fixed in advance.
 | `sgr-r` | R 4.5.3, tximport 1.38.2, DESeq2 1.50.2, apeglm 1.32.0, fgsea 1.36.2 |
 | `sgr-gs` | R 4.4.3 and msigdbr 7.5.1, used only to export the MSigDB v7.5.1 gene sets |
 | `sgr-geno` | bwa-mem2 2.2.1, samtools 1.22.1, bcftools 1.22, htslib 1.24, MCScanX 1.0.0 |
+| `sgr-sc` | Python 3.12, scanpy 1.11.4, anndata 0.12.2, leidenalg 0.10.2, harmonypy 0.0.10, scikit-learn 1.5.2, scipy 1.14.1 |
 
 Everything ran in this session's container (4 vCPU, 15 GB RAM). No paid compute was
 provisioned. Phase-2 run times are in `docs/compute_requirements.md` §8; the genotypes took
@@ -120,11 +137,14 @@ the longest, at a median of 173 s per run.
 
 ## 4. Tests and validation
 
-**Software tests.** On 2026-11-22, `pytest -q` with the tool paths set (README step 3) gave
-`82 passed`. The phase-2 tests (`tests/test_phase2.py`) check every new estimator on
-synthetic data with a known answer: genotype calls, KING-robust kinship, PCA and ancestry,
+**Software tests.** On 2026-11-27, in a freshly rebuilt container, `pytest -q` with the tool
+paths set (README step 3) gave `90 passed`. The phase-2 and phase-2b tests
+(`tests/test_phase2.py`, `tests/test_phase2b.py`) check every new estimator on synthetic
+data with a known answer: genotype calls, KING-robust kinship, PCA and ancestry,
 dataset-specific identity, Fst, the Ss4R rule, the permutation test, the variance
-components, the moderation and the power formulas.
+components, the moderation and the power formulas, the gene mapping, the composition model,
+the partial correlation and the mixture model (a clean duplicate, a 20% mixture and a
+different fish are told apart).
 
 **Scientific validation.**
 
@@ -136,6 +156,8 @@ components, the moderation and the power formulas.
 | Ohnologue map against known biology | The seven most similar chromosome pairs are the arms of delayed rediploidization (Lien et al. 2016) |
 | Variance-component estimator on simulated data | true values recovered, including a nested, rank-deficient design |
 | Power formula against simulation (two-fold difference, six fish per site) | simulated vs formula: 0.087 vs 0.087 at 3 sites, 0.805 vs 0.806 at 6, 0.998 vs 0.998 at 10 (`results/variance/simulation_check.tsv`) |
+| Reference rebuilt from the pinned BLAST snapshot in a fresh container | all 96,661 accessions and sequence MD5s identical to the committed manifest |
+| Mixture test on real calibration pairs (depth ≥ 50) | the known duplicate is "same fish, clean" and two different fish are "different fish", in both directions |
 
 ## 5. Findings and limitations
 
@@ -169,13 +191,27 @@ components, the moderation and the power formulas.
    sites per region give half the genes 80% power for a two-fold difference; three or fewer
    give under 1%. Treating fish as replicates inflates false positives 3- to 34-fold.
 
-**Main limitations** (`docs/methods_and_limitations.md` §10 and limitations 13–17):
+**Phase 2b** (`docs/phase2_report.md` §3.7–3.8):
+1. **Copies divide the gill's cell types.** In the GSE166686 atlas, 47% of 4,640 expressed
+   Ss4R pairs are partitioned among cell types beyond split-half noise, and the more alike
+   the copies' cell-type profiles, the more alike their bulk responses (partial ρ = 0.24,
+   p = 4 × 10⁻⁵⁵; pre-registered, holds).
+2. **The seawater composition test could not be made.** Its positive control failed: 24 h
+   of seawater leaves the ionocyte share unchanged (11.6% to 12.0%), and the atlas's own
+   seawater response does not resemble the bulk studies.
+3. **The unresolved Scottish library is mostly another fish.** F558G carries fish 468's
+   genome with about 22% of a second fish's RNA. This is a post hoc reading: the
+   pre-registered duplicate calibration failed at depth ≥ 20 and passed at depth ≥ 50.
+
+**Main limitations** (`docs/methods_and_limitations.md` §10 and limitations 13–18):
 - Region is aliased with study everywhere, and with lineage in two theme pairs.
 - Few units for the variance components: three farms, six tanks.
 - RNA-seq genotypes carry allele-specific expression and paralogue errors; the
   pre-registered site filter kept 246 sites, and the dataset-specific sites were chosen
   after the primary results.
-- The ohnologue analysis cannot separate regulatory from cell-type divergence.
+- The ohnologue analysis cannot separate regulatory from cell-type divergence in bulk data;
+  the atlas (phase 2b) is of nuclei, from two fish per state, and could not settle it for
+  seawater.
 - Several analyses were added after their results were seen; each is labelled post hoc.
 - The curation was done by an AI assistant and has not been double-checked by a person.
 
@@ -190,15 +226,15 @@ environment's network settings or read the paper in a browser.
 (`docs/compute_requirements.md` §4–6; *extrapolated*):
 - full-depth quantification of the 188 main runs: about 50 h on 4 cores;
 - all 22 eligible datasets at the 6 M cap: about 43 h on 4 cores;
-- genotypes of the two PRJNA552604 runs at full depth, to tell a mixed library from a
-  duplicate: about 3 h on 4 cores (pilot rate of D-023).
+- the other 20 PRJNA552604 runs at 6 M spots, to name the second fish in F558G: about
+  2.5 h on 4 cores (measured rate of D-029).
 
 ## 7. How to reproduce
 
 Run from `research/salmon-gill-rnaseq` on Linux x86-64. The canonical steps are README
-§Reproducing (steps 1–7).
+§Reproducing (steps 1–8).
 
-1. Create the five environments from the lock files (README steps 1 and 7).
+1. Create the six environments from the lock files (README steps 1, 7 and 8).
 2. Write `work/local_config.yaml` (README step 2) and run the tests (README step 3).
 3. Rebuild discovery and screening (README step 4), then run the pipeline for the nine
    datasets (README step 5), the sensitivity analyses and the synthesis (README step 6).
@@ -206,6 +242,8 @@ Run from `research/salmon-gill-rnaseq` on Linux x86-64. The canonical steps are 
 4. Phase 2 (README step 7): record verification (minutes; needs NCBI and EBI), ohnologues
    (about 15 min), genotypes (about 4–5 h on 4 cores), the duplicate check (about 7 min),
    then the lesion signature, variance ladder, tank-unit check and figures 11–14 (minutes).
+5. Phase 2b (README step 8): the cell-type analysis (about 7 min) and the mixture test (about
+   45 min on 4 cores, after the reference FASTA of step 5), then figures 15–16.
 
 A re-run should reproduce the committed results up to floating-point noise, unless the
 pinned BLAST snapshot has been retired. In that case, follow `HANDOFF.md` §2.
@@ -215,15 +253,16 @@ pinned BLAST snapshot has been retired. In that case, follow `HANDOFF.md` §2.
 **For the repository owner** (`HANDOFF.md` §4):
 1. Review pull request #3 and decide whether to merge it.
 2. Decide whether to report the data-quality findings to the authors or the repositories:
-   the GSE179972 liver-profile runs and duplicated control, and the PRJNA552604 pair.
-   Nothing has been sent.
+   the GSE179972 liver-profile runs and duplicated control, and the PRJNA552604 library
+   F558G, which is mostly fish 468's RNA. Nothing has been sent.
 3. Choose a licence.
 
 **Optional scientific work:**
-4. Resolve the PRJNA552604 pair (ask the authors, or genotype both runs at full depth).
+4. Name the second fish in F558G (genotype the other PRJNA552604 runs, or ask the authors).
 5. Re-run the GSE179972 analyses with five controls, if the stricter reading is preferred.
 6. Extend the reanalysis to the other eligible datasets (`docs/compute_requirements.md` §6).
-7. Test the copy-specific responses of the most divergent ohnologue pairs with a design that
-   separates cell types (single-nucleus data exist for the gill; GSE166686).
+7. Separate regulation from composition for the seawater copy differences with a
+   single-cell design that samples the same stock before and after transfer, with more
+   than two fish per state (the public atlas could not, D-031).
 8. Run the regional study that phase 2 sizes: six farm sites per region, six fish per site,
    one genotyped stock, time-matched controls, one protocol, and analysis on site means.

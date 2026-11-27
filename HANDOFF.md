@@ -1,7 +1,7 @@
 # Handoff
 
 > For whoever continues this project, whether a person or a new AI session. Last updated:
-> 2026-11-22, at the end of phase 2. Read this with `TASKS.md` (what is done) and
+> 2026-11-27, at the end of phase 2b. Read this with `TASKS.md` (what is done) and
 > `DECISIONS.md` (why). `COMPLETION_REPORT.md` summarises the whole project.
 
 ## 1. Where things stand
@@ -32,7 +32,17 @@ Everything below is done and committed. Nothing is running.
 - *Ss4R ohnologues* (D-024). 10,288 pairs mapped. Copy differences replicate between studies.
 - *Lesion signature* (D-026). It replicates, but also in five of seven negative controls.
 - *Variance and power* (D-025). A regional study needs four to six sites per region.
-- *Tests.* 82 automated tests pass with the tool paths set (README step 3).
+- *Tests.* 90 automated tests pass with the tool paths set (README step 3).
+
+**Phase 2b** (`docs/phase2_report.md` §3.7–3.8, D-029 to D-031; specified in commit
+`0905c5a` before any result).
+- *Cell types.* In the GSE166686 gill atlas, the copies of 47% of 4,640 expressed Ss4R pairs
+  are partitioned among cell types, and partitioned copies respond less alike in bulk tissue
+  (partial ρ = 0.24). The composition test of the seawater copy differences could not be
+  made: the positive control failed, because 24 h of seawater does not change the ionocyte
+  share.
+- *The Scottish pair.* At a post hoc depth threshold, F558G carries fish 468's genome with
+  about 22% of a second fish's RNA; the pre-registered calibration of the test failed.
 
 ## 2. If the cloud session was lost
 
@@ -60,7 +70,7 @@ Most phase-1 [VERIFY] items were closed in phase 2 (D-027). What remains:
 | Item | Where it matters | How to close it |
 |---|---|---|
 | Library kit of PRJNA816922 (3'-end by read positions; D-015) | count model of the USA dataset | Methods of Monette & Velotta 2022; the journal host (`journals.biologists.com`) is not on the allowed list |
-| PRJNA552604, runs F468G and F558G (D-028) | one susceptible fish may be counted twice, or one library may mix two fish | ask the authors (Robledo et al. 2020) whether the two libraries share RNA |
+| PRJNA552604, F558G (D-031) | the library is fish 468's RNA with about 22% of a second fish's; the second fish is unknown | genotype the other PRJNA552604 runs at 6 M spots and test each as the second fish (about 2.5 h on 4 cores), or ask the authors (Robledo et al. 2020) |
 | Eight [VERIFY] notes on six datasets that were not reprocessed | catalogue fields only | `config/dataset_curation.yaml`, as noted in each entry |
 | Three references not verified (Foyle 2020, Korotkevich fgsea preprint, Vasimuddin 2019) | citations only | `docs/references_verification.tsv` |
 
@@ -81,7 +91,8 @@ Most phase-1 [VERIFY] items were closed in phase 2 (D-027). What remains:
      `results/qc/GSE179972/tissue_identity.tsv`,
      `data/metadata/record_verification/GSE179972_author_counts_panels.tsv`,
      `results/genotype/flagged_pairs.tsv`.
-   - PRJNA552604 (Robledo et al. 2020): F468G and F558G (D-028).
+   - PRJNA552604 (Robledo et al. 2020): the library F558G holds fish 468's genome with about
+     22% of a second fish's RNA (D-028, D-031; `results/genotype/mixture/`).
 4. **Scientific judgement.**
    - The primary GSE179972 analysis keeps both runs of the duplicated control, because the
      leave-one-out check shows a small effect. A stricter reading would drop one and re-run

@@ -1,11 +1,11 @@
 # What public Atlantic salmon gill RNA-seq can still show: verified records and samples, duplicated genes, a tissue-damage programme and the design of a regional study
 
-*Phase-2 report, draft for internal review, 2026-11-22. AI-assisted (Claude Code;
-`DECISIONS.md` D-007). Not peer reviewed, not submitted. It follows
-`docs/feasibility_report.md` (phase 1). Every number below comes from a committed file under
-`results/` or `data/`. The analyses were specified in `DECISIONS.md` D-020 to D-026 and
-committed (commit `12de167`) before any of their results existed. Additions made later are
-labelled as such.*
+*Phase-2 report, draft for internal review, 2026-11-22, with the phase-2b additions of
+2026-11-27 (§3.7, §3.8). AI-assisted (Claude Code; `DECISIONS.md` D-007). Not peer reviewed,
+not submitted. It follows `docs/feasibility_report.md` (phase 1). Every number below comes
+from a committed file under `results/` or `data/`. The analyses were specified in
+`DECISIONS.md` D-020 to D-026 and D-029 to D-030, and committed (commits `12de167` and
+`0905c5a`) before any of their results existed. Additions made later are labelled as such.*
 
 ## Abstract
 
@@ -57,6 +57,16 @@ seventh of the between-fish variance (0.30), and the between-study variance (0.3
 to five sites per region for half of the genes to reach 80% power. With three or fewer
 sites, under 1% of genes do. Treating fish as replicates inflates false positives three- to
 34-fold.
+
+**Phase 2b: cell types and one more sample.** In a public single-nucleus atlas of the gill,
+the two copies of 47% of 4,640 expressed Ss4R pairs are partitioned among cell types, and the
+more alike the copies' cell-type profiles, the more alike their responses in the bulk studies
+(partial ρ = 0.24). Duplicate divergence is therefore partly cell-type divergence. Whether
+the replicated seawater copy differences come from cell composition could not be tested: 24 h
+of seawater does not change the ionocyte share of the atlas fish, and the test's positive
+control failed. Deep genotypes show that the unresolved Scottish library F558G holds fish 468's
+genome with about 22% of a second fish's RNA (a post hoc reading, after a calibration of the
+pre-registered test failed).
 
 
 ## 1. Introduction
@@ -167,8 +177,8 @@ Full specifications are in `DECISIONS.md`. Code paths are given with each item.
   - Atlas: the eight single-nucleus libraries of GSE166686 (West et al. 2021), two fish at
     each of four states, the last 24 h after transfer to seawater.
   - Genes mapped to fSalSal1 through NCBI GeneID; nuclei clustered with scanpy (Wolf et al.
-    2018), Harmony on sample (Korsunsky et al. 2019) and Leiden; ionocyte clusters from the
-    seawater marker genes of D-011.
+    2018), Harmony on sample (Korsunsky et al. 2019) and Leiden (Traag et al. 2019);
+    ionocyte clusters from the seawater marker genes of D-011.
   - Copy profiles across clusters; their split-half reliability; and copy differences
     predicted from the change in cluster proportions between the fresh-water smolts and the
     seawater fish, set against the bulk copy differences of D-024.
@@ -638,6 +648,51 @@ genes fall in the Irish and Chilean disease contrasts (ρ = −0.11 to −0.23) 
 Australian ones (+0.07 to +0.11). A loss of ionocytes from damaged gills would fit the pair
 pattern, but the mixed gene-level picture and the post hoc status leave it as a hypothesis.
 
+### 3.8 Phase 2b: what is the unresolved Scottish pair?
+
+*Specified in D-029 and committed before it was run (commit `0905c5a`, model deviation in
+`c40bc5f`, also before any run). Results in `results/genotype/mixture/`; Figure 16.*
+
+Five runs were read to 6 M spots, twelve times the depth of D-023. For an ordered pair
+X → Y, the test takes the sites where X is homozygous and counts the reads of Y that carry
+the allele X lacks. A clean duplicate shows only sequencing errors. A library mixed with a
+second fish shows that allele at a low share. A different fish shows it at about half or
+all of the reads. The rates at which a different fish carries the allele are set by the
+calibration pair F468G → F493G: heterozygous at 8.3% of X-homozygous sites, homozygous at
+1.8%.
+
+**Pre-registered result: not interpretable.** One calibration fails:
+- The different-fish calibration passes in both directions: F468G and F493G are different
+  fish (foreign weight 0.085–0.093).
+- The duplicate calibration (GSE179972 d00_F4 and d00_F5, one fish by D-028) should come
+  out "same fish, clean". It does not: α = 0.030 in one direction and 0.035 in the other,
+  with narrow intervals that end at or above the 0.03 limit. The model reads site-specific
+  noise, such as reads from paralogues, as a second fish at about 3%.
+
+By D-029, the pair is therefore not interpreted. Its numbers on the pre-registered sites
+(depth ≥ 20) are:
+- F468G → F558G: α = 0.225 (interval 0.225–0.23), foreign weight 0.016;
+- F558G → F468G: α = 0.030, the same floor as the duplicate.
+
+**Post hoc reading.** With depth ≥ 50 in both runs, the noise floor drops to α = 0.025,
+and every calibration passes. The duplicate is "same fish, clean" in both directions, and
+the different fish is "different fish" in both. The pair then reads exactly as a mixed
+library would:
+- F468G → F558G: second fish mixed in, α = 0.22 (0.22–0.225);
+- F558G → F468G: same fish, clean, α = 0.025.
+
+The library labelled F558G therefore carries the genome of fish
+468, which makes up about 78% of its RNA, plus about 22% of another fish's RNA. This
+explains the three signs of D-028:
+- the kinship of 0.39, between that of a duplicate and that of a full sib;
+- the excess heterozygosity of F558G;
+- its raised kinship with every fish of the dataset.
+
+The second fish cannot be named from these five runs; it could be fish 558 itself. Either
+way, the library does not represent fish 558. This is a post hoc reading, so it is reported
+as such, and the leave-one-out check of D-028 still holds: the pair does not drive the
+differential expression of PRJNA552604.
+
 ## 4. Discussion
 
 **What is new.**
@@ -662,6 +717,10 @@ pattern, but the mixed gene-level picture and the post hoc status leave it as a 
    - The map reproduces the known regions of delayed rediploidization without being told
      about them.
    - The separability analysis shows where copy-specific inference is unsafe.
+   - Phase 2b links the bulk responses to cell types. In the gill atlas, nearly half of the
+     expressed pairs divide the cell types between the copies, and such pairs respond less
+     alike in bulk tissue. As far as our search found, this is the first estimate of how
+     often Ss4R copies are partitioned among the cell types of one organ.
 5. **A shared gill-activation programme**, which replicates across AGD and complex gill
    disease in three regions. The failed negative controls show it is not lesion-specific.
    That is a warning for any "lesion signature" taken from a single study.
@@ -706,8 +765,14 @@ high site-to-site variance need more sites, and 1.5-fold differences need about 
   the values of its dataset.
 - **Post hoc additions** are labelled: the AGD concordance of the ninth dataset, the
   background and balanced-expression checks of the ohnologue test, the gene-level summaries
-  of the signature test, the tank-unit reanalysis, and the genotype sensitivity analyses and
-  Fst matrix.
+  of the signature test, the tank-unit reanalysis, the genotype sensitivity analyses and
+  Fst matrix, and, in phase 2b, the depth-50 reading of the mixture test and the
+  ionocyte-share comparison.
+- **Phase 2b.** The atlas is of nuclei, from two fish per state, of a stock other than those
+  of the bulk studies; its own seawater response does not resemble theirs, so the composition
+  test of the seawater copy differences could not be made. The reading of the Scottish pair
+  rests on a depth threshold chosen after the pre-registered calibration failed. The
+  ionocyte-share pattern in the disease contrasts is post hoc.
 - **Open records.** The library protocol of PRJNA816922 could not be read: the article's
   host is outside the allowed network. Eight notes on six datasets that were not reprocessed
   remain open (`HANDOFF.md` §3).
@@ -718,8 +783,9 @@ high site-to-site variance need more sites, and 1.5-fold differences need about 
    repository record, and the four liver runs are liver in the authors' own counts.
 2. **Lineage is a third alias, and the samples needed auditing.** Two of the three regional
    comparisons also compare the two continental lineages. The genotypes found a duplicated
-   control and mislabelled liver-profile runs in GSE179972, and a sibship in Norway. Their
-   effect on the published contrasts is small.
+   control and mislabelled liver-profile runs in GSE179972, and a sibship in Norway. Deep
+   genotypes show that one Scottish library (F558G) is mostly another fish's RNA (phase 2b,
+   post hoc). The effect on the published contrasts is small.
 3. **The AGD disagreement looks like design.** A third AGD dataset agrees with the Australian
    lesions, not with the Irish time course, although the Irish and Scottish fish share a
    lineage.
@@ -728,7 +794,11 @@ high site-to-site variance need more sites, and 1.5-fold differences need about 
    meta-analysis.
 5. **The damage programme is not lesion-specific.** It replicates across diseases and
    regions, but marks general gill activation.
-6. **A regional study needs sites.** Studies differ 8.5 times more than farms do. A
+6. **Copies divide the cell types (phase 2b).** In the gill atlas, nearly half of the
+   expressed Ss4R pairs are partitioned among cell types, and partitioned copies respond less
+   alike. The replicated seawater copy differences are not a 24 h composition shift in the
+   atlas fish; whether they arise within cells remains open.
+7. **A regional study needs sites.** Studies differ 8.5 times more than farms do. A
    regional study needs four to six sites per region with about six fish per site, analysed
    at the site level.
 
@@ -762,6 +832,8 @@ Verified against PMC or PubMed unless marked †; see `docs/references_verificat
   pathway genes by interferon-gamma. Front Immunol. 2020;11:571650.
 - Kijas J, et al. Evolution of sex determination loci in Atlantic salmon. Sci Rep.
   2018;8:5664.
+- Korsunsky I, et al. Fast, sensitive and accurate integration of single-cell data with
+  Harmony. Nat Methods. 2019;16:1289-1296.
 - Korotkevich G, et al. Fast gene set enrichment analysis. bioRxiv 060012 †.
 - Król E, et al. Integration of transcriptome, gross morphology and histopathology in the gill
   of sea farmed Atlantic salmon: lessons from multi-site sampling. Front Genet.
@@ -788,6 +860,8 @@ Verified against PMC or PubMed unless marked †; see `docs/references_verificat
   in microarray experiments. Stat Appl Genet Mol Biol. 2004;3:Article3.
 - Talbot A, et al. Investigation of the transcriptomic response in Atlantic salmon gill
   exposed to *Paramoeba perurans* during early onset of disease. Sci Rep. 2021;11:20682.
+- Traag VA, Waltman L, van Eck NJ. From Louvain to Leiden: guaranteeing well-connected
+  communities. Sci Rep. 2019;9:5233.
 - Varadharajan S, et al. The grayling genome reveals selection on gene expression regulation
   after whole-genome duplication. Genome Biol Evol. 2018;10:2785-2800.
 - Vasimuddin M, et al. Efficient architecture-aware acceleration of BWA-MEM for multicore
@@ -797,3 +871,7 @@ Verified against PMC or PubMed unless marked †; see `docs/references_verificat
   environment. Fish Shellfish Immunol. 2025;166:110605.
 - Wang Y, et al. MCScanX: a toolkit for detection and evolutionary analysis of gene synteny
   and collinearity. Nucleic Acids Res. 2012;40:e49.
+- West AC, et al. Immunologic profiling of the Atlantic salmon gill by single nuclei
+  transcriptomics. Front Immunol. 2021;12:669889.
+- Wolf FA, Angerer P, Theis FJ. SCANPY: large-scale single-cell gene expression data
+  analysis. Genome Biol. 2018;19:15.

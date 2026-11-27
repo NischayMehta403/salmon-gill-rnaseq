@@ -15,8 +15,9 @@ compared? If so, how? This repository holds everything needed to repeat the answ
 **Status:** phase 1 and phase 2 complete (see `TASKS.md`). Phase 1 (`docs/feasibility_report.md`)
 answers the feasibility question. Phase 2 (`docs/phase2_report.md`) verifies the records,
 genotypes every run for lineage and sample identity, tests whether duplicated genes respond
-reproducibly, tests a gill-lesion signature, and sizes a regional study. Both are drafts for
-internal review. Open items and decisions for the repository owner are in `HANDOFF.md`.
+reproducibly, tests a gill-lesion signature, and sizes a regional study. Phase 2b (same report)
+places the duplicated genes in the cell types of a public single-nucleus gill atlas and
+resolves one unclear sample with deep genotypes. Both reports are drafts for internal review. Open items and decisions for the repository owner are in `HANDOFF.md`.
 
 ## Where to start
 

@@ -923,3 +923,48 @@ them.
   differ in stock and rearing from the bulk studies. T4 has fish 24 h after seawater
   transfer, so T3 → T4 shares the duration of the two bulk seawater tests but not their
   stocks.
+
+### D-031 · Outcome of phase 2b (2026-11-27) · Active
+- **D-030, cell-type partitioning** (`results/cell_partition/`).
+  - *Atlas.* 19,610 of 19,709 nuclei pass quality control; 29,267 deposited genes map to
+    fSalSal1; 23 Leiden clusters (76 to 2,673 nuclei), all used. The marker rule picks two
+    ionocyte clusters (2 and 17). Implementation detail fixed while coding: exact
+    neighbours (scikit-learn), because the approximate search of scanpy 1.11.4 fails with
+    these library versions.
+  - *H-C1 (descriptive).* Of 4,640 eligible pairs, 46.9% (95% interval 45.4–48.2%) are
+    partitioned among the clusters beyond split-half noise.
+  - *H-C2 holds.* Copy profile similarity predicts bulk co-response: partial Spearman
+    ρ = 0.24, p = 4 × 10⁻⁵⁵, 4,035 pairs.
+  - *H-C3 is not interpreted.* Its positive control failed: across genes, the
+    composition-only seawater response correlates with the bulk seawater response at
+    ρ = −0.04 (USA) and +0.09 (Norway), where both had to be positive. The main test was
+    null as well: ρ = −0.03 (p = 0.12) and +0.01 (p = 0.69); ranks 16 and 10 of 24;
+    19 of 44 replicated pairs of the same sign (p = 0.85). The ionocyte share is 11.6% at
+    T3 and 12.0% at T4, so composition does not change in 24 h, and the atlas's own T4
+    against T3 response does not resemble the bulk studies (gene-level ρ = 0.02 and 0.05).
+  - *Added after the results were seen.* Replicated seawater pairs are partitioned
+    somewhat more often (61% against 47%, Fisher p = 0.07). The copies' ionocyte share
+    tracks the copy differences of the disease contrasts (ρ = −0.04 to −0.11), but at the
+    gene level the direction differs between studies; this is reported as a hypothesis.
+- **D-029, the PRJNA552604 pair** (`results/genotype/mixture/`).
+  - *Pre-registered depth (≥ 20).* The different-fish calibration passes. The duplicate
+    calibration fails: α = 0.030 and 0.035 instead of an upper limit below 0.03, because
+    site-specific noise looks like a second fish at about 3%. By the rule of D-029, the
+    pair is not interpreted. Its numbers: F468G → F558G α = 0.225 (0.225–0.23), foreign
+    weight 0.016; F558G → F468G α = 0.030.
+  - *Post hoc (depth ≥ 50 in both runs).* The noise floor falls to α = 0.025 and both
+    calibrations pass. F468G → F558G: second fish mixed in, α = 0.22; F558G → F468G: same
+    fish, clean, α = 0.025.
+  - *Reading.* The library labelled F558G carries fish 468's genome with about 22% of a
+    second fish's RNA, which explains its kinship of 0.39 and its excess heterozygosity
+    (D-028). The second fish is not identified. This is a post hoc reading.
+  - *Decision.* The PRJNA552604 analyses are not changed: the leave-one-out check of D-028
+    shows that the pair does not drive them. The finding joins the evidence that the owner
+    may send to the authors (`HANDOFF.md`).
+- **Reproducibility.** The RefSeq transcript FASTA was rebuilt from the pinned BLAST snapshot
+  in a fresh container; its manifest is identical to the committed one (accessions and
+  sequence MD5s of all 96,661 records). The rebuild also exposed a gap: the exact lock file of
+  `sgr-r` lacked R.utils, which `envs/sgr-r.yml` lists and `data.table` needs to read
+  gzipped tables, so the end-to-end test failed in the fresh container. The lock now
+  includes r-r.utils 2.13.0 and its two dependencies, nothing else changed, and all 90 tests
+  pass.

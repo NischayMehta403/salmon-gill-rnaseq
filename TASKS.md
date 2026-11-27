@@ -77,3 +77,14 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` to do · `[!]` blocked (reason 
 - [x] Figures 11-14
 - [x] Unit tests for the phase-2 modules (`tests/test_phase2.py`)
 - [x] Phase-2 report §3.3 (genotypes), completion report, handoff, pull-request description
+
+## 10 · Phase 2b (from 2026-11-27; `docs/phase2_report.md` §3.7–3.8)
+- [x] Pre-register D-029 (deep genotypes of the PRJNA552604 pair) and D-030 (cell-type
+      partitioning of ohnologues), committed before any result
+- [x] Rebuild the environments and the reference in a fresh container; reference manifest
+      identical to the committed one
+- [x] D-030: GSE166686 atlas, clusters, copy profiles, H-C1 to H-C3 (outcome in D-031)
+- [x] D-029: five runs at 6 M spots, mixture test with calibrations (outcome in D-031)
+- [x] Figures 15 and 16; tests for both modules (`tests/test_phase2b.py`)
+- [x] Report sections, decision log, handoff, completion report, pull-request description
+- [ ] Optional: identify the second fish in F558G (genotype the other PRJNA552604 runs)
