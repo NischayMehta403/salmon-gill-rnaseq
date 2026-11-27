@@ -147,7 +147,8 @@ def cluster(atlas, min_genes: int = 200, max_quantile: float = 0.995, min_cells:
     sc.pp.scale(b, max_value=10)
     sc.tl.pca(b, n_comps=n_pcs, random_state=0)
     sc.external.pp.harmony_integrate(b, "sample", random_state=0)
-    sc.pp.neighbors(b, n_neighbors=n_neighbors, use_rep="X_pca_harmony", random_state=0)
+    # exact neighbours: the approximate (pynndescent) path fails with these library versions
+    sc.pp.neighbors(b, n_neighbors=n_neighbors, use_rep="X_pca_harmony", random_state=0, transformer="sklearn")
     sc.tl.leiden(b, resolution=resolution, random_state=0, flavor="leidenalg", key_added="cluster")
     sc.tl.umap(b, random_state=0)
     a.obs["cluster"] = b.obs["cluster"].astype(str).values
