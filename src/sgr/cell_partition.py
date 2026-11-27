@@ -418,6 +418,41 @@ def analyse(atlas, gmap: pd.DataFrame, markers: list[str], results: Path, de_roo
                       and binom is not None and binom.pvalue < 0.05)
     dec = tt[tt.seawater].pivot(index="contrast", columns="predictor", values="rho")
     summary["decomposition_rho"] = {c: {k: float(v) for k, v in dec.loc[c].items()} for c in dec.index}
+
+    # descriptive (added after the pre-registered results were seen)
+    desc = {"identity_vs_copy_similarity_rho": ohnologues.spearman(p.identity.to_numpy(), p.copy_similarity.to_numpy())}
+    key = set(zip(rep.gene_a, rep.gene_b))
+    isrep = np.array([(x, y) in key for x, y in zip(p.gene_a, p.gene_b)]) & ok.to_numpy()
+    others = ok.to_numpy() & ~isrep
+    table = [[int(p.partitioned[isrep].sum()), int((~p.partitioned[isrep]).sum())],
+             [int(p.partitioned[others].sum()), int((~p.partitioned[others]).sum())]]
+    desc["partitioned_share_replicated_seawater_pairs"] = float(p.partitioned[isrep].mean())
+    desc["partitioned_share_other_pairs"] = float(p.partitioned[others].mean())
+    desc["fisher_p_two_sided"] = float(stats.fisher_exact(table).pvalue)
+    desc["atlas_vs_bulk_gene_rho"] = {}
+    for name in SEAWATER:
+        t = tables[name]
+        t = t[t.baseMean >= 20]
+        common = genes.index.intersection(t.index)
+        desc["atlas_vs_bulk_gene_rho"][name] = ohnologues.spearman(genes.loc[common, "lfc_sn"].to_numpy(),
+                                                                    t.loc[common, "log2FC_mle"].to_numpy())
+    summary["descriptive"] = desc
+
+    # exploratory (post hoc): the copies' share of expression in ionocytes against the bulk copy
+    # differences of every contrast, and the genes' ionocyte share against their fold changes
+    if iono:
+        gshare = (prof_sym[iono].sum(axis=1) / prof_sym.sum(axis=1).replace(0, np.nan))
+        d_iono = (p.ionocyte_share_a - p.ionocyte_share_b).to_numpy()
+        rows = []
+        for name, table_ in tables.items():
+            res = ohnologues.swap_test(d_iono, p[f"delta_bulk:{name}"].to_numpy(), n_perm, rng)
+            t = table_[table_.baseMean >= 20]
+            common = gshare.dropna().index.intersection(t.index)
+            rows.append({"contrast": name, "pairs": res["pairs"], "pair_rho": res["rho"],
+                         "pair_p_two_sided": res["p_two_sided"], "genes": int(len(common)),
+                         "gene_rho": ohnologues.spearman(gshare[common].to_numpy(), t.loc[common, "log2FC_mle"].to_numpy())})
+        pd.DataFrame(rows).sort_values("pair_rho").to_csv(out_dir / "exploratory_ionocyte_share.tsv", sep="\t",
+                                                          index=False)
     p.to_csv(out_dir / "pairs.tsv.gz", sep="\t", index=False)
     genes.to_csv(out_dir / "genes.tsv.gz", sep="\t")
     # coordinates for the figure
