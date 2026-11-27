@@ -38,8 +38,11 @@ def target_genes(median_tpm: pd.DataFrame, molecule: pd.Series, min_tpm: float =
     return sorted(g for g in ok if molecule.get(g) == "mRNA")
 
 
-def build_reference(tx2gene: Path, fasta: Path, mito: Path, tpm_tables: dict[str, Path],
-                    out_dir: Path, min_tpm: float = 10) -> dict:
+def build_reference(tx2gene: Path, fasta: Path, mito: Path, tpm_tables: dict[str, Path] | None,
+                    out_dir: Path, min_tpm: float = 10, target_sites: Path | None = None) -> dict:
+    """One transcript per gene plus the mitochondrial genome, and the target regions. The
+    targets are the genes with median TPM >= ``min_tpm`` in every dataset (D-023) or, with
+    ``target_sites``, the transcripts that carry the committed candidate sites (D-029)."""
     out_dir.mkdir(parents=True, exist_ok=True)
     t2g = pd.read_csv(tx2gene, sep="\t")
     one = longest_per_gene(t2g)
@@ -59,10 +62,14 @@ def build_reference(tx2gene: Path, fasta: Path, mito: Path, tpm_tables: dict[str
     mito_len = sum(len(line.strip()) for line in open(mito) if not line.startswith(">"))
     one[["transcript_id", "gene_id", "length", "molecule"]].to_csv(
         out_dir / "one_per_gene.tsv", sep="\t", index=False)
-    med = pd.DataFrame({d: pd.read_csv(p, sep="\t", index_col=0).median(axis=1)
-                        for d, p in tpm_tables.items()})
-    genes = target_genes(med, one.set_index("gene_id").molecule, min_tpm)
-    tg = one[one.gene_id.isin(genes)]
+    if target_sites is not None:
+        carriers = set(pd.read_csv(target_sites, sep="\t", header=None, usecols=[0])[0])
+        tg = one[one.transcript_id.isin(carriers)]
+    else:
+        med = pd.DataFrame({d: pd.read_csv(p, sep="\t", index_col=0).median(axis=1)
+                            for d, p in tpm_tables.items()})
+        genes = target_genes(med, one.set_index("gene_id").molecule, min_tpm)
+        tg = one[one.gene_id.isin(genes)]
     tg[["transcript_id", "gene_id", "length"]].to_csv(out_dir / "target_genes.tsv", sep="\t", index=False)
     with open(out_dir / "targets.bed", "w") as bed, open(out_dir / "regions.bed", "w") as reg:
         for r in tg.itertuples():
@@ -70,8 +77,9 @@ def build_reference(tx2gene: Path, fasta: Path, mito: Path, tpm_tables: dict[str
             reg.write(f"{r.transcript_id}\t0\t{r.length}\n")
         reg.write(f"{MITO}\t0\t{mito_len}\n")
     info = {"genes": int(len(one)), "target_genes": int(len(tg)),
-            "target_bases": int(tg.length.sum()), "min_median_tpm": min_tpm,
-            "datasets_for_targets": sorted(tpm_tables), "mitochondrion": MITO,
+            "target_bases": int(tg.length.sum()),
+            "targets_from": str(target_sites) if target_sites is not None else f"median TPM >= {min_tpm}",
+            "datasets_for_targets": sorted(tpm_tables or {}), "mitochondrion": MITO,
             "mitochondrion_length": mito_len}
     (out_dir / "reference.json").write_text(json.dumps(info, indent=1))
     return info
@@ -736,7 +744,9 @@ def main(argv=None) -> int:
     r.add_argument("--tx2gene", type=Path, required=True)
     r.add_argument("--fasta", type=Path, required=True)
     r.add_argument("--mito", type=Path, required=True)
-    r.add_argument("--tpm", nargs="+", required=True, help="DATASET=gene_tpm.tsv.gz")
+    r.add_argument("--tpm", nargs="+", help="DATASET=gene_tpm.tsv.gz")
+    r.add_argument("--targets-from-sites", type=Path,
+                   help="candidate sites (CHROM POS REF ALT): their transcripts are the targets")
     r.add_argument("--out-dir", type=Path, required=True)
     q = sub.add_parser("runlist", help="runs, spots per run and the discovery panel")
     q.add_argument("--sheets", nargs="+", required=True, help="DATASET=sample_sheet.tsv")
@@ -757,7 +767,8 @@ def main(argv=None) -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     if args.cmd == "reference":
         info = build_reference(args.tx2gene, args.fasta, args.mito,
-                               dict(x.split("=", 1) for x in args.tpm), args.out_dir)
+                               dict(x.split("=", 1) for x in args.tpm) if args.tpm else None,
+                               args.out_dir, target_sites=args.targets_from_sites)
         log.info("reference: %s", info)
     elif args.cmd == "runlist":
         t = run_list({k: Path(v) for k, v in (x.split("=", 1) for x in args.sheets)},

@@ -1,0 +1,184 @@
+"""Is one library the same fish as another, a mixture of two fish, or a different fish?
+(DECISIONS.md D-029)
+
+For an ordered pair X -> Y: at sites where X is homozygous, count the reads of Y that carry
+the allele X lacks. If Y is X, only sequencing errors carry it. If Y mixes X's RNA with a share
+alpha of another fish's, it appears at alpha/2 or alpha. If Y is a different fish, it appears
+at 0.5 or close to 1. A five-component binomial mixture is fitted by maximum likelihood:
+
+    p in {e, alpha/2 + e, alpha + e, 0.5, 1 - e},  0 <= e <= 0.02,  0 <= alpha <= 0.35.
+
+The weights of the two second-fish components are fixed at the rates seen in two different
+fish of the same dataset (``calibrate``), so that alpha is identifiable (D-029, deviations).
+The weights of the different-fish components are free (EM on a grid of alpha and e). The 95%
+interval of alpha is the profile-likelihood interval. Thresholds are those fixed in D-029.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from scipy import stats
+from scipy.special import gammaln
+
+from sgr import genotype
+
+log = logging.getLogger(__name__)
+ALPHA_GRID = np.round(np.arange(0, 0.35001, 0.005), 4)
+ERROR_GRID = np.round(np.arange(0.0005, 0.02001, 0.0005), 4)
+
+
+def informative(ref_x, alt_x, ref_y, alt_y, keep, min_depth: int = 20, hom_max: float = 0.02):
+    """Sites where both runs have depth >= min_depth and X is homozygous; returns (k, n): the
+    reads of Y that carry the allele X lacks, and Y's depth."""
+    dx, dy = ref_x + alt_x, ref_y + alt_y
+    ok = keep & (dx >= min_depth) & (dy >= min_depth)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        fx = np.where(dx > 0, alt_x / np.maximum(dx, 1), np.nan)
+    hom_ref = ok & (fx <= hom_max)
+    hom_alt = ok & (fx >= 1 - hom_max)
+    k = np.concatenate([alt_y[hom_ref], ref_y[hom_alt]])
+    n = np.concatenate([dy[hom_ref], dy[hom_alt]])
+    return k.astype(float), n.astype(float)
+
+
+def _component(coef, k, n, p: float) -> np.ndarray:
+    p = min(max(p, 1e-12), 1 - 1e-12)
+    return coef + k * np.log(p) + (n - k) * np.log1p(-p)
+
+
+def em_weights(logp: np.ndarray, w0: np.ndarray | None = None, iters: int = 500,
+               tol: float = 1e-7) -> tuple[np.ndarray, float]:
+    """Mixture weights by EM for fixed component log-likelihoods (sites x components)."""
+    m = logp.shape[1]
+    w = np.full(m, 1 / m) if w0 is None else np.maximum(w0, 1e-6) / np.maximum(w0, 1e-6).sum()
+    last = -np.inf
+    mx = logp.max(1, keepdims=True)
+    lik = np.exp(logp - mx)
+    base = float(mx.sum())
+    for _ in range(iters):
+        mix = lik * w
+        tot = mix.sum(1)
+        ll = base + float(np.log(tot).sum())
+        w = (mix / tot[:, None]).mean(0)
+        if ll - last < tol:
+            break
+        last = ll
+    return w, ll
+
+
+def calibrate(k: np.ndarray, n: np.ndarray) -> tuple[float, float]:
+    """Rates at which a different fish is heterozygous (h) or homozygous (g) for the other
+    allele at X-homozygous sites: weights of the 0.5 and 1 - e components with no second fish."""
+    coef = gammaln(n + 1) - gammaln(k + 1) - gammaln(n - k + 1)
+    best = (-np.inf, None)
+    for e in ERROR_GRID:
+        w, ll = em_weights(np.column_stack([_component(coef, k, n, q) for q in (e, 0.5, 1 - e)]))
+        if ll > best[0]:
+            best = (ll, w)
+    return float(best[1][1]), float(best[1][2])
+
+
+def fit(k: np.ndarray, n: np.ndarray, h: float, g: float) -> dict:
+    """Maximum-likelihood fit over the alpha and error grids; profile interval for alpha.
+
+    Y is either X's fish, possibly with a share alpha of a second fish Z, or a different
+    fish. Z is a fish of the same population, so at X-homozygous sites it is heterozygous at
+    rate h and homozygous for the other allele at rate g (from ``calibrate``). Free: the error
+    e, alpha, and the weights of the different-fish components (0.5 and 1 - e)."""
+    if len(k) == 0:
+        return {"sites": 0}
+    coef = gammaln(n + 1) - gammaln(k + 1) - gammaln(n - k + 1)
+    best = {"ll": -np.inf}
+    profile = np.full(len(ALPHA_GRID), -np.inf)
+    for e in ERROR_GRID:
+        c_err, c_half, c_one = (_component(coef, k, n, q) for q in (e, 0.5, 1 - e))
+        w = None
+        for i, alpha in enumerate(ALPHA_GRID):
+            same = np.logaddexp.reduce(np.column_stack([
+                np.log(max(1 - h - g, 1e-12)) + c_err,
+                np.log(max(h, 1e-12)) + _component(coef, k, n, alpha / 2 + e),
+                np.log(max(g, 1e-12)) + _component(coef, k, n, alpha + e)]), axis=1)
+            w, ll = em_weights(np.column_stack([same, c_half, c_one]), w)
+            profile[i] = max(profile[i], ll)
+            if ll > best["ll"]:
+                best = {"ll": ll, "alpha": float(alpha), "error": float(e), "weights": w}
+    inside = ALPHA_GRID[2 * (best["ll"] - profile) <= stats.chi2.ppf(0.95, 1)]
+    w = best["weights"]
+    return {"sites": int(len(k)), "alpha": best["alpha"], "alpha_ci95": [float(inside.min()), float(inside.max())],
+            "error": best["error"], "weight_same_fish": float(w[0]), "weight_half": float(w[1]),
+            "weight_one": float(w[2]), "foreign_weight": float(w[1] + w[2]), "h": h, "g": g,
+            "log_likelihood": float(best["ll"]), "share_reads_above_0.35": float(np.mean(k / n >= 0.35))}
+
+
+def classify(res: dict) -> str:
+    """The decision rules of D-029."""
+    if res.get("sites", 0) == 0:
+        return "no sites"
+    lo, hi = res["alpha_ci95"]
+    if res["foreign_weight"] >= 0.05:
+        return "different fish"
+    if res["foreign_weight"] < 0.02 and hi < 0.03:
+        return "same fish, clean"
+    if res["foreign_weight"] < 0.02 and lo > 0.03:
+        return "same fish with a second fish mixed in"
+    return "unresolved"
+
+
+def analyse(sites_file: Path, sites_table: Path, counts_dir: Path, pairs: list[tuple[str, str, str]],
+            calibration: tuple[str, str], out_dir: Path) -> pd.DataFrame:
+    """``pairs``: (label, run X, run Y); each is tested in both directions. ``calibration``:
+    (run X, run Y) of two different fish, which sets the rates h and g."""
+    sites = pd.read_csv(sites_file, sep="\t", header=None, names=["chrom", "pos", "ref", "alt"])
+    keep = (pd.read_csv(sites_table, sep="\t").het_fraction <= 0.7).to_numpy()
+    counts = {}
+
+    def load(run):
+        if run not in counts:
+            counts[run] = genotype.read_site_counts(counts_dir / f"{run}.sites.tsv", sites)
+        return counts[run]
+
+    h, g = calibrate(*informative(*load(calibration[0]), *load(calibration[1]), keep))
+    log.info("calibration %s -> %s: h = %.3f, g = %.3f", *calibration, h, g)
+    rows = []
+    for label, x, y in pairs:
+        for a, b in ((x, y), (y, x)):
+            k, n = informative(*load(a), *load(b), keep)
+            res = fit(k, n, h, g)
+            res.update({"pair": label, "x": a, "y": b, "call": classify(res)})
+            rows.append(res)
+            log.info("%s %s -> %s: %s", label, a, b, res["call"])
+    out = pd.DataFrame(rows)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    cols = ["pair", "x", "y", "call", "sites", "alpha", "alpha_ci95", "error", "foreign_weight",
+            "weight_same_fish", "weight_half", "weight_one", "h", "g", "share_reads_above_0.35",
+            "log_likelihood"]
+    out[cols].to_csv(out_dir / "mixture_tests.tsv", sep="\t", index=False)
+    return out
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--sites", type=Path, required=True, help="results/genotype/candidate_sites.tsv.gz")
+    ap.add_argument("--site-table", type=Path, required=True, help="results/genotype/sites.tsv.gz")
+    ap.add_argument("--counts-dir", type=Path, required=True)
+    ap.add_argument("--pair", nargs=3, action="append", metavar=("LABEL", "RUN_X", "RUN_Y"), required=True)
+    ap.add_argument("--calibration", nargs=2, metavar=("RUN_X", "RUN_Y"), required=True,
+                    help="two different fish of the same dataset; sets the rates h and g")
+    ap.add_argument("--out-dir", type=Path, required=True)
+    args = ap.parse_args(argv)
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    out = analyse(args.sites, args.site_table, args.counts_dir, [tuple(p) for p in args.pair],
+                  tuple(args.calibration), args.out_dir)
+    summary = {r.pair + ": " + r.x + " -> " + r.y: r.call for r in out.itertuples()}
+    (args.out_dir / "summary.json").write_text(json.dumps(summary, indent=1))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

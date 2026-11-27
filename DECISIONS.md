@@ -844,6 +844,16 @@ them.
 - **Predictions for the pair.** None is made; the three outcomes are equally open. If F558G
   is a mixed library, the test in the other direction (F558G → F468G) should find F468G
   clean.
+- **Deviation (2026-11-27, before any of the five runs was aligned).** Tests on simulated
+  data showed that with free weights α has no upper limit when there is no second fish: a
+  component with zero weight can sit at any α, so the profile likelihood is flat and the
+  rule "upper limit of α below 0.03" can never be met. The second fish Z is therefore
+  modelled as a fish of the same population: at X-homozygous sites it is heterozygous at a
+  rate h and homozygous for the other allele at a rate g, both measured in the calibration
+  pair of two different fish (F468G → F493G, weights of the 0.5 and 1 − e components) and
+  used for every pair. The error, α and the different-fish weights stay free. The
+  simulations then recover a clean duplicate, a 20% mixture and a different fish
+  (`tests/test_phase2b.py`).
 
 ### D-030 · Do Ss4R copies divide the gill's cell types, and does that explain their responses? (2026-11-27) · Active
 - **Question.** D-024 found that the two copies of an Ss4R ohnologue pair mostly respond
