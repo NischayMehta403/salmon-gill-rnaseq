@@ -342,10 +342,10 @@ def cell_partition(results: Path, out: Path) -> None:
     ylim = np.nanquantile(np.abs(bulk[okd]), 0.995)
     e.set_ylim(-ylim * 1.1, ylim * 1.1)
     txt = "; ".join(f"{n.split(':')[0]} ρ = {h3['rho'][n]:+.2f}" for n in h3["rho"])
-    e.text(0.02, 0.98, txt, transform=e.transAxes, va="top", fontsize=8, color=INK)
+    e.text(0.02, 0.02, txt, transform=e.transAxes, va="bottom", fontsize=8, color=INK)
     e.set_xlabel("Copy difference predicted from cell proportions, T3 to T4 (log2)")
     e.set_ylabel("Bulk copy difference, mean of USA and Norway (log2)")
-    e.legend(loc="lower right", fontsize=7.5)
+    e.legend(loc="upper right", fontsize=7.5, markerscale=2, frameon=True, framealpha=0.9, edgecolor="none")
     e.set_title("d  Seawater copy differences and cell composition", loc="left")
     fig.tight_layout()
     save(fig, out / "fig15_cell_partition.png",

@@ -1,0 +1,113 @@
+{
+ "nuclei_deposited": 19709,
+ "genes_deposited": 34514,
+ "genes_mapped_to_fsalsal1": 29267,
+ "nuclei_after_qc": 19610,
+ "genes_after_qc": 30878,
+ "clusters": 23,
+ "clusters_used": 23,
+ "ionocyte_markers": {
+  "fsalsal1": [
+   "LOC100136364",
+   "LOC100136366",
+   "LOC100136390",
+   "LOC100380633",
+   "LOC106562900",
+   "LOC106574724",
+   "LOC106575572",
+   "LOC106602157",
+   "LOC106610479",
+   "slc12a2",
+   "slc12a2l"
+  ],
+  "in_atlas": [
+   "LOC100136364",
+   "LOC100136366",
+   "LOC100136390",
+   "LOC100380633",
+   "LOC106562900",
+   "LOC106574724",
+   "LOC106575572",
+   "LOC106602157",
+   "LOC106610479",
+   "nkcc1a",
+   "LOC106587038"
+  ]
+ },
+ "ionocyte_clusters": [
+  "17",
+  "2"
+ ],
+ "ionocyte_share_T3": 0.1155928335947487,
+ "ionocyte_share_T4": 0.12028947873810858,
+ "eligible_pairs": 4640,
+ "H_C1": {
+  "pairs": 4640,
+  "partitioned": 2175,
+  "share": 0.46875,
+  "ci95": [
+   0.4540948275862069,
+   0.4818965517241379
+  ],
+  "different_top_cluster": 0.8032327586206897,
+  "copy_similarity_median": 0.31510524932563627,
+  "reliability_median": 0.49864450305627084
+ },
+ "H_C2": {
+  "pairs": 4035,
+  "partial_rho": 0.24262263657890112,
+  "p_two_sided": 4.048862839530436e-55,
+  "raw_rho": 0.2713233209650431,
+  "holds": true
+ },
+ "H_C3": {
+  "positive_control_gene_rho": {
+   "PRJNA816922:SW_control_vs_FW_control": -0.04327494908288006,
+   "E-MTAB-8276:SW_vs_FW": 0.09110820444016587
+  },
+  "positive_control_holds": false,
+  "rho": {
+   "PRJNA816922:SW_control_vs_FW_control": -0.030773056833697153,
+   "E-MTAB-8276:SW_vs_FW": 0.006459398312015876
+  },
+  "p_two_sided": {
+   "PRJNA816922:SW_control_vs_FW_control": 0.12008799120087991,
+   "E-MTAB-8276:SW_vs_FW": 0.6906309369063094
+  },
+  "pairs": {
+   "PRJNA816922:SW_control_vs_FW_control": 2768,
+   "E-MTAB-8276:SW_vs_FW": 4076
+  },
+  "rank_of_24": {
+   "PRJNA816922:SW_control_vs_FW_control": 16,
+   "E-MTAB-8276:SW_vs_FW": 10
+  },
+  "contrasts": 24,
+  "replicated_pairs_in_atlas": 44,
+  "replicated_pairs_same_sign": 19,
+  "binomial_p_one_sided": 0.8543923817270525,
+  "holds": false
+ },
+ "decomposition_rho": {
+  "E-MTAB-8276:SW_vs_FW": {
+   "delta_comp": 0.006459398312015876,
+   "delta_sn": 0.06611212019220823,
+   "delta_within": 0.06575771794021804
+  },
+  "PRJNA816922:SW_control_vs_FW_control": {
+   "delta_comp": -0.030773056833697153,
+   "delta_sn": 0.014690763778780792,
+   "delta_within": 0.02142676981676412
+  }
+ },
+ "descriptive": {
+  "identity_vs_copy_similarity_rho": 0.038519538586992225,
+  "partitioned_share_replicated_seawater_pairs": 0.6136363636363636,
+  "partitioned_share_other_pairs": 0.46736292428198434,
+  "fisher_p_two_sided": 0.06756240754871955,
+  "atlas_vs_bulk_gene_rho": {
+   "PRJNA816922:SW_control_vs_FW_control": 0.016232334970913222,
+   "E-MTAB-8276:SW_vs_FW": 0.0477615855988086
+  }
+ }
+}
