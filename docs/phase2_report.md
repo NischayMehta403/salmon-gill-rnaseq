@@ -573,6 +573,71 @@ gills is robust. In stimulated fish, two-thirds of it rests on fish-level replic
 Rearing origin is also aliased with a single freshwater site per system (D-027), so these
 remain site effects, not system effects.
 
+### 3.7 Phase 2b: do the copies divide the gill's cell types?
+
+*Specified in D-030 and committed before it was run (commit `0905c5a`). Results in
+`results/cell_partition/`; Figure 15.*
+
+**The atlas.** The eight deposited matrices hold 19,709 nuclei, 19,610 after quality
+control. Of the deposited genes, 29,267 map to fSalSal1 genes through NCBI GeneID. Leiden
+clustering gives 23 clusters of 76 to 2,673 nuclei. The pre-registered marker rule picks two
+ionocyte clusters. Cluster 2 has the highest marker score (1,687 nuclei). The genes most
+specific to cluster 17 (431 nuclei) are ion transporters: SLC26A6, the chloride channel
+ClC-2, the sodium bicarbonate cotransporter NBCe1 and a sodium/hydrogen exchanger.
+Other clusters have the expected signatures of T cells, neutrophils, macrophages, dendritic
+cells, endothelium, fibroblasts, smooth muscle and skeletal muscle (`clusters.tsv`). The
+ionocyte share of the fish is 11.0% at T1, 8.6% at T2, 11.6% at T3 and 12.0% after 24 h
+in seawater (T4). The two fish at T4 lie at 10.6% and 13.5%, within the range of the
+fresh-water fish.
+
+**H-C1, partitioning (descriptive).** 4,640 separable pairs have both copies mapped and
+expressed in the atlas. In 46.9% of them (95% bootstrap interval 45.4–48.2%), the two
+copies' profiles across the 23 clusters are less alike than each copy's profile is to
+itself in the other fish. The comparison is conservative: whole-data profiles are set
+against split-half reliabilities. The median copy similarity is 0.32, against a median
+reliability of 0.50. Partitioning hardly depends on sequence divergence: protein identity
+and copy similarity correlate at ρ = 0.04.
+
+**H-C2, partitioning and co-response: holds.** Across 4,035 pairs, the more alike the two
+copies' cell-type profiles, the more alike their responses in the bulk studies of D-024:
+partial Spearman ρ = 0.24 (p = 4 × 10⁻⁵⁵), with the pair's expression level and protein
+identity held constant (raw ρ = 0.27). Copies expressed in the same cells respond alike;
+copies that divide the cell types respond differently (Figure 15c).
+
+**H-C3, composition and the seawater copy differences: not interpretable.** The
+pre-registered positive control failed. Across genes, the composition-only seawater
+response does not track the bulk seawater response: ρ = −0.04 for the USA study and +0.09
+for Norway, where both had to be positive. By the rule of D-030, H-C3 is not interpreted.
+For completeness, the main test was null too:
+- copy differences predicted from composition against the bulk copy differences:
+  ρ = −0.03 (p = 0.12) and +0.01 (p = 0.69);
+- the two seawater contrasts rank 16th and 10th of 24;
+- 19 of the 44 replicated seawater pairs in the atlas have a predicted difference of the
+  same sign as the bulk one (one-sided binomial p = 0.85).
+
+The reason is visible in Figure 15b: 24 h of seawater does not change the ionocyte share,
+so composition has nothing to predict. Nor does the atlas's own 24 h response resemble the
+bulk studies: the gene-level correlation of T4 against T3 with the bulk seawater response
+is 0.02 (USA) and 0.05 (Norway). The atlas therefore cannot decide whether the replicated
+seawater copy differences arise within cells or from composition. That they are not a
+24 h composition shift is the most it shows, and only for this stock. The 44 replicated
+pairs are partitioned somewhat more often than other pairs: 61% against 47%
+(Fisher p = 0.07).
+
+*Exploratory, added after these results were seen* (`exploratory_ionocyte_share.tsv`).
+The difference between the copies' ionocyte shares was set against the bulk copy
+differences of all 24 contrasts. In the disease contrasts, the copy with more ionocyte
+expression loses ground against its partner:
+- Irish AGD, 7–16 dpi: ρ = −0.06 to −0.11;
+- Chilean damaged tissue: −0.09 and −0.10;
+- Scottish PGD 3 against 1: −0.07;
+- Australian lesions: −0.04 and −0.05 (all p ≤ 0.007).
+
+The seawater contrasts show nothing (−0.03 to +0.02). At the gene level, ionocyte-enriched
+genes fall in the Irish and Chilean disease contrasts (ρ = −0.11 to −0.23) but rise in the
+Australian ones (+0.07 to +0.11). A loss of ionocytes from damaged gills would fit the pair
+pattern, but the mixed gene-level picture and the post hoc status leave it as a hypothesis.
+
 ## 4. Discussion
 
 **What is new.**

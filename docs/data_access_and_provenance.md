@@ -97,5 +97,8 @@ The owner approved a cloud environment that can reach NCBI and EBI (D-020). Phas
 | NCBI FTP: GCF_965601325.2, GCF_905237065.1, GCF_011004845.1 | release check, Ss4R map, pike outgroup, mitochondrial genome NC_001960.1 | `data/reference/ncbi_files.tsv` (MD5) |
 | PMC open access (AWS) | Culbert et al. 2025, Robledo et al. 2020 Additional file 3; stock origins (Kijas et al. 2018, Barria et al. 2018, Bradbury et al. 2022) | `record_claims.tsv`, `data/curated/sample_maps/`, `docs/references_verification.tsv` |
 | SRA public bucket (`sra-pub-run-odp`) | reads of all 259 runs for the genotypes: the first 300 Mb (discovery panel) or 150 Mb (other runs) of each | `results/genotype/run_list.tsv`, `results/genotype/run_stats.tsv` |
+| GEO supplementary file `GSE166686_RAW.tar` (MD5 1ccf293f09badee905acde92af2fe2c4) | gene × nucleus matrices of the gill atlas (phase 2b, D-030) | `results/cell_partition/summary.json` |
+| NCBI FTP: GCF_000233375.1 genomic GTF (MD5 e8d067a21791c4090402b098198eae66) | names and GeneIDs of the ICSASG_v2 genes in the atlas | `workflow/run_cell_partition.sh` |
+| SRA public bucket, second pass | the first 6 M spots of five runs for the mixture test (phase 2b, D-029) | `results/genotype/mixture/run_stats.tsv` |
 
 Full records are cached under `work/records/` and are not committed.

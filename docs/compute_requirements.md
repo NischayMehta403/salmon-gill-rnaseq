@@ -119,6 +119,9 @@ needed.
 | Genotype analysis (`run_genotypes.sh analyse`) | about 1.5 min | 259 runs × 52,193 sites, with the sensitivity analyses and Fst |
 | Duplicate check (`run_duplicate_check.sh`) | about 7 min | 18 DESeq2 runs (6 for GSE179972, 12 for PRJNA552604), four at a time |
 | Lesion signature, variance ladder, tank-unit check | under 2 min each | |
+| Reference transcripts from the pinned BLAST snapshot (rebuild) | about 11 min | 96,661 sequences; manifest identical to the committed one |
+| Cell-type partitioning (`run_cell_partition.sh`) | about 7 min | 19,709 nuclei; 10,000 permutations per contrast |
+| Mixture test (`run_mixture_check.sh`) | about 7 min per run, plus the bwa-mem2 index (about 1 min) | five runs at 6 M spots, four threads |
 
 Peak disk use of the genotype step is about 1 GB per running job (temporary FASTQ) plus the
 36 discovery-panel alignments (3.4 GB), which are kept so that the counting step can re-use
