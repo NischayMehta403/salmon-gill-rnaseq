@@ -205,6 +205,30 @@ PYTHONPATH=src python -m sgr.tank_unit --rscript /path/to/envs/sgr-r/bin/Rscript
 PYTHONPATH=src python -m sgr.phase2_figures
 ```
 
+### 8. Phase 2b (`docs/phase2_report.md` §3.7–3.8)
+
+A sixth environment holds the single-nucleus tools:
+
+```bash
+micromamba create -y -n sgr-sc -f envs/lock/sgr-sc.linux-64.explicit.txt
+```
+
+Cell-type partitioning of the Ss4R ohnologues in the GSE166686 gill atlas (D-030; about
+10 min; downloads 32 MB of count matrices and two NCBI annotation files):
+
+```bash
+SC=/path/to/envs/sgr-sc/bin/python workflow/run_cell_partition.sh
+```
+
+Deep genotypes for the unresolved PRJNA552604 pair (D-029; about 1.5 h on 4 cores). It needs
+the RefSeq transcript FASTA in `work/reference/` (README step 5 builds it):
+
+```bash
+BIO=/path/to/envs/sgr-bio/bin GENO=/path/to/envs/sgr-geno/bin PY=/path/to/envs/sgr-py/bin/python THREADS=4 workflow/run_mixture_check.sh
+```
+
+Figures 15 and 16 come from `python -m sgr.phase2_figures`, with the other phase-2 figures.
+
 ## Ground rules this project follows
 
 - **Region is not estimable across studies.** Every dataset comes from a single region, so

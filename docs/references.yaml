@@ -70,3 +70,8 @@ vasimuddin2019: {citation: "Vasimuddin M, Misra S, Li H, Aluru S. Efficient arch
 lazic2010: {citation: "Lazic SE. The problem of pseudoreplication in neuroscientific studies: is it affecting your analysis? BMC Neurosci. 2010;11:5.", doi: 10.1186/1471-2202-11-5, pmcid: PMC2817684}
 smyth2004: {citation: "Smyth GK. Linear models and empirical Bayes methods for assessing differential expression in microarray experiments. Stat Appl Genet Mol Biol. 2004;3:Article3.", doi: 10.2202/1544-6115.1027}
 wu2012camera: {citation: "Wu D, Smyth GK. Camera: a competitive gene set test accounting for inter-gene correlation. Nucleic Acids Res. 2012;40:e133.", doi: 10.1093/nar/gks461, pmcid: PMC3458527}
+# --- phase 2b: single-nucleus atlas and methods
+west2021: {citation: "West AC, Mizoro Y, Wood SH, Ince LM, Iversen M, Jørgensen EH, et al. Immunologic profiling of the Atlantic salmon gill by single nuclei transcriptomics. Front Immunol. 2021;12:669889.", doi: 10.3389/fimmu.2021.669889, pmcid: PMC8129531}
+wolf2018scanpy: {citation: "Wolf FA, Angerer P, Theis FJ. SCANPY: large-scale single-cell gene expression data analysis. Genome Biol. 2018;19:15.", doi: 10.1186/s13059-017-1382-0, pmcid: PMC5802054}
+korsunsky2019harmony: {citation: "Korsunsky I, Millard N, Fan J, et al. Fast, sensitive and accurate integration of single-cell data with Harmony. Nat Methods. 2019;16:1289-1296.", doi: 10.1038/s41592-019-0619-0, pmcid: PMC6884693}
+traag2019leiden: {citation: "Traag VA, Waltman L, van Eck NJ. From Louvain to Leiden: guaranteeing well-connected communities. Sci Rep. 2019;9:5233.", doi: 10.1038/s41598-019-41695-z, pmcid: PMC6435756}

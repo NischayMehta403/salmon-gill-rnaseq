@@ -161,6 +161,21 @@ Full specifications are in `DECISIONS.md`. Code paths are given with each item.
   - Power of a t-test on site means for two regions, with site and residual mean squares
     moderated as in limma (Smyth 2004).
   - Both formulas checked by simulation.
+- **Phase 2b: cell-type partitioning of ohnologues (D-030; `workflow/run_cell_partition.sh`,
+  `src/sgr/cell_partition.py`).** Specified and committed before it was run (commit
+  `0905c5a`).
+  - Atlas: the eight single-nucleus libraries of GSE166686 (West et al. 2021), two fish at
+    each of four states, the last 24 h after transfer to seawater.
+  - Genes mapped to fSalSal1 through NCBI GeneID; nuclei clustered with scanpy (Wolf et al.
+    2018), Harmony on sample (Korsunsky et al. 2019) and Leiden; ionocyte clusters from the
+    seawater marker genes of D-011.
+  - Copy profiles across clusters; their split-half reliability; and copy differences
+    predicted from the change in cluster proportions between the fresh-water smolts and the
+    seawater fish, set against the bulk copy differences of D-024.
+- **Phase 2b: deep genotypes of one pair (D-029; `workflow/run_mixture_check.sh`,
+  `src/sgr/mixture.py`).** The first 6 M spots of five runs, and a binomial mixture model of
+  the reads of one run at sites where the other is homozygous, calibrated on a duplicate and
+  on two different fish.
 
 ## 3. Results
 

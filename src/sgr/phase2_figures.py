@@ -1,4 +1,4 @@
-"""Figures 11-14: the phase-2 analyses (DECISIONS.md D-023 to D-026).
+"""Figures 11-16: the phase-2 analyses (DECISIONS.md D-023 to D-026, D-029, D-030).
 
 Each figure is written with the table it shows, like figures 1-10. A figure whose inputs are
 missing is skipped, so the script can run before every analysis has finished.
@@ -273,6 +273,112 @@ def genotypes(results: Path, synth: dict, out: Path) -> None:
                "ancestry_index_sensitivity", "mito_clade", "genetic_individual"]])
 
 
+def cell_partition(results: Path, out: Path) -> None:
+    """Figure 15. (a) Gill nuclei of the GSE166686 atlas, ionocyte clusters marked. (b) The
+    ionocyte share of each fish. (c) Copy profile similarity against bulk co-response.
+    (d) Copy differences predicted from the change in cell proportions against the bulk copy
+    differences of the two seawater studies."""
+    from sgr.figures import SEQUENTIAL
+    d = results / "cell_partition"
+    summ = json.loads((d / "summary.json").read_text())
+    um = pd.read_csv(d / "umap.tsv.gz", sep="\t")
+    clus = pd.read_csv(d / "clusters.tsv", sep="\t", dtype={"cluster": str})
+    prop = pd.read_csv(d / "proportions.tsv", sep="\t", index_col=0)
+    pairs = pd.read_csv(d / "pairs.tsv.gz", sep="\t")
+    rep = pd.read_csv(d / "replicated_seawater_pairs.tsv", sep="\t")
+    iono = [str(c) for c in summ["ionocyte_clusters"]]
+
+    fig, ((a, b), (c, e)) = plt.subplots(2, 2, figsize=(12.5, 9.6))
+    used = set(clus.cluster)
+    m = um[um.cluster.astype(str).isin(used)]
+    a.scatter(m.umap1, m.umap2, s=1.5, c=m.ionocyte_score.clip(-0.5, 2.5), cmap=SEQUENTIAL, linewidth=0,
+              rasterized=True)
+    for cl, grp in m.groupby(m.cluster.astype(str)):
+        a.text(grp.umap1.median(), grp.umap2.median(), cl, fontsize=7.5, ha="center", va="center",
+               color=INK if cl not in iono else CAT[1], fontweight="bold" if cl in iono else "normal")
+    a.set_xticks([])
+    a.set_yticks([])
+    a.set_xlabel("UMAP 1")
+    a.set_ylabel("UMAP 2")
+    a.set_title(f"a  {len(m):,} gill nuclei, {len(used)} clusters; ionocyte marker score", loc="left")
+
+    share = prop[iono].sum(axis=1)
+    states = sorted({s.split("-")[0] for s in share.index})
+    for i, st in enumerate(states):
+        vals = share[[s for s in share.index if s.startswith(st)]]
+        b.scatter([i] * len(vals), vals * 100, s=60, color=CAT[1] if st == "T4" else CAT[0], edgecolor="white", zorder=3)
+        b.hlines(vals.mean() * 100, i - 0.25, i + 0.25, color=INK, lw=1.2)
+    b.set_xticks(range(len(states)))
+    b.set_xticklabels({"T1": "T1\nparr", "T2": "T2\nshort days", "T3": "T3\nsmolt", "T4": "T4\n24 h seawater"}.get(s, s)
+                      for s in states)
+    b.set_ylabel("Ionocyte nuclei (% of nuclei in used clusters)")
+    b.set_ylim(0, None)
+    b.set_title("b  Ionocyte share of each fish", loc="left")
+    b.grid(axis="y", color=GRID)
+
+    ok = pairs.copy_similarity.notna() & pairs.profile_correlation.notna()
+    c.hexbin(pairs.copy_similarity[ok], pairs.profile_correlation[ok], gridsize=35, cmap=SEQUENTIAL, mincnt=1,
+             linewidths=0.2)
+    h2 = summ["H_C2"]
+    c.text(0.02, 0.98, f"partial ρ = {h2['partial_rho']:+.2f} (p = {h2['p_two_sided']:.1g}), {h2['pairs']:,} pairs",
+           transform=c.transAxes, va="top", fontsize=8, color=INK)
+    c.set_xlabel("Copy profile similarity across gill cell clusters (Pearson r)")
+    c.set_ylabel("Bulk co-response of the copies (D-024)")
+    c.set_title("c  Copies in the same cells respond alike", loc="left")
+
+    h3 = summ["H_C3"]
+    cols = [f"delta_bulk:{n}" for n in h3["rho"]]
+    bulk = pairs[cols].mean(axis=1)
+    okd = bulk.notna() & pairs.delta_comp.notna()
+    e.axhline(0, color=AXIS, lw=0.8)
+    e.axvline(0, color=AXIS, lw=0.8)
+    e.scatter(pairs.delta_comp[okd], bulk[okd], s=4, color=NEUTRAL, linewidth=0, rasterized=True,
+              label="separable pairs in the atlas")
+    rb = rep[cols].mean(axis=1)
+    e.scatter(rep.delta_comp, rb, s=28, color=CAT[1], edgecolor="white", linewidth=0.6, zorder=3,
+              label=f"copy difference replicated in both studies ({len(rep)})")
+    lim = np.nanquantile(np.abs(pairs.delta_comp[okd]), 0.995)
+    e.set_xlim(-lim * 1.1, lim * 1.1)
+    ylim = np.nanquantile(np.abs(bulk[okd]), 0.995)
+    e.set_ylim(-ylim * 1.1, ylim * 1.1)
+    txt = "; ".join(f"{n.split(':')[0]} ρ = {h3['rho'][n]:+.2f}" for n in h3["rho"])
+    e.text(0.02, 0.98, txt, transform=e.transAxes, va="top", fontsize=8, color=INK)
+    e.set_xlabel("Copy difference predicted from cell proportions, T3 to T4 (log2)")
+    e.set_ylabel("Bulk copy difference, mean of USA and Norway (log2)")
+    e.legend(loc="lower right", fontsize=7.5)
+    e.set_title("d  Seawater copy differences and cell composition", loc="left")
+    fig.tight_layout()
+    save(fig, out / "fig15_cell_partition.png",
+         pairs[["gene_a", "gene_b", "copy_similarity", "reliability_a", "reliability_b", "partitioned",
+                "profile_correlation", "delta_comp", "delta_sn", "delta_within", *cols]])
+
+
+def mixture(results: Path, out: Path) -> None:
+    """Figure 16. Reads of Y that carry the allele X lacks, at sites where X is homozygous."""
+    d = results / "genotype" / "mixture"
+    sites = pd.read_csv(d / "informative_sites.tsv.gz", sep="\t")
+    tests = pd.read_csv(d / "mixture_tests.tsv", sep="\t")
+    names = {"SRR9642658": "F468G", "SRR9642629": "F558G", "SRR9642652": "F493G",
+             "SRR15110213": "d00_F4", "SRR15110214": "d00_F5"}
+    fig, axes = plt.subplots(2, 3, figsize=(12.5, 6.4), sharex=True)
+    bins = np.linspace(0, 1, 51)
+    for ax, (_, t) in zip(axes.T.ravel(), tests.iterrows()):
+        m = sites[(sites.x == t.x) & (sites.y == t.y)]
+        f = m.k / m.n
+        ax.hist(f, bins=bins, color=CAT[0] if "same" in t.call else CAT[1] if "mixed" in t.call else NEUTRAL,
+                edgecolor="white", linewidth=0.4)
+        ax.set_yscale("log")
+        ax.set_title(f"{names.get(t.x, t.x)} → {names.get(t.y, t.y)}: {t.call}", loc="left", fontsize=9)
+        ax.text(0.98, 0.95, f"α = {t.alpha:.3f}\nforeign weight {t.foreign_weight:.3f}\n{t.sites:,} sites",
+                transform=ax.transAxes, ha="right", va="top", fontsize=8, color=INK)
+    for ax in axes[1]:
+        ax.set_xlabel("Share of Y's reads with the allele X lacks")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("Sites where X is homozygous")
+    fig.tight_layout()
+    save(fig, out / "fig16_mixture_test.png", tests)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--results", type=Path, default=Path("results"))
@@ -284,7 +390,9 @@ def main(argv=None) -> int:
     jobs = [("ohnologues/response_summary.json", lambda: ohnologues(args.results, synth, args.out)),
             ("lesion_signature/replication.tsv", lambda: lesion(args.results, args.out)),
             ("variance/power.tsv", lambda: variance(args.results, args.out)),
-            ("genotype/summary.json", lambda: genotypes(args.results, synth, args.out))]
+            ("genotype/summary.json", lambda: genotypes(args.results, synth, args.out)),
+            ("cell_partition/summary.json", lambda: cell_partition(args.results, args.out)),
+            ("genotype/mixture/mixture_tests.tsv", lambda: mixture(args.results, args.out))]
     for needed, job in jobs:
         if (args.results / needed).exists():
             job()

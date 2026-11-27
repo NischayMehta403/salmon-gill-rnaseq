@@ -145,16 +145,18 @@ def analyse(sites_file: Path, sites_table: Path, counts_dir: Path, pairs: list[t
 
     h, g = calibrate(*informative(*load(calibration[0]), *load(calibration[1]), keep))
     log.info("calibration %s -> %s: h = %.3f, g = %.3f", *calibration, h, g)
-    rows = []
+    rows, fractions = [], []
     for label, x, y in pairs:
         for a, b in ((x, y), (y, x)):
             k, n = informative(*load(a), *load(b), keep)
             res = fit(k, n, h, g)
             res.update({"pair": label, "x": a, "y": b, "call": classify(res)})
             rows.append(res)
+            fractions.append(pd.DataFrame({"pair": label, "x": a, "y": b, "k": k.astype(int), "n": n.astype(int)}))
             log.info("%s %s -> %s: %s", label, a, b, res["call"])
     out = pd.DataFrame(rows)
     out_dir.mkdir(parents=True, exist_ok=True)
+    pd.concat(fractions).to_csv(out_dir / "informative_sites.tsv.gz", sep="\t", index=False)
     cols = ["pair", "x", "y", "call", "sites", "alpha", "alpha_ci95", "error", "foreign_weight",
             "weight_same_fish", "weight_half", "weight_one", "h", "g", "share_reads_above_0.35",
             "log_likelihood"]

@@ -10,6 +10,7 @@ dependencies:
   - leidenalg=0.10.2
   - python-igraph=0.11.9
   - harmonypy=0.0.10
-  - scikit-learn=1.7.2
+  - scikit-learn=1.5.2    # 1.7 returns sparse arrays that scanpy 1.11.4 neighbours cannot read
+  - scipy=1.14.1          # newer scipy lacks the sparse API that scanpy 1.11.4 neighbours use
   - pyyaml
   - pytest
