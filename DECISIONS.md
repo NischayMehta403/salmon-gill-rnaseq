@@ -968,3 +968,35 @@ them.
   gzipped tables, so the end-to-end test failed in the fresh container. The lock now
   includes r-r.utils 2.13.0 and its two dependencies, nothing else changed, and all 90 tests
   pass.
+
+### D-032 · Which fish is mixed into F558G? (2026-12-03) · Active
+- **Question.** D-031 found that the library F558G carries fish 468's genome with about 22%
+  of a second fish's RNA. Is the second fish one of the other 21 sequenced PRJNA552604 fish?
+  If none matches, it is an unsequenced fish, possibly fish 558 itself, whose only library is
+  F558G. Written and committed before any candidate run was aligned.
+- **Candidates.** The other 21 PRJNA552604 runs: F493G at the 6 M spots of D-029, and 20 runs
+  at their first 3 M spots, processed exactly as in D-029 (allele depths at the 52,193
+  candidate sites). Genotypes are called with the rules of D-023 (depth ≥ 8).
+- **Sites.** As in D-029, at the pre-registered depth: X = F468G homozygous (other-allele
+  fraction ≤ 0.02), depth ≥ 20 in X and in Y = F558G, paralogue sites removed. k of n reads of
+  F558G carry the allele that X lacks.
+- **Score of a candidate Z,** on the sites where Z has a genotype g (copies of the allele X
+  lacks):
+  - candidate model: k ~ Binomial(n, e + α·g/2), with α (0 to 0.5) and e (0.0005 to 0.02)
+    fitted by maximum likelihood on grids;
+  - population model on the same sites: the D-029 mixture, with the second fish
+    heterozygous at rate h and homozygous at rate g₂ (0.083 and 0.018, from D-029), α and e
+    fitted;
+  - score: LLR = log-likelihood of the candidate model minus that of the population model.
+    The second fish's own genotypes predict the reads far better than population rates;
+    any other fish predicts them worse.
+- **Decision rule.** A candidate is identified if its LLR is at least 20, exceeds every other
+  candidate's by at least 20, and its α lies between 0.15 and 0.30. Otherwise the second
+  fish is reported as not among the sequenced fish.
+- **Controls, computed first; the result is interpreted only if both pass.**
+  - *Positive:* a synthetic library of 80% F468G and 20% F493G (k drawn per site from the
+    mixed allele fractions, at F558G's depth), scored with F493G's genotypes taken from a 50%
+    binomial thinning of its counts (the depth of the other candidates). F493G must be
+    identified.
+  - *Negative:* the same with 20% of d00_F4 (GSE179972), which is not among the candidates.
+    No candidate may be identified.
