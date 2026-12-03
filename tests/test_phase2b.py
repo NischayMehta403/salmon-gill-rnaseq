@@ -108,3 +108,36 @@ def test_informative_sites_use_both_homozygous_states():
     # site 1: X hom-ref, Y has 5 alt reads; site 2: X hom-alt, Y has 3 ref reads; site 3: X het;
     # site 4: X hom-ref, Y mostly alt; site 5 is excluded as a paralogue
     assert k.tolist() == [5.0, 25.0, 3.0] and n.tolist() == [30.0, 30.0, 30.0]
+
+
+def _fish(p, rng):
+    return rng.binomial(1, p) + rng.binomial(1, p)
+
+
+def _counts(gt, depth, rng):
+    """Reference and alternative read counts of a fish with genotypes ``gt`` (alt copies)."""
+    alt = rng.binomial(depth, np.clip(gt / 2, 0.003, 0.997))
+    return depth - alt, alt
+
+
+def test_the_second_fish_is_identified_and_an_absent_one_is_not():
+    rng = np.random.default_rng(21)
+    sites = 1500
+    p = rng.uniform(0.02, 0.5, sites)
+    x_gt, z_gt = _fish(p, rng), _fish(p, rng)
+    others = [_fish(p, rng) for _ in range(3)]
+    depth = np.full(sites, 40)
+    x = _counts(x_gt, depth, rng)
+    keep = np.ones(sites, dtype=bool)
+    # the mixed library: 80% X, 20% Z
+    y_alt = rng.binomial(depth, np.clip(0.8 * x_gt / 2 + 0.2 * z_gt / 2, 0.003, 0.997))
+    y = (depth - y_alt, y_alt)
+    idx, other_is_alt, k, n = mixture.informative_sites(*x, *y, keep)
+    cands = {f"o{i}": _counts(gt, depth, rng) for i, gt in enumerate(others)}
+    h, g = 0.25, 0.05
+    with_z = mixture.score_candidates(k, n, idx, other_is_alt, {**cands, "z": _counts(z_gt, depth, rng)}, h, g)
+    assert mixture.decide(with_z) == "z"
+    top = with_z.iloc[0]
+    assert 0.15 <= top.alpha <= 0.25 and top.llr > 20 and with_z.llr.iloc[1] < 0
+    without_z = mixture.score_candidates(k, n, idx, other_is_alt, cands, h, g)
+    assert mixture.decide(without_z) is None

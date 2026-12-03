@@ -1,4 +1,4 @@
-"""Figures 11-16: the phase-2 analyses (DECISIONS.md D-023 to D-026, D-029, D-030).
+"""Figures 11-17: the phase-2 analyses (DECISIONS.md D-023 to D-026, D-029, D-030, D-032).
 
 Each figure is written with the table it shows, like figures 1-10. A figure whose inputs are
 missing is skipped, so the script can run before every analysis has finished.
@@ -388,6 +388,36 @@ def mixture(results: Path, out: Path) -> None:
     save(fig, out / "fig16_mixture_test.png", alltests)
 
 
+def mixture_source(results: Path, out: Path) -> None:
+    """Figure 17. Each candidate's score as the second fish in a library: log-likelihood ratio
+    of its genotypes against population rates (D-032), for the two in-silico controls and for
+    F558G."""
+    d = results / "genotype" / "mixture"
+    t = pd.read_csv(d / "source_scores.tsv", sep="\t")
+    summ = json.loads((d / "source_summary.json").read_text())
+    order = ["positive control", "negative control", "F558G"]
+    titles = {"positive control": "a  Synthetic: 80% F468G + 20% F493G",
+              "negative control": "b  Synthetic: 80% F468G + 20% an Irish fish (not a candidate)",
+              "F558G": "c  The library F558G"}
+    fig, axes = plt.subplots(1, 3, figsize=(13, 4.6), sharey=False)
+    for ax, a in zip(axes, order):
+        m = t[(t.analysis == a) & t.llr.notna()].sort_values("llr", ascending=True)
+        names = [str(sid) if isinstance(sid, str) else str(c) for sid, c in zip(m.sample_id, m.candidate)]
+        colours = [CAT[1] if ident else NEUTRAL for ident in m.identified]
+        ax.barh(range(len(m)), m.llr, color=colours, edgecolor="white", linewidth=0.4)
+        ax.axvline(20, color=INK, lw=0.9, ls=(0, (4, 3)))
+        ax.axvline(0, color=AXIS, lw=0.8)
+        ax.set_yticks(range(len(m)))
+        ax.set_yticklabels(names, fontsize=7)
+        ax.set_xscale("symlog", linthresh=20)
+        ax.set_xlabel("Log-likelihood ratio, candidate against population rates")
+        ax.set_title(titles[a], loc="left", fontsize=9.5)
+    fig.text(0.01, 0.005, f"Controls pass: {summ['controls_pass']}. Identified in F558G: "
+             f"{summ['identified_sample'] or 'none among the sequenced fish'}.", fontsize=8, color=INK2)
+    fig.tight_layout(rect=(0, 0.03, 1, 1))
+    save(fig, out / "fig17_mixture_source.png", t)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--results", type=Path, default=Path("results"))
@@ -401,7 +431,8 @@ def main(argv=None) -> int:
             ("variance/power.tsv", lambda: variance(args.results, args.out)),
             ("genotype/summary.json", lambda: genotypes(args.results, synth, args.out)),
             ("cell_partition/summary.json", lambda: cell_partition(args.results, args.out)),
-            ("genotype/mixture/mixture_tests.tsv", lambda: mixture(args.results, args.out))]
+            ("genotype/mixture/mixture_tests.tsv", lambda: mixture(args.results, args.out)),
+            ("genotype/mixture/source_scores.tsv", lambda: mixture_source(args.results, args.out))]
     for needed, job in jobs:
         if (args.results / needed).exists():
             job()
