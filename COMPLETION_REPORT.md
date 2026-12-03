@@ -55,16 +55,17 @@ has been merged into the default branch.
 | Variance components, power of a regional design, pseudo-replication and the tank-unit check | `results/variance/`, D-025 |
 | Phase-2 report and figures 11–14 | `docs/phase2_report.md`, `results/figures/fig11-fig14` |
 | Updated methods, provenance, compute notes, decision log, tasks, handoff | `docs/`, `DECISIONS.md`, `TASKS.md`, `HANDOFF.md` |
-| 90 automated tests (29 for phase 2, 8 for phase 2b) | `tests/` |
+| 91 automated tests (29 for phase 2, 9 for phase 2b) | `tests/` |
 
-**Phase 2b** (2026-11-27; D-029 to D-031, fixed in advance in commit `0905c5a`)
+**Phase 2b** (2026-11-27 to 2026-12-03; D-029 to D-033, fixed in advance in commits `0905c5a` and `e71fe75`)
 
 | Item | Where |
 |---|---|
 | Fresh-container rebuild: environments, and the reference from the pinned snapshot (manifest identical to the committed one) | `envs/lock/`, D-031 |
 | Cell-type partitioning of Ss4R pairs in the GSE166686 gill atlas (19,610 nuclei) | `results/cell_partition/`, `workflow/run_cell_partition.sh`, D-030 |
 | Deep genotypes and a mixture test for the unresolved PRJNA552604 pair | `results/genotype/mixture/`, `workflow/run_mixture_check.sh`, D-029 |
-| Report sections 3.7–3.8, figures 15–16, a sixth environment (`sgr-sc`) | `docs/phase2_report.md`, `results/figures/fig15-fig16`, `envs/` |
+| The other 21 PRJNA552604 fish scored as the second fish in F558G, with two in-silico controls | `results/genotype/mixture/source_scores.tsv`, `workflow/run_mixture_source.sh`, D-032 |
+| Report sections 3.7–3.8, figures 15–17, a sixth environment (`sgr-sc`) | `docs/phase2_report.md`, `results/figures/fig15-fig17`, `envs/` |
 
 ## 2. Datasets and their suitability
 
@@ -202,6 +203,8 @@ different fish are told apart).
 3. **The unresolved Scottish library is mostly another fish.** F558G carries fish 468's
    genome with about 22% of a second fish's RNA. This is a post hoc reading: the
    pre-registered duplicate calibration failed at depth ≥ 20 and passed at depth ≥ 50.
+   The second fish is none of the other 21 sequenced fish (D-032, D-033): every candidate
+   fits worse than population rates, while both in-silico controls pass.
 
 **Main limitations** (`docs/methods_and_limitations.md` §10 and limitations 13–18):
 - Region is aliased with study everywhere, and with lineage in two theme pairs.
@@ -226,8 +229,6 @@ environment's network settings or read the paper in a browser.
 (`docs/compute_requirements.md` §4–6; *extrapolated*):
 - full-depth quantification of the 188 main runs: about 50 h on 4 cores;
 - all 22 eligible datasets at the 6 M cap: about 43 h on 4 cores;
-- the other 20 PRJNA552604 runs at 6 M spots, to name the second fish in F558G: about
-  2.5 h on 4 cores (measured rate of D-029).
 
 ## 7. How to reproduce
 
@@ -243,7 +244,8 @@ Run from `research/salmon-gill-rnaseq` on Linux x86-64. The canonical steps are 
    (about 15 min), genotypes (about 4–5 h on 4 cores), the duplicate check (about 7 min),
    then the lesion signature, variance ladder, tank-unit check and figures 11–14 (minutes).
 5. Phase 2b (README step 8): the cell-type analysis (about 7 min) and the mixture test (about
-   45 min on 4 cores, after the reference FASTA of step 5), then figures 15–16.
+   45 min on 4 cores, after the reference FASTA of step 5), the second-fish scoring (about
+   1 h), then figures 15–17.
 
 A re-run should reproduce the committed results up to floating-point noise, unless the
 pinned BLAST snapshot has been retired. In that case, follow `HANDOFF.md` §2.
@@ -258,7 +260,8 @@ pinned BLAST snapshot has been retired. In that case, follow `HANDOFF.md` §2.
 3. Choose a licence.
 
 **Optional scientific work:**
-4. Name the second fish in F558G (genotype the other PRJNA552604 runs, or ask the authors).
+4. Ask the authors (Robledo et al. 2020) about the library F558G; no public library can
+   name the second fish.
 5. Re-run the GSE179972 analyses with five controls, if the stricter reading is preferred.
 6. Extend the reanalysis to the other eligible datasets (`docs/compute_requirements.md` §6).
 7. Separate regulation from composition for the seawater copy differences with a

@@ -122,6 +122,7 @@ needed.
 | Reference transcripts from the pinned BLAST snapshot (rebuild) | about 11 min | 96,661 sequences; manifest identical to the committed one |
 | Cell-type partitioning (`run_cell_partition.sh`) | about 7 min | 19,709 nuclei; 10,000 permutations per contrast |
 | Mixture test (`run_mixture_check.sh`) | about 7 min per run, plus the bwa-mem2 index (about 1 min) | five runs at 6 M spots, four threads |
+| Second-fish scoring (`run_mixture_source.sh`) | about 3 min per run, then about 15 min of scoring | 20 runs at 3 M spots, four threads |
 
 Peak disk use of the genotype step is about 1 GB per running job (temporary FASTQ) plus the
 36 discovery-panel alignments (3.4 GB), which are kept so that the counting step can re-use

@@ -228,7 +228,13 @@ the RefSeq transcript FASTA in `work/reference/` (README step 5 builds it):
 BIO=/path/to/envs/sgr-bio/bin GENO=/path/to/envs/sgr-geno/bin PY=/path/to/envs/sgr-py/bin/python THREADS=4 workflow/run_mixture_check.sh
 ```
 
-Figures 15 and 16 come from `python -m sgr.phase2_figures`, with the other phase-2 figures.
+Which fish is mixed into F558G (D-032; about 1 h for 20 runs at 3 M spots, then the scoring):
+
+```bash
+BIO=/path/to/envs/sgr-bio/bin GENO=/path/to/envs/sgr-geno/bin PY=/path/to/envs/sgr-py/bin/python THREADS=4 workflow/run_mixture_source.sh
+```
+
+Figures 15–17 come from `python -m sgr.phase2_figures`, with the other phase-2 figures.
 
 ## Ground rules this project follows
 

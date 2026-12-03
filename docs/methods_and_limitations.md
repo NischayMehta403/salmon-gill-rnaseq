@@ -298,7 +298,7 @@ Design notes:
     exploratory (D-019). Only the three theme pairs and the four D-012 analyses were fixed in
     advance.
 
-## 10a. Phase-2 methods (D-020 to D-031)
+## 10a. Phase-2 methods (D-020 to D-033)
 
 Each analysis was specified in `DECISIONS.md` before it was run; results are in
 `docs/phase2_report.md`.
@@ -312,6 +312,7 @@ Each analysis was specified in `DECISIONS.md` before it was run; results are in
 | Duplicate check | `workflow/run_duplicate_check.sh`, `src/sgr/duplicate_check.py` | phase-1 DESeq2 specifications | each fish of the affected group left out in turn; significant genes and Spearman ρ of apeglm fold changes against the primary analysis |
 | Cell-type partitioning (phase 2b) | `workflow/run_cell_partition.sh`, `src/sgr/cell_partition.py` | GSE166686 gene × nucleus matrices; ICSASG_v2 GTF; fSalSal1 feature table | GeneID mapping; QC 200 genes to the 99.5th percentile; CP10K, log1p; 2,000 HVGs by sample; 30 PCs; Harmony; 15 exact neighbours; Leiden 1.0; clusters ≥ 50 nuclei; ionocyte clusters from the D-011 markers; pairs with ≥ 50 UMIs and ≥ 20 nuclei per copy |
 | Mixture test (phase 2b) | `workflow/run_mixture_check.sh`, `src/sgr/mixture.py` | first 6 M spots of five runs | depth ≥ 20 in both runs; X homozygous at ≤ 2% other allele; five-component binomial mixture, second-fish rates from a calibration pair; profile-likelihood interval of α |
+| Second fish (phase 2b) | `workflow/run_mixture_source.sh`, `src/sgr/mixture.py` (`identify`) | first 3 M spots of 20 more PRJNA552604 runs | each candidate's genotypes against population rates (log-likelihood ratio); identified at LLR ≥ 20, a margin of 20 and 0.15 ≤ α ≤ 0.30; positive and negative in-silico controls |
 | Ss4R ohnologues | `workflow/run_ohnologues.sh`, `src/sgr/ohnologues.py` | RefSeq proteins and feature tables of fSalSal1 and pike fEsoLuc1 | DIAMOND `--sensitive`, E ≤ 1e-10; MCScanX defaults; separability ≤ 5% cross-assignment in three simulated designs; 10,000 label-swap permutations |
 | Lesion signature | `src/sgr/lesion_signature.py`, `config/lesion_signature.yaml`, `workflow/scripts/fgsea_signature.R` | phase-1 DESeq2 tables | adjusted p < 0.05 and \|apeglm log2FC\| ≥ 1, at most 500 genes per set; BH over all sets and contrasts |
 | Variance ladder and power | `src/sgr/variance_ladder.py`, `config/variance_ladder.yaml` | phase-1 gene counts | method-of-moments components; limma-type moderation (Smyth 2004); power of a site-mean t-test, checked by simulation |

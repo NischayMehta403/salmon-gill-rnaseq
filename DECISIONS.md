@@ -1000,3 +1000,19 @@ them.
     identified.
   - *Negative:* the same with 20% of d00_F4 (GSE179972), which is not among the candidates.
     No candidate may be identified.
+
+### D-033 · Outcome of D-032 (2026-12-03) · Active
+- **Controls pass** (`results/genotype/mixture/source_scores.tsv`, `source_summary.json`).
+  - Positive: in the synthetic library of 80% F468G and 20% F493G, F493G is identified with
+    LLR = +1,669 and α = 0.19; the next candidate scores −8,162.
+  - Negative: with 20% of the Irish fish d00_F4, no candidate is identified; the best scores
+    −8,201.
+- **F558G: the second fish is not among the sequenced fish.** On 7,030 informative sites,
+  every one of the 21 candidates predicts the reads of F558G far worse than population rates
+  do: LLR −18,766 (F559G) to −30,330. The second fish is therefore an unsequenced fish. Fish
+  558, whose only library is F558G, is the simplest candidate, but the data cannot show it.
+- **What the library F558G is.** About 78% of its RNA is fish 468's and about 22% another
+  fish's (D-031), and that fish is none of the other 21 libraries. It does not represent fish
+  558 alone, whichever fish the minor share comes from.
+- **No change to the analyses** (the leave-one-out check of D-028 stands). The finding is
+  added to the evidence for the authors (`HANDOFF.md`).

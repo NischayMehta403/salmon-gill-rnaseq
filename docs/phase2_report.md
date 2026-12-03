@@ -1,11 +1,12 @@
 # What public Atlantic salmon gill RNA-seq can still show: verified records and samples, duplicated genes, a tissue-damage programme and the design of a regional study
 
 *Phase-2 report, draft for internal review, 2026-11-22, with the phase-2b additions of
-2026-11-27 (§3.7, §3.8). AI-assisted (Claude Code; `DECISIONS.md` D-007). Not peer reviewed,
-not submitted. It follows `docs/feasibility_report.md` (phase 1). Every number below comes
-from a committed file under `results/` or `data/`. The analyses were specified in
-`DECISIONS.md` D-020 to D-026 and D-029 to D-030, and committed (commits `12de167` and
-`0905c5a`) before any of their results existed. Additions made later are labelled as such.*
+2026-11-27 and 2026-12-03 (§3.7, §3.8). AI-assisted (Claude Code; `DECISIONS.md` D-007). Not
+peer reviewed, not submitted. It follows `docs/feasibility_report.md` (phase 1). Every number
+below comes from a committed file under `results/` or `data/`. The analyses were specified
+in `DECISIONS.md` D-020 to D-026, D-029, D-030 and D-032, and committed (commits `12de167`,
+`0905c5a` and `e71fe75`) before any of their results existed. Additions made later are
+labelled as such.*
 
 ## Abstract
 
@@ -66,7 +67,7 @@ the replicated seawater copy differences come from cell composition could not be
 of seawater does not change the ionocyte share of the atlas fish, and the test's positive
 control failed. Deep genotypes show that the unresolved Scottish library F558G holds fish 468's
 genome with about 22% of a second fish's RNA (a post hoc reading, after a calibration of the
-pre-registered test failed).
+pre-registered test failed); the second fish is none of the other 21 sequenced fish.
 
 
 ## 1. Introduction
@@ -688,10 +689,23 @@ explains the three signs of D-028:
 - the excess heterozygosity of F558G;
 - its raised kinship with every fish of the dataset.
 
-The second fish cannot be named from these five runs; it could be fish 558 itself. Either
-way, the library does not represent fish 558. This is a post hoc reading, so it is reported
-as such, and the leave-one-out check of D-028 still holds: the pair does not drive the
-differential expression of PRJNA552604.
+This is a post hoc reading, so it is reported as such, and the leave-one-out check of D-028
+still holds: the pair does not drive the differential expression of PRJNA552604.
+
+**Which fish is mixed in?** *Specified in D-032 and committed before any candidate run was
+aligned (commit `e71fe75`); Figure 17.* The other 21 PRJNA552604 fish were read to 3 M
+spots, and each was scored as the second fish: the log-likelihood ratio (LLR) of a model
+that uses its own genotypes against a model that uses population rates.
+- *Positive control.* In a synthetic library of 80% F468G and 20% F493G, F493G is identified:
+  LLR = +1,669, α = 0.19, and the next candidate scores −8,162.
+- *Negative control.* With 20% of an Irish fish that is not a candidate, no fish is
+  identified (best LLR −8,201).
+- *F558G.* No candidate is identified. On 7,030 informative sites, every candidate predicts
+  the reads of F558G far worse than population rates do (LLR −18,766 to −30,330).
+
+The second fish is therefore not one of the sequenced fish. Fish 558 itself, whose only
+library is F558G, is the simplest candidate, but the data cannot show it. Whichever fish it
+is, the library labelled F558G is mostly fish 468's RNA.
 
 ## 4. Discussion
 

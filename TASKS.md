@@ -87,4 +87,5 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` to do · `[!]` blocked (reason 
 - [x] D-029: five runs at 6 M spots, mixture test with calibrations (outcome in D-031)
 - [x] Figures 15 and 16; tests for both modules (`tests/test_phase2b.py`)
 - [x] Report sections, decision log, handoff, completion report, pull-request description
-- [ ] Optional: identify the second fish in F558G (genotype the other PRJNA552604 runs)
+- [x] D-032: the second fish in F558G is none of the other 21 sequenced fish (outcome in
+      D-033; both in-silico controls passed)
