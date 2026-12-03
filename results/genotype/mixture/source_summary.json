@@ -1,0 +1,11 @@
+{
+ "h": 0.08301280919886572,
+ "g": 0.018192154814664203,
+ "informative_sites": 7030,
+ "candidates": 21,
+ "positive_control_identified": "SRR9642652",
+ "negative_control_identified": null,
+ "controls_pass": true,
+ "identified": null,
+ "identified_sample": null
+}

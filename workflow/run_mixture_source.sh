@@ -28,6 +28,9 @@ for step in "${STEPS[@]}"; do
         --regions $W/ref/regions.bed --tmp "work/tmp/src_$run" --threads "$THREADS" --bio "$BIO" \
         --geno "$GENO" --out $W/candidates --sites $W/sites.pos.tsv.gz > "$W/logs/$run.candidate.log" 2>&1
     done
+    "$PY" -c "import glob, pandas as pd
+pd.concat(pd.read_csv(f, sep='\t') for f in sorted(glob.glob('$W/candidates/*.stats.tsv'))).to_csv(
+    'results/genotype/mixture/candidate_run_stats.tsv', sep='\t', index=False)"
   elif [[ $step == identify ]]; then
     cands=()
     for run in $RUNS; do cands+=("$run=$W/candidates/$run.sites.tsv"); done

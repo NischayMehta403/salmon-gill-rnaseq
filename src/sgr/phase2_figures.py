@@ -396,8 +396,8 @@ def mixture_source(results: Path, out: Path) -> None:
     t = pd.read_csv(d / "source_scores.tsv", sep="\t")
     summ = json.loads((d / "source_summary.json").read_text())
     order = ["positive control", "negative control", "F558G"]
-    titles = {"positive control": "a  Synthetic: 80% F468G + 20% F493G",
-              "negative control": "b  Synthetic: 80% F468G + 20% an Irish fish (not a candidate)",
+    titles = {"positive control": "a  Synthetic: 80% F468G, 20% F493G",
+              "negative control": "b  Synthetic: 80% F468G, 20% Irish d00_F4",
               "F558G": "c  The library F558G"}
     fig, axes = plt.subplots(1, 3, figsize=(13, 4.6), sharey=False)
     for ax, a in zip(axes, order):
