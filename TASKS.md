@@ -61,7 +61,7 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` to do · `[!]` blocked (reason 
       there
 - [ ] Decide whether to report the GSE179972 findings (liver runs, duplicated control) and the
       PRJNA552604 pair to the authors or the repositories (`HANDOFF.md` §4)
-- [ ] Choose a licence
+- [x] Choose a licence: MIT for the code, CC BY 4.0 for the text, figures and results
 - [ ] Decide whether to merge pull request #3 into the default branch
 
 ## 9 · Phase 2 (from 2026-11-13; `docs/phase2_report.md`)

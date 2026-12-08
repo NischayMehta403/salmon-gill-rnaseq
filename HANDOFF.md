@@ -77,7 +77,9 @@ Most phase-1 [VERIFY] items were closed in phase 2 (D-027). What remains:
 
 ## 4. Decisions that need the repository owner
 
-1. **Licence.** The repository has none. Choose one before sharing the code for reuse.
+1. **Licence.** Chosen on 2026-12-08: MIT for the code (`LICENSE`) and CC BY 4.0 for the
+   text, figures and results (`LICENSE-CONTENT.md`). The team notes and the public data are
+   not covered.
 2. **Pull request.** The work is in pull request #3
    (https://github.com/NischayMehta403/Portfolio/pull/3), from branch
    `claude/ecstatic-keller-90rc1m`. It is open and nothing has been merged into the default

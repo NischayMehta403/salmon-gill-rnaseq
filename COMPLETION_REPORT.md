@@ -257,7 +257,7 @@ pinned BLAST snapshot has been retired. In that case, follow `HANDOFF.md` §2.
 2. Decide whether to report the data-quality findings to the authors or the repositories:
    the GSE179972 liver-profile runs and duplicated control, and the PRJNA552604 library
    F558G, which is mostly fish 468's RNA. Nothing has been sent.
-3. Choose a licence.
+3. ~~Choose a licence.~~ Done: MIT for the code, CC BY 4.0 for the text, figures and results.
 
 **Optional scientific work:**
 4. Ask the authors (Robledo et al. 2020) about the library F558G; no public library can

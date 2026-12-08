@@ -69,8 +69,9 @@ published.
 
 ### What is still to do
 
-- **Decisions for the owner:** whether to tell the dataset authors about the problem samples;
-  which licence to choose; whether to merge this work into the main branch.
+- **Decisions for the owner:** whether to tell the dataset authors about the problem samples,
+  and whether to merge this work into the main branch. (The licence is chosen: MIT for the
+  code, CC BY 4.0 for the text, figures and results.)
 - **Optional work:** re-run the Irish analysis with the duplicated fish counted once; process
   the other 13 usable public datasets (about 43 hours of computing).
 - **Needs new data:** a single-cell study with more fish sampled before and after the move to
@@ -353,7 +354,10 @@ Figures 15–17 come from `python -m sgr.phase2_figures`, with the other phase-2
 
 ## Licence and citation
 
-- **Code.** The repository has no licence file. Choosing one is a decision for the repository
-  owner, and should be made before the code is shared for reuse.
-- **Data.** These are public SRA/ENA/GEO records. Cite the original studies listed in
+- **Code:** MIT licence (`LICENSE`).
+- **Text, figures and results:** CC BY 4.0 (`LICENSE-CONTENT.md`). Reuse them freely, with
+  credit.
+- **Not covered:** the team notes in `data/external/team_drive_logs/`, and the public data,
+  which belong to the original studies. Cite those studies; they are listed in
   `docs/literature_review.md` and `data/curated/dataset_catalogue.tsv`.
+- **How to cite this project:** see `LICENSE-CONTENT.md`.
