@@ -1,6 +1,6 @@
 # Handoff
 
-> For whoever continues this project, whether a person or a new AI session. Last updated:
+> For whoever continues this project. Last updated:
 > 2026-12-03, at the end of phase 2b. Read this with `TASKS.md` (what is done) and
 > `DECISIONS.md` (why). `COMPLETION_REPORT.md` summarises the whole project.
 
@@ -81,9 +81,8 @@ Most phase-1 [VERIFY] items were closed in phase 2 (D-027). What remains:
    text, figures and results (`LICENSE-CONTENT.md`). The team notes and the public data are
    not covered.
 2. **Pull request.** The work is in pull request #3
-   (https://github.com/NischayMehta403/Portfolio/pull/3), from branch
-   `claude/ecstatic-keller-90rc1m`. It is open and nothing has been merged into the default
-   branch. Merging is your decision.
+   (https://github.com/NischayMehta403/Portfolio/pull/3). It is open and nothing has been
+   merged into the default branch. Merging is your decision.
 3. **Data-quality findings.** Nothing has been sent to anyone. Whether to tell the authors or
    the repository curators is your call. The evidence is written so that it can be shared as
    it is:

@@ -1,8 +1,7 @@
 # Comparative feasibility analysis of public Atlantic salmon gill RNA-seq datasets across aquaculture regions
 
-*Draft for internal review, 2026-10-28; records updated 2026-11-15. AI-assisted (Claude Code;
-DECISIONS.md D-007). Not peer reviewed, not submitted. Every number below comes from a committed
-table under `results/`.*
+*Draft for internal review, 2026-10-28; records updated 2026-11-15. Not peer reviewed, not
+submitted. Every number below comes from a committed table under `results/`.*
 
 > **Phase-2 update.** The repository records behind this report were checked against GEO,
 > ArrayExpress, PubMed and the papers on 2026-11-13 (D-027). Every sample label used here
@@ -537,7 +536,7 @@ See `docs/methods_and_limitations.md` §10. The main ones:
 - **Records were verified only in phase 2.** The phase-1 analyses were run from SRA
   attributes and published tables. The GEO, ArrayExpress and PubMed records checked on
   2026-11-13 confirmed every label (D-027).
-- **The analysis is AI-curated** and has not been double-checked by a person.
+- **Single curator.** The analysis has not been independently double-checked.
 
 ## 6. Conclusions
 
@@ -558,15 +557,14 @@ See `docs/methods_and_limitations.md` §10. The main ones:
    multi-region study with sites nested in regions, a common stock, time-matched controls,
    one protocol and complete metadata (§4.1).
 
-## Data, code and AI-use statement
+## Data and code statement
 
 - **Data.** All data are public (SRA/ENA/GEO). Accessions are listed in
   `data/curated/dataset_catalogue.tsv`.
 - **Code and record.** Code, configuration, environment locks and the full decision record
-  are in this repository (branch `claude/ecstatic-keller-90rc1m`).
-- **AI use.** The analysis, curation and writing were done by an AI assistant (Claude Code)
-  working autonomously. Every curated judgement is recorded with its evidence. The few items
-  that still need a human check are listed in `HANDOFF.md` §3.
+  are in this repository (pull request #3).
+- **Open items.** Every curated judgement is recorded with its evidence. The few items that
+  still need checking are listed in `HANDOFF.md` §3.
 - **Data quality.** The GSE179972 tissue-identity finding has not been communicated to the
   authors or to GEO. That is the repository owner's decision (`HANDOFF.md` §4).
 

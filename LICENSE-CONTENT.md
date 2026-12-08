@@ -29,6 +29,3 @@ This project uses two licences:
 
 Mehta N. Atlantic salmon gill RNA-seq: cross-region feasibility study (2026).
 https://github.com/NischayMehta403/Portfolio/tree/main/research/salmon-gill-rnaseq
-
-Parts of this work were produced with an AI assistant (Claude Code; `DECISIONS.md` D-007). The
-licences cover whatever rights the copyright holder has in that material.

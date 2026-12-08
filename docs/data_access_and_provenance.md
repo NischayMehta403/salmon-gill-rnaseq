@@ -1,6 +1,6 @@
 # Data access and provenance
 
-> AI-assisted document (DECISIONS.md D-007). Recorded 2026-10-28.
+> Recorded 2026-10-28.
 
 ## 1. Network conditions in the cloud session
 
@@ -24,8 +24,7 @@ BioProject, PMC web), `ftp.ncbi.nlm.nih.gov`, `trace.ncbi.nlm.nih.gov`,
 `www.ebi.ac.uk` either.
 
 **To unlock the remaining verification steps**, the repository owner can add the NCBI and EBI
-hosts above to the environment's allowed domains (claude.ai cloud environment settings →
-Network access; see https://code.claude.com/docs/en/cloud-environments#network-access).
+hosts above to the allowed domains in the cloud environment's network settings.
 This would allow GEO and ArrayExpress records to be read directly and the NCBI FTP reference
 route below to be used.
 

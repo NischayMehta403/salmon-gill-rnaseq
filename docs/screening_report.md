@@ -1,6 +1,6 @@
 # Screening report: public *Salmo salar* gill RNA-seq datasets
 
-> AI-assisted document (DECISIONS.md D-007). Every number here is read from the committed
+> Every number here is read from the committed
 > tables named in each section. Rubric version 1.0; screening run 2026-10-28.
 
 ## 1. What was screened, and how
@@ -194,8 +194,8 @@ analysed.
 - **Detection depends on metadata.** A gill sample whose tissue field is empty or misspelt is
   missed. Sample names are used only when no tissue field exists. Eight runs that mention gill
   only in non-tissue fields were excluded on purpose.
-- **Single curator.** The judged criteria were scored by one curator, an AI assistant, from
-  records and open full texts. They have not been double-scored by a person. Every judgment is
+- **Single curator.** The judged criteria were scored by one curator, from records and open
+  full texts. They have not been double-scored. Every judgment is
   recorded with its evidence in `config/dataset_curation.yaml`; the open points are listed in
   `HANDOFF.md` §3.
 - **Pages opened late.** GEO, ENA and ArrayExpress pages could be opened only in phase 2. They

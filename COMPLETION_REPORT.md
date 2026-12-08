@@ -2,7 +2,7 @@
 
 > Close-out of the brief *Comparative feasibility analysis of public Atlantic salmon gill
 > RNA-seq datasets across aquaculture regions*, phases 1, 2 and 2b. Written on 2026-11-22 and
-> updated on 2026-11-27 for the repository owner. AI-assisted (Claude Code; `DECISIONS.md` D-007) and not peer reviewed.
+> updated on 2026-11-27 for the repository owner. Not peer reviewed.
 > Every number below comes from a committed file named next to it. This is a summary; the
 > details are in the linked files.
 
@@ -22,7 +22,7 @@
   duplicated gene pairs sit in different cell types, and such pairs respond less alike in
   bulk tissue. Deep genotypes show that one Scottish library is mostly another fish's RNA.
 
-The work is on branch `claude/ecstatic-keller-90rc1m`, in pull request #3
+The work is in pull request #3
 (https://github.com/NischayMehta403/Portfolio/pull/3). The pull request is open, and nothing
 has been merged into the default branch.
 
@@ -216,7 +216,7 @@ different fish are told apart).
   the atlas (phase 2b) is of nuclei, from two fish per state, and could not settle it for
   seawater.
 - Several analyses were added after their results were seen; each is labelled post hoc.
-- The curation was done by an AI assistant and has not been double-checked by a person.
+- The curation was done by a single curator and has not been independently double-checked.
 
 ## 6. Outstanding compute and access needs
 

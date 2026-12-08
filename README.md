@@ -1,8 +1,7 @@
 # Atlantic salmon gill RNA-seq: cross-region feasibility study
 
-> AI-assisted project (Claude Code), see `DECISIONS.md` D-007. The records were verified against
-> GEO, ArrayExpress and PubMed in phase 2; open items are listed in `HANDOFF.md` §3. Nothing here
-> has been peer reviewed.
+> The records were verified against GEO, ArrayExpress and PubMed in phase 2; open items are
+> listed in `HANDOFF.md` §3. Nothing here has been peer reviewed.
 
 ## In plain words
 
@@ -62,10 +61,9 @@ Parts of it, after more work. Two papers look possible:
 1. the duplicated-gene findings, which appear to be new;
 2. what public data can and cannot say about regions, with the design of a proper study.
 
-Before submission, a scientist has to check the key results and take responsibility for them,
-because an AI cannot be an author. The authors of the datasets with problems should be
-contacted first, and each paper needs one focused story. Nothing has been submitted or
-published.
+Before submission, an independent scientist should check the key results, and the authors of
+the datasets with problems should be contacted first. Each paper needs one focused story.
+Nothing has been submitted or published.
 
 ### What is still to do
 

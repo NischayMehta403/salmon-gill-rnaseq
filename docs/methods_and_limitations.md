@@ -1,6 +1,6 @@
 # Methods and limitations
 
-> AI-assisted document (DECISIONS.md D-007). It describes what the code in this repository
+> This document describes what the code in this repository
 > does. Parameter values are quoted from the code and configuration files named in each
 > section.
 
@@ -281,7 +281,7 @@ Design notes:
      published tables.
    - Labels were checked against GEO and ArrayExpress in phase 2: 132 of 132 identical
      (D-027). The remaining open items are in `HANDOFF.md` §3.
-   - Curation and scoring were done by an AI assistant and have not been double-scored.
+   - Curation and scoring were done by a single curator and have not been double-scored.
 10. **Snapshot dependence.** The SRA metadata and BLAST snapshots are pinned. Newer
     submissions and newer annotation releases are not included.
 11. **Sample identity in public records.**

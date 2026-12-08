@@ -3,7 +3,7 @@ Platform: x86_64-conda-linux-gnu
 Running under: Ubuntu 24.04.5 LTS
 
 Matrix products: default
-BLAS/LAPACK: /tmp/claude-0/-home-user-Portfolio/c7514379-7b0f-5433-a686-5cb2cb2787cb/scratchpad/mamba/root/envs/sgr-r/lib/libopenblasp-r0.3.34.so;  LAPACK version 3.12.0
+BLAS/LAPACK: <envs>/sgr-r/lib/libopenblasp-r0.3.34.so;  LAPACK version 3.12.0
 
 locale:
  [1] LC_CTYPE=C.UTF-8    LC_NUMERIC=C        LC_TIME=C          

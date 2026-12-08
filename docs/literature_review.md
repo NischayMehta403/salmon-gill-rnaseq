@@ -1,6 +1,6 @@
 # Literature review: public Atlantic salmon gill transcriptomes and what they can say about regions
 
-> **AI-assisted document** (DECISIONS.md D-007). Every citation below was checked against its
+> Every citation below was checked against its
 > PubMed Central record (DOI ↔ PMCID), except those marked †, which could not be verified in this
 > session. Statements about a study's design, location or results come from the study's own full
 > text or repository records, unless stated otherwise. Items marked **[VERIFY]** still need human

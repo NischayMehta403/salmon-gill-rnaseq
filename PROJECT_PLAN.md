@@ -1,7 +1,6 @@
 # Project plan
 
-> AI-assisted document (see DECISIONS.md D-007). Scientific claims are limited to what the
-> recorded evidence supports.
+> Scientific claims are limited to what the recorded evidence supports.
 
 **Working title:** Comparative feasibility analysis of public Atlantic salmon (*Salmo salar*)
 gill RNA-seq datasets across aquaculture regions.

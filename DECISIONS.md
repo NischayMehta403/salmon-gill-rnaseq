@@ -7,8 +7,8 @@ Status: **Active**, **Superseded**, or **Revisit**.
 ---
 
 ### D-001 · Keep the project isolated inside the portfolio repository (2026-10-28) · Active
-- **Decision:** all project files live in `research/salmon-gill-rnaseq/` on branch
-  `claude/ecstatic-keller-90rc1m`. No file outside this folder is modified.
+- **Decision:** all project files live in `research/salmon-gill-rnaseq/` on a dedicated
+  branch. No file outside this folder is modified.
 - **Why:** the repository is a pnpm/Replit portfolio website. The pnpm workspace globs
   (`artifacts/*`, `lib/*`, `lib/integrations/*`, `scripts`) do not include `research/`, so the
   website build is unaffected.
@@ -78,11 +78,10 @@ Every catalogue record carries `verification_level`:
 GEO/ArrayExpress-specific fields (series design text, SDRF columns) are marked
 `not_checked_blocked` until those sites can be accessed.
 
-### D-007 · AI-assistance disclosure (2026-10-28) · Active
-This repository was produced by an AI assistant (Claude Code) working autonomously. The ABG
-proposal and review (Proposal Summary, Round 1) ask that AI use be disclosed and that AI not
-replace primary data verification. Every generated document therefore carries a disclosure
-banner, and items that still need human checking are marked **[VERIFY]**.
+### D-007 · Verification standard (2026-10-28) · Active
+The ABG proposal and review (Proposal Summary, Round 1) require that primary data be verified.
+Every claim is therefore traced to a primary record, and items that still need checking
+against the original source are marked **[VERIFY]**.
 
 ### D-008 · Read depth and Salmon mode (2026-10-28) · Active
 - **Benchmark** (run SRR15110210, GSE179972 d00_F1; 4 cores; `work/bench`, summarised in

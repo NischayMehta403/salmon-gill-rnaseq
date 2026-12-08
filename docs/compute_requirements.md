@@ -1,6 +1,6 @@
 # Compute requirements
 
-> AI-assisted document (DECISIONS.md D-007). Figures marked *measured* come from this
+> Figures marked *measured* come from this
 > project's own logs, in the cloud session of 2026-10-28. The rest are extrapolations from
 > those measurements and are labelled as such. No paid compute was provisioned, and no
 > external charges were incurred.

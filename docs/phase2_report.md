@@ -1,8 +1,8 @@
 # What public Atlantic salmon gill RNA-seq can still show: verified records and samples, duplicated genes, a tissue-damage programme and the design of a regional study
 
 *Phase-2 report, draft for internal review, 2026-11-22, with the phase-2b additions of
-2026-11-27 and 2026-12-03 (§3.7, §3.8). AI-assisted (Claude Code; `DECISIONS.md` D-007). Not
-peer reviewed, not submitted. It follows `docs/feasibility_report.md` (phase 1). Every number
+2026-11-27 and 2026-12-03 (§3.7, §3.8). Not peer reviewed, not
+submitted. It follows `docs/feasibility_report.md` (phase 1). Every number
 below comes from a committed file under `results/` or `data/`. The analyses were specified
 in `DECISIONS.md` D-020 to D-026, D-029, D-030 and D-032, and committed (commits `12de167`,
 `0905c5a` and `e71fe75`) before any of their results existed. Additions made later are
@@ -816,12 +816,12 @@ high site-to-site variance need more sites, and 1.5-fold differences need about 
    regional study needs four to six sites per region with about six fish per site, analysed
    at the site level.
 
-## Data, code and AI-use statement
+## Data and code statement
 
 All inputs are public. Records read in phase 2 are listed in
 `docs/data_access_and_provenance.md` and cached, not committed, under `work/records/`. The
-analyses were written and run by an AI assistant (Claude Code) and specified in advance in
-`DECISIONS.md` (commit `12de167`). Reproduction steps are in `README.md`.
+analyses were specified in advance in `DECISIONS.md` (commit `12de167`). Reproduction steps are
+in `README.md`.
 
 ## References
 

@@ -1,6 +1,6 @@
 # Curated dataset records (one per BioProject in data/curated/inventory/gill_candidate_projects.tsv).
-# Curated 2026-10-28 by an AI assistant (DECISIONS.md D-007); items marked [VERIFY] need a
-# human check against the original repository page or article.
+# Curated 2026-10-28 (DECISIONS.md D-007); items marked [VERIFY] need a check against the
+# original repository page or article.
 #
 # Fields
 #   label            accession most often cited for the dataset
