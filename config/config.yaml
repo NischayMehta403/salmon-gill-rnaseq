@@ -1,5 +1,5 @@
-# Pipeline configuration. Paths are relative to the project root
-# (research/salmon-gill-rnaseq), which is the Snakemake working directory.
+# Pipeline configuration. Paths are relative to the repository root, which is the
+# Snakemake working directory.
 
 work_dir: work            # large, regenerable files (git-ignored)
 results_dir: results      # small, committed outputs

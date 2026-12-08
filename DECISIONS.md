@@ -6,7 +6,7 @@ Status: **Active**, **Superseded**, or **Revisit**.
 
 ---
 
-### D-001 · Keep the project isolated inside the portfolio repository (2026-10-28) · Active
+### D-001 · Keep the project isolated inside the portfolio repository (2026-10-28) · Superseded by D-034
 - **Decision:** all project files live in `research/salmon-gill-rnaseq/` on a dedicated
   branch. No file outside this folder is modified.
 - **Why:** the repository is a pnpm/Replit portfolio website. The pnpm workspace globs
@@ -1015,3 +1015,33 @@ them.
   558 alone, whichever fish the minor share comes from.
 - **No change to the analyses** (the leave-one-out check of D-028 stands). The finding is
   added to the evidence for the authors (`HANDOFF.md`).
+
+### D-034 · Move the project to its own repository (2026-12-08) · Active
+- **Decision:** at the owner's request the project leaves the portfolio repository and becomes
+  its own repository, `NischayMehta403/salmon-gill-rnaseq`. The contents of
+  `research/salmon-gill-rnaseq/` are now the repository root; nothing else from the portfolio
+  repository comes along. Supersedes D-001.
+- **History:** the history of the folder was carried over with
+  `git filter-branch --subdirectory-filter`, and the team files below were removed from every
+  commit. Each commit keeps its message and dates but gets a new ID. The commits cited as
+  proof that analyses were fixed before their results map as follows; the documents now cite
+  the new IDs.
+
+  | Commit | Old ID | New ID |
+  |---|---|---|
+  | Phase-2 pre-registration (D-020 to D-026) | `12de167` | `a007ece` |
+  | Phase-2b pre-registration (D-029, D-030) | `0905c5a` | `7168103` |
+  | D-029 model deviation, before any run | `c40bc5f` | `ef6efe6` |
+  | D-032 pre-registration | `e71fe75` | `3f63b94` |
+
+- **Team files left out:** the repository is public, and the team's internal notes
+  (`data/external/team_drive_logs/`) and original proposal
+  (`docs/original_proposal_2026-06-01.md`) contain team members' handles and internal
+  discussion. At the owner's choice they are not in this repository, not even in its history;
+  they stay in the portfolio repository's branch. No code, test or result uses them.
+- **Paths:** commands are run from the repository root. All paths in the code were already
+  relative to the project folder, so no code changed; only comments and documents that named
+  `research/salmon-gill-rnaseq` were updated.
+- **Cost:** the old IDs can be looked up only in the portfolio repository's branch, which is
+  no longer updated. If that branch is deleted, the old IDs go with it; the dates in this
+  history are the same.

@@ -38,7 +38,7 @@ route below to be used.
 | Human RefSeq Select (for orthology) | `s3://ncbi-blast-databases/2026-10-22-01-05-01/refseq_select_rna*` | taxid 9606: 19,484 sequences | `data/reference/human_select_rna.extraction.json`, `human_select_rna.manifest.tsv.gz` |
 | Publications | `s3://pmc-oa-opendata/` (PMC Article Datasets) | article versions as listed in each evidence file | `data/metadata/literature_evidence/*.evidence.json`; `docs/references_verification.tsv` |
 | Gene sets | MSigDB v7.5.1 as bundled in msigdbr 7.5.1 (conda-forge) | Hallmark 50, GO:BP 7,658, Reactome 1,615 sets | GMT md5: Hallmark `2da836c0…`, GO:BP `36b1b67b…`, Reactome `1433a2b0…` |
-| Team files | archive uploaded by the repository owner (shared Drive "0 - Log") | logs dated 2026-06-14 to 2026-07-08 | `data/external/team_drive_logs/` |
+| Team files | archive uploaded by the repository owner (shared Drive "0 - Log") | logs dated 2026-06-14 to 2026-07-08 | not in this repository: internal notes, left out when it was made public (D-034) |
 
 ### Notes on the RefSeq extraction
 - The BLAST database stores identical sequences once, under several deflines. The extractor

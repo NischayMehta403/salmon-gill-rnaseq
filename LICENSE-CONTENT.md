@@ -16,8 +16,8 @@ This project uses two licences:
 
 ## Not covered
 
-- **Team files.** `data/external/team_drive_logs/` holds notes written by the project team. They
-  are not covered by either licence; ask the team before reusing them.
+- **Team files.** The project team's internal notes and original proposal are not part of this
+  repository (D-034).
 - **Public data.** The sequencing reads, sample records and published tables used here belong to
   the original studies and repositories (NCBI SRA, GEO, ENA, ArrayExpress, PMC). Cite the
   original studies, which are listed in `docs/literature_review.md`,
@@ -28,4 +28,4 @@ This project uses two licences:
 ## How to cite
 
 Mehta N. Atlantic salmon gill RNA-seq: cross-region feasibility study (2026).
-https://github.com/NischayMehta403/Portfolio/tree/main/research/salmon-gill-rnaseq
+https://github.com/NischayMehta403/salmon-gill-rnaseq

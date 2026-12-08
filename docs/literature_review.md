@@ -184,7 +184,7 @@ genes often map to one human gene.
    (rubric C02 ≥ 2). They span six regions verified in primary text or explicit repository
    fields (Norway, Scotland, Ireland, Australian stock, USA, Canada), plus Chile from
    secondary evidence. Four more eligible datasets have weaker attribution (a repository
-   country field, or team notes only).
+   country field, or the team's internal notes only, which are not in this repository).
 2. **A controlled location contrast exists in essentially one dataset** (E-MTAB-8855), and
    even there it is confounded with hatchery, season and temperature.
 3. **Cross-region statements can only be qualitative.** The most defensible synthesis compares

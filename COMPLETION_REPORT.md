@@ -22,9 +22,9 @@
   duplicated gene pairs sit in different cell types, and such pairs respond less alike in
   bulk tissue. Deep genotypes show that one Scottish library is mostly another fish's RNA.
 
-The work is in pull request #3
-(https://github.com/NischayMehta403/Portfolio/pull/3). The pull request is open, and nothing
-has been merged into the default branch.
+The project has its own repository, https://github.com/NischayMehta403/salmon-gill-rnaseq.
+It was developed on a branch of the owner's portfolio repository and moved here with its full
+history on 2026-12-08 (D-034).
 
 ## 1. What was completed
 
@@ -42,7 +42,7 @@ has been merged into the default branch.
 | Cross-study synthesis: aliasing check, merged PCA, theme pairs and their robustness | `results/synthesis/` |
 | Feasibility report, figures 1–10 | `docs/feasibility_report.md`, `results/figures/` |
 
-**Phase 2** (2026-11-13 to 2026-11-22; D-020 to D-028, fixed in advance in commit `12de167`)
+**Phase 2** (2026-11-13 to 2026-11-22; D-020 to D-028, fixed in advance in commit `a007ece`)
 
 | Item | Where |
 |---|---|
@@ -57,7 +57,7 @@ has been merged into the default branch.
 | Updated methods, provenance, compute notes, decision log, tasks, handoff | `docs/`, `DECISIONS.md`, `TASKS.md`, `HANDOFF.md` |
 | 91 automated tests (29 for phase 2, 9 for phase 2b) | `tests/` |
 
-**Phase 2b** (2026-11-27 to 2026-12-03; D-029 to D-033, fixed in advance in commits `0905c5a` and `e71fe75`)
+**Phase 2b** (2026-11-27 to 2026-12-03; D-029 to D-033, fixed in advance in commits `7168103` and `3f63b94`)
 
 | Item | Where |
 |---|---|
@@ -232,7 +232,7 @@ environment's network settings or read the paper in a browser.
 
 ## 7. How to reproduce
 
-Run from `research/salmon-gill-rnaseq` on Linux x86-64. The canonical steps are README
+Run from the repository root on Linux x86-64. The canonical steps are README
 §Reproducing (steps 1–8).
 
 1. Create the six environments from the lock files (README steps 1, 7 and 8).

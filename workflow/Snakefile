@@ -1,6 +1,6 @@
 # Atlantic salmon gill RNA-seq feasibility workflow.
 #
-# Run from the project root (research/salmon-gill-rnaseq):
+# Run from the repository root:
 #   snakemake -s workflow/Snakefile --cores 4 --resources network=2
 # Large intermediates go to work/ (git-ignored); small outputs go to results/.
 import yaml

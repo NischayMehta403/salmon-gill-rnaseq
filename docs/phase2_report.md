@@ -4,8 +4,8 @@
 2026-11-27 and 2026-12-03 (§3.7, §3.8). Not peer reviewed, not
 submitted. It follows `docs/feasibility_report.md` (phase 1). Every number
 below comes from a committed file under `results/` or `data/`. The analyses were specified
-in `DECISIONS.md` D-020 to D-026, D-029, D-030 and D-032, and committed (commits `12de167`,
-`0905c5a` and `e71fe75`) before any of their results existed. Additions made later are
+in `DECISIONS.md` D-020 to D-026, D-029, D-030 and D-032, and committed (commits `a007ece`,
+`7168103` and `3f63b94`) before any of their results existed. Additions made later are
 labelled as such.*
 
 ## Abstract
@@ -174,7 +174,7 @@ Full specifications are in `DECISIONS.md`. Code paths are given with each item.
   - Both formulas checked by simulation.
 - **Phase 2b: cell-type partitioning of ohnologues (D-030; `workflow/run_cell_partition.sh`,
   `src/sgr/cell_partition.py`).** Specified and committed before it was run (commit
-  `0905c5a`).
+  `7168103`).
   - Atlas: the eight single-nucleus libraries of GSE166686 (West et al. 2021), two fish at
     each of four states, the last 24 h after transfer to seawater.
   - Genes mapped to fSalSal1 through NCBI GeneID; nuclei clustered with scanpy (Wolf et al.
@@ -586,7 +586,7 @@ remain site effects, not system effects.
 
 ### 3.7 Phase 2b: do the copies divide the gill's cell types?
 
-*Specified in D-030 and committed before it was run (commit `0905c5a`). Results in
+*Specified in D-030 and committed before it was run (commit `7168103`). Results in
 `results/cell_partition/`; Figure 15.*
 
 **The atlas.** The eight deposited matrices hold 19,709 nuclei, 19,610 after quality
@@ -651,8 +651,8 @@ pattern, but the mixed gene-level picture and the post hoc status leave it as a 
 
 ### 3.8 Phase 2b: what is the unresolved Scottish pair?
 
-*Specified in D-029 and committed before it was run (commit `0905c5a`, model deviation in
-`c40bc5f`, also before any run). Results in `results/genotype/mixture/`; Figure 16.*
+*Specified in D-029 and committed before it was run (commit `7168103`, model deviation in
+`ef6efe6`, also before any run). Results in `results/genotype/mixture/`; Figure 16.*
 
 Five runs were read to 6 M spots, twelve times the depth of D-023. For an ordered pair
 X → Y, the test takes the sites where X is homozygous and counts the reads of Y that carry
@@ -693,7 +693,7 @@ This is a post hoc reading, so it is reported as such, and the leave-one-out che
 still holds: the pair does not drive the differential expression of PRJNA552604.
 
 **Which fish is mixed in?** *Specified in D-032 and committed before any candidate run was
-aligned (commit `e71fe75`); Figure 17.* The other 21 PRJNA552604 fish were read to 3 M
+aligned (commit `3f63b94`); Figure 17.* The other 21 PRJNA552604 fish were read to 3 M
 spots, and each was scored as the second fish: the log-likelihood ratio (LLR) of a model
 that uses its own genotypes against a model that uses population rates.
 - *Positive control.* In a synthetic library of 80% F468G and 20% F493G, F493G is identified:
@@ -820,7 +820,7 @@ high site-to-site variance need more sites, and 1.5-fold differences need about 
 
 All inputs are public. Records read in phase 2 are listed in
 `docs/data_access_and_provenance.md` and cached, not committed, under `work/records/`. The
-analyses were specified in advance in `DECISIONS.md` (commit `12de167`). Reproduction steps are
+analyses were specified in advance in `DECISIONS.md` (commit `a007ece`). Reproduction steps are
 in `README.md`.
 
 ## References

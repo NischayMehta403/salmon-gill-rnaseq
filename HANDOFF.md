@@ -16,7 +16,7 @@ Everything below is done and committed. Nothing is running.
 - Cross-study synthesis: region is not estimable, because region is aliased with study.
 
 **Phase 2** (`docs/phase2_report.md`, D-020 to D-028; analyses fixed in advance in commit
-`12de167`).
+`a007ece`).
 - *Records.* 33 of 33 claims and 132 of 132 sample labels confirmed against GEO,
   ArrayExpress, BioProject, PubMed and the papers (D-027). Most phase-1 [VERIFY] items are
   closed.
@@ -35,7 +35,7 @@ Everything below is done and committed. Nothing is running.
 - *Tests.* 91 automated tests pass with the tool paths set (README step 3).
 
 **Phase 2b** (`docs/phase2_report.md` §3.7–3.8, D-029 to D-031; specified in commit
-`0905c5a` before any result).
+`7168103` before any result).
 - *Cell types.* In the GSE166686 gill atlas, the copies of 47% of 4,640 expressed Ss4R pairs
   are partitioned among cell types, and partitioned copies respond less alike in bulk tissue
   (partial ρ = 0.24). The composition test of the seawater copy differences could not be
@@ -78,11 +78,11 @@ Most phase-1 [VERIFY] items were closed in phase 2 (D-027). What remains:
 ## 4. Decisions that need the repository owner
 
 1. **Licence.** Chosen on 2026-12-08: MIT for the code (`LICENSE`) and CC BY 4.0 for the
-   text, figures and results (`LICENSE-CONTENT.md`). The team notes and the public data are
-   not covered.
-2. **Pull request.** The work is in pull request #3
-   (https://github.com/NischayMehta403/Portfolio/pull/3). It is open and nothing has been
-   merged into the default branch. Merging is your decision.
+   text, figures and results (`LICENSE-CONTENT.md`). The public data are not covered.
+   The team's internal notes are not in this repository (D-034).
+2. **Repository.** Since 2026-12-08 the project has its own repository (D-034). The old
+   branch in the portfolio repository is no longer updated; whether to delete it is your
+   decision.
 3. **Data-quality findings.** Nothing has been sent to anyone. Whether to tell the authors or
    the repository curators is your call. The evidence is written so that it can be shared as
    it is:

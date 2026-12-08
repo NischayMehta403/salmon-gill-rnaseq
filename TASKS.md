@@ -5,6 +5,7 @@ Legend: `[x]` done · `[~]` in progress · `[ ]` to do · `[!]` blocked (reason 
 ## 1 · Audit and setup
 - [x] Audit repository (portfolio website, pnpm workspace; no prior analysis code)
 - [x] Import team files from the shared Drive "0 - Log" folder → `data/external/team_drive_logs/`
+  (left out of the public repository, D-034)
 - [x] Test network access; record reachable and blocked hosts (D-002)
 - [x] Build pinned environments (`envs/`, D-005)
 - [x] Plan, decision log, task tracker

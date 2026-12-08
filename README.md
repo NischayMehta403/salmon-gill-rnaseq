@@ -140,7 +140,6 @@ data/
   metadata/         SRA snapshot extract (S. salar), literature evidence snippets
   curated/          inventory, catalogue, inclusion/exclusion log, sample sheets, sample maps
   reference/        reference provenance: transcript manifest, transcript-to-gene table
-  external/         team files from the shared Drive (logs)
 docs/               reports (see above)
 envs/               conda environment specs and exact lock files
 src/sgr/            Python package: discovery, screening, reference, QC, figures, checks
@@ -152,7 +151,7 @@ work/               large regenerable files (git-ignored): reads, index, Salmon 
 
 ## Reproducing the analysis
 
-All commands are run from this directory (`research/salmon-gill-rnaseq`) on Linux x86-64.
+All commands are run from the repository root on Linux x86-64.
 You need [micromamba](https://mamba.readthedocs.io/) or conda, and internet access to
 conda-forge/bioconda and to the public AWS buckets (`sra-pub-run-odp`,
 `sra-pub-metadata-us-east-1`, `ncbi-blast-databases`, `pmc-oa-opendata`).
@@ -355,7 +354,6 @@ Figures 15–17 come from `python -m sgr.phase2_figures`, with the other phase-2
 - **Code:** MIT licence (`LICENSE`).
 - **Text, figures and results:** CC BY 4.0 (`LICENSE-CONTENT.md`). Reuse them freely, with
   credit.
-- **Not covered:** the team notes in `data/external/team_drive_logs/`, and the public data,
-  which belong to the original studies. Cite those studies; they are listed in
+- **Not covered:** the public data, which belong to the original studies. Cite those studies; they are listed in
   `docs/literature_review.md` and `data/curated/dataset_catalogue.tsv`.
 - **How to cite this project:** see `LICENSE-CONTENT.md`.
