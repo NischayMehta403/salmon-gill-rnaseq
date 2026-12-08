@@ -4,6 +4,103 @@
 > GEO, ArrayExpress and PubMed in phase 2; open items are listed in `HANDOFF.md` §3. Nothing here
 > has been peer reviewed.
 
+## In plain words
+
+### What this project is
+
+Salmon farms are spread over many countries. Scientists often publish data from salmon gills,
+the organ fish breathe with, showing which genes are switched on and how strongly. This kind
+of data is called RNA-seq. The project asked whether those public datasets can be put side by
+side to learn how the farming region changes the gill.
+
+### The short answer
+
+Not with the data that exist today. Every public study comes from a single country, so a
+difference between two studies could come from the country or from the way each lab worked,
+and there is no way to tell which. Two of the three country comparisons also compare the two
+old families (lineages) of Atlantic salmon, European and North American, which adds a third
+possible cause.
+
+### What was done and found
+
+The work was done in three rounds. Before each analysis, the plan and its tests were written
+down and saved, so that the results could not be bent to fit.
+
+**Round 1: the main question**
+- Every public salmon gill dataset was found (38 studies) and scored, and the 8 most useful
+  were processed again from the raw data.
+- Region and study turned out to be tangled together, so the effect of region cannot be
+  measured.
+- Two hidden data problems came to light: four samples labelled "gill" are liver, and one
+  dataset was made with a different lab method.
+
+**Round 2: what the data can still show**
+- Every fact used was checked against the official records: 33 of 33 facts and 132 of 132
+  sample labels were right.
+- The fish's DNA was read out of the gene-activity data. It shows:
+  - the family (lineage) of every dataset;
+  - mix-ups that no record mentions: two "different" Irish fish are one fish, and the four
+    liver samples come from other Irish fish with shifted labels;
+  - that the Norwegian fish are brothers and sisters.
+- Salmon carry two copies of many genes, left over from a doubling of the genome in their
+  distant ancestors. The two copies mostly react the same way. Where they differ, the
+  difference repeats in separate studies.
+- A gene pattern for gill damage appears across diseases and countries. It also appears where
+  it should not, so it marks a stressed gill rather than damage itself.
+- A proper regional study would need 4 to 6 farms per country, with about 6 fish each. Three
+  farms are not enough, however many fish are sampled.
+
+**Round 3: extra digging**
+- A public map of single gill cells shows that in about half of the gene-copy pairs, the two
+  copies work in different cell types, and that those pairs react less alike.
+- One Scottish sample (F558G) is mostly RNA from another fish (fish 468), plus about a fifth
+  from a third fish. That fish is none of the other fish sequenced in the study.
+
+### Is it publishable?
+
+Parts of it, after more work. Two papers look possible:
+1. the duplicated-gene findings, which appear to be new;
+2. what public data can and cannot say about regions, with the design of a proper study.
+
+Before submission, a scientist has to check the key results and take responsibility for them,
+because an AI cannot be an author. The authors of the datasets with problems should be
+contacted first, and each paper needs one focused story. Nothing has been submitted or
+published.
+
+### What is still to do
+
+- **Decisions for the owner:** whether to tell the dataset authors about the problem samples;
+  which licence to choose; whether to merge this work into the main branch.
+- **Optional work:** re-run the Irish analysis with the duplicated fish counted once; process
+  the other 13 usable public datasets (about 43 hours of computing).
+- **Needs new data:** a single-cell study with more fish sampled before and after the move to
+  seawater, and a properly designed study across several farms in several countries.
+
+### Two figures
+
+![Lineage and sample identity of every run](results/figures/fig14_genotypes.png)
+*Figure 14. a–b: the fish of each dataset belong to the European or the North American
+lineage. c: pairs of samples that are the same fish (right), close relatives (middle) or
+unrelated (left). d: genetic distance between the studies.*
+
+![Gene copies and gill cell types](results/figures/fig15_cell_partition.png)
+*Figure 15. a: about 19,600 gill cell nuclei grouped into 23 cell types. b: the share of
+ionocytes, the salt-handling cells, in each fish. c: gene copies that work in the same cells
+react alike in the earlier studies. d: the seawater differences between gene copies could not
+be traced to changes in cell types.*
+
+### Words used here
+
+- **Gill:** the organ a fish breathes with.
+- **RNA-seq:** measuring which genes are switched on, and how strongly, by reading RNA.
+- **Lineage:** one of the two old families of Atlantic salmon, European and North American.
+- **Gene copies (ohnologues):** pairs of genes left over from a genome doubling in the
+  salmon's ancestors.
+- **Pre-registered:** the plan and its tests were written down and saved before the results
+  were seen.
+
+## Technical summary
+
 **Question.** Can public *Salmo salar* gill RNA-seq data from different aquaculture regions be
 compared? If so, how? This repository holds everything needed to repeat the answer:
 - an inventory of every public gill RNA-seq dataset in the NCBI SRA snapshot of 2026-10-27;
@@ -12,19 +109,21 @@ compared? If so, how? This repository holds everything needed to repeat the answ
 - within-study differential expression;
 - a cross-study comparison that does not mistake study effects for geography.
 
-**Status:** phase 1 and phase 2 complete (see `TASKS.md`). Phase 1 (`docs/feasibility_report.md`)
-answers the feasibility question. Phase 2 (`docs/phase2_report.md`) verifies the records,
-genotypes every run for lineage and sample identity, tests whether duplicated genes respond
-reproducibly, tests a gill-lesion signature, and sizes a regional study. Phase 2b (same report)
-places the duplicated genes in the cell types of a public single-nucleus gill atlas and
-resolves one unclear sample with deep genotypes. Both reports are drafts for internal review. Open items and decisions for the repository owner are in `HANDOFF.md`.
+**Status:** phases 1, 2 and 2b complete (see `TASKS.md`). Phase 1
+(`docs/feasibility_report.md`) answers the feasibility question. Phase 2
+(`docs/phase2_report.md`) verifies the records, genotypes every run for lineage and sample
+identity, tests whether duplicated genes respond reproducibly, tests a gill-lesion signature,
+and sizes a regional study. Phase 2b (same report, §3.7–3.8) places the duplicated genes in
+the cell types of a public single-nucleus gill atlas and resolves one unclear sample with deep
+genotypes. Both reports are drafts for internal review. Open items and decisions for the
+repository owner are in `HANDOFF.md`.
 
 ## Where to start
 
 | You want to… | Read |
 |---|---|
 | Get a summary of what was done, found and left open | `COMPLETION_REPORT.md` |
-| Read the main results | `docs/feasibility_report.md` (phase 1), `docs/phase2_report.md` (phase 2) |
+| Read the main results | `docs/feasibility_report.md` (phase 1), `docs/phase2_report.md` (phases 2 and 2b) |
 | Know what data exist and which are usable | `docs/screening_report.md`, `data/curated/dataset_catalogue.tsv` |
 | See the background literature | `docs/literature_review.md` (references checked in `docs/references_verification.tsv`) |
 | Understand the methods and their limits | `docs/methods_and_limitations.md` |
